@@ -4,11 +4,12 @@ description: "Easy vs Advanced install modes, data layout, network exposure, off
 ---
 
 import { Aside } from "@astrojs/starlight/components";
+import appMeta from "../../../../data/generated/app-meta.json";
 
-Patchwork `v0.7.0-beta` runs natively on Windows 10/11 and Linux (Ubuntu 22.04/24.04, Debian 12; x64 and arm64) without Docker.
+Patchwork <code>{appMeta.displayVersion}</code> runs natively on Windows 10/11 and Linux (Ubuntu 22.04/24.04, Debian 12; x64 and arm64) without Docker.
 
 <Aside type="note">
-**Beta software (`v0.7.0-beta`)**: Patchwork is pre-1.0 software. Features and data formats may change between releases—back up your database and MinIO data before upgrading, and report issues on GitHub.
+**Beta software (<code>{appMeta.displayVersion}</code>)**: Patchwork is pre-1.0 software. Features and data formats may change between releases—back up your database and MinIO data before upgrading, and report issues on GitHub.
 </Aside>
 
 ## Easy vs Advanced
