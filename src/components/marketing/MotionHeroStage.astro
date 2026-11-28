@@ -1,13 +1,10 @@
 ---
-import appMeta from "../../data/generated/app-meta.json";
-
 interface Props {
   href: (p: string) => string;
   repoUrl: string;
 }
 
 const { href, repoUrl } = Astro.props;
-const installSnippet = `git clone ${appMeta.cloneUrl}\ncd patchwork\nnpm ci\nnpm run setup`;
 const heroWords = "Self-hosted ticketing. No per-seat rent. No Docker.".split(" ");
 ---
 
@@ -49,38 +46,6 @@ const heroWords = "Self-hosted ticketing. No per-seat rent. No Docker.".split(" 
           </svg>
           <span>Star on GitHub</span>
         </a>
-      </div>
-    </div>
-
-    <div class="pw-hero-terminal-wrap" data-pw-stagger="3">
-      <div class="pw-terminal" aria-label="Three-step native install commands">
-        <div class="pw-terminal-head">
-          <div class="pw-terminal-dots" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </div>
-          <span class="pw-terminal-title">Easy mode &middot; Node.js {appMeta.nodeRequirement} + git</span>
-          <button
-            type="button"
-            class="pw-copy-btn"
-            data-copy-text={installSnippet}
-            aria-label="Copy install commands"
-            title="Copy install commands"
-          >
-            <svg class="pw-copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-            </svg>
-            <svg class="pw-check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="20 6 9 17 4 12" />
-            </svg>
-          </button>
-        </div>
-        <div class="pw-terminal-body">
-          <pre><code><span class="pw-term-line" style="--tl:0"><span class="pw-tok-cmd">git</span> clone {appMeta.cloneUrl}</span>
-<span class="pw-term-line" style="--tl:1"><span class="pw-tok-cmd">cd</span> patchwork</span>
-<span class="pw-term-line" style="--tl:2"><span class="pw-tok-cmd">npm</span> ci</span>
-<span class="pw-term-line" style="--tl:3"><span class="pw-tok-cmd">npm</span> run setup <span class="pw-tok-dim"># PostgreSQL + MinIO + encrypted token</span><span class="pw-term-cursor" aria-hidden="true"></span></span></code></pre>
-        </div>
       </div>
     </div>
   </div>
@@ -183,9 +148,7 @@ const heroWords = "Self-hosted ticketing. No per-seat rent. No Docker.".split(" 
     .pw-eyebrow { margin-bottom: 0.55rem; font-size: 0.72rem; }
     .pw-hero-h1 { font-size: clamp(1.7rem, 7.2vw, 2.2rem); line-height: 1.1; margin-bottom: 0.85rem; }
     .pw-lead { font-size: 0.96rem; line-height: 1.55; margin-bottom: 1.15rem; }
-    .pw-terminal-dots, .pw-marquee { display: none; }
-    .pw-terminal-body { padding: 0.8rem 0.9rem; }
-    .pw-terminal pre { font-size: 0.74rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .pw-marquee { display: none; }
   }
   @media (max-width: 520px) {
     .pw-cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
@@ -199,20 +162,6 @@ const heroWords = "Self-hosted ticketing. No per-seat rent. No Docker.".split(" 
 
 <script>
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.querySelectorAll("[data-copy-text]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const text = btn.getAttribute("data-copy-text") || "";
-      try {
-        await navigator.clipboard.writeText(text);
-        btn.classList.add("is-copied");
-        btn.setAttribute("aria-label", "Copied");
-        setTimeout(() => {
-          btn.classList.remove("is-copied");
-          btn.setAttribute("aria-label", "Copy install commands");
-        }, 1600);
-      } catch {}
-    });
-  });
   const progressBar = document.querySelector("[data-pw-scroll-progress]") as HTMLElement | null;
   if (progressBar && !reducedMotion) {
     let curProg = 0;
