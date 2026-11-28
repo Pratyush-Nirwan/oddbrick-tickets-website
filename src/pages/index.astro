@@ -529,23 +529,37 @@ const roadmapCategories = [...roadmapRaw.matchAll(/^\s*title:\s*"([^"]+)"/gm)]
     .pw-mobile-hide {
       display: none;
     }
+    .pw-hero {
+      padding: 2.25rem 0 2rem;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 7.5vw, 2.25rem);
+      line-height: 1.12;
+    }
+    .pw-lead {
+      font-size: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .pw-terminal {
+      padding: 0.85rem;
+    }
+    .pw-terminal pre {
+      font-size: 0.74rem;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
     :global(.pw-section) {
-      padding: 2rem 0;
+      padding: 2.25rem 0;
     }
     :global(.pw-section-head) {
       margin-bottom: 1.25rem;
     }
     .pw-tour-list {
-      flex-direction: row;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      gap: 1rem;
-      padding-bottom: 0.5rem;
-      -webkit-overflow-scrolling: touch;
+      flex-direction: column;
+      overflow-x: visible;
+      gap: 1.25rem;
     }
     .pw-tour-item {
-      flex: 0 0 86%;
-      scroll-snap-align: start;
       background: var(--pw-surface);
       border: 1px solid var(--pw-border);
       border-radius: var(--pw-radius-md);

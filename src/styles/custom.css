@@ -887,6 +887,31 @@ main:has(.pw-docs-subhero) > .content-panel:nth-child(2) {
   border-bottom: none;
 }
 
+@media (max-width: 720px) {
+  .sl-markdown-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 0.84rem;
+  }
+
+  .sl-markdown-content th,
+  .sl-markdown-content td {
+    white-space: nowrap;
+    padding: 0.55rem 0.75rem;
+  }
+
+  .sl-markdown-content td:last-child {
+    white-space: normal;
+    min-width: 13rem;
+  }
+
+  .sl-markdown-content pre {
+    font-size: 0.8rem;
+  }
+}
+
 .sl-markdown-content a {
   text-underline-offset: 3px;
 }

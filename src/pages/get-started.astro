@@ -232,13 +232,14 @@ const cloneSnippet = `git clone ${appMeta.cloneUrl}\ncd patchwork\nnpm ci`;
     .pw-gs-rail { border-left: 0; padding-left: 0; gap: 2rem; }
     .pw-gs-beat { padding-bottom: 1.5rem; }
     .pw-gs-beat::before { display: none; }
-    .pw-mode-switch, .pw-os-pills { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
-    .pw-mode-switch::-webkit-scrollbar, .pw-os-pills::-webkit-scrollbar { display: none; }
-    .pw-mode-switch button, .pw-os-pills button { flex-shrink: 0; }
+    .pw-mode-switch, .pw-os-pills { flex-wrap: wrap; width: 100%; overflow-x: visible; }
+    .pw-mode-switch button, .pw-os-pills button { flex: 1 1 auto; white-space: normal; text-align: center; font-size: 0.74rem; padding: 0.45rem 0.75rem; }
   }
   @media (max-width: 540px) {
     .pw-ops-grid { grid-template-columns: 1fr; }
     .pw-op-cell { border-right: 0; }
+    .pw-terminal { padding: 0.8rem; }
+    .pw-terminal pre { font-size: 0.74rem; white-space: pre-wrap; overflow-wrap: anywhere; }
   }
 
   [data-pw-reveal] { opacity: 0; transform: translate3d(0, 18px, 0); transition: opacity 540ms cubic-bezier(0.16, 1, 0.3, 1), transform 540ms cubic-bezier(0.16, 1, 0.3, 1); }

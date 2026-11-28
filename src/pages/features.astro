@@ -158,9 +158,8 @@ const heroWords = `Everything in ${appMeta.displayVersion}`.split(" ");
   }
   @media (max-width: 720px) {
     .pw-subhero { padding: 2.25rem 0 1.75rem; }
-    .pw-jump-nav { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 0.25rem; }
-    .pw-jump-nav::-webkit-scrollbar { display: none; }
-    .pw-jump-pill { flex-shrink: 0; }
+    .pw-jump-nav { flex-wrap: wrap; gap: 0.45rem; overflow-x: visible; padding-bottom: 0; }
+    .pw-jump-pill { flex-shrink: 1; min-height: 40px; padding: 0.4rem 0.75rem; font-size: 0.78rem; }
     .pw-item-line { padding: 1.1rem 0; }
     .pw-item-line:hover { padding-left: 0; background: transparent; }
   }

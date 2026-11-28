@@ -178,14 +178,14 @@ const heroWords = "Self-hosted ticketing. No per-seat rent. No Docker.".split(" 
   .pw-marquee:hover .pw-marquee-track { animation-play-state: paused; }
   @keyframes pw-marquee-scroll { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
   @media (max-width: 720px) {
-    .pw-hero-cinematic { padding: 1.5rem 0 2rem; }
+    .pw-hero-cinematic { padding: 1.75rem 0 2rem; }
     .pw-hero-inner { gap: 1.25rem; }
     .pw-eyebrow { margin-bottom: 0.55rem; font-size: 0.72rem; }
-    .pw-hero-h1 { font-size: clamp(1.85rem, 8vw, 2.35rem); margin-bottom: 0.75rem; }
+    .pw-hero-h1 { font-size: clamp(1.7rem, 7.2vw, 2.2rem); line-height: 1.1; margin-bottom: 0.85rem; }
     .pw-lead { font-size: 0.96rem; line-height: 1.55; margin-bottom: 1.15rem; }
     .pw-terminal-dots, .pw-marquee { display: none; }
-    .pw-terminal-body { padding: 0.75rem; }
-    .pw-terminal pre { font-size: 0.74rem; }
+    .pw-terminal-body { padding: 0.8rem 0.9rem; }
+    .pw-terminal pre { font-size: 0.74rem; white-space: pre-wrap; overflow-wrap: anywhere; }
   }
   @media (max-width: 520px) {
     .pw-cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
