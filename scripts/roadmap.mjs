@@ -272,7 +272,7 @@ export function renderRoadmapPage(roadmap, meta) {
   const lines = [
     "---",
     'title: "Roadmap & Known Limitations"',
-    `description: "Planned features for Patchwork ${targetVer} and known scope boundaries in ${currentVer}."`,
+    `description: "Features targeted for Patchwork ${targetVer}, their current delivery status, and known scope boundaries in ${currentVer}."`,
     "---",
     "",
     GENERATED_HEADER,
@@ -320,21 +320,12 @@ export function renderRoadmapPage(roadmap, meta) {
   };
 
   for (const cat of roadmap.categories || []) {
-    const catPlanned = plannedItems.filter((it) => it.category === cat.id);
-    if (catPlanned.length === 0) continue;
+    const catItems = allItems.filter((it) => it.category === cat.id);
+    if (catItems.length === 0) continue;
     lines.push(`<section id="${cat.id}">`, "", `## ${cat.title}`, "");
     lines.push(`<div class="pw-rm-list">`);
-    for (const item of catPlanned) {
+    for (const item of catItems) {
       renderItemRow(item, cat.id);
-    }
-    lines.push(`</div>`, `</section>`, "");
-  }
-
-  if (shippedItems.length > 0) {
-    lines.push(`<section id="collaboration-and-notifications">`, "", `## Shipped in ${currentVer}`, "");
-    lines.push(`<div class="pw-rm-list">`);
-    for (const item of shippedItems) {
-      renderItemRow(item, item.category);
     }
     lines.push(`</div>`, `</section>`, "");
   }
