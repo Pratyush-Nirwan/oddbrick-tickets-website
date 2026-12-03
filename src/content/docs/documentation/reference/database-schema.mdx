@@ -17,16 +17,21 @@ Generated from `src/data/generated/schema.json`.
 - `/api/commands`
 - `/api/events`
 - `/api/health`
+- `/api/intake`
 - `/api/links`
+- `/api/my-work`
 - `/api/notifications`
 - `/api/orgs`
 - `/api/projects`
+- `/api/saved-views`
 - `/api/search`
 - `/api/setup`
+- `/api/sprints`
 - `/api/system`
 - `/api/teams`
 - `/api/tickets`
 - `/api/users`
+- `/api/webhooks`
 - `/api/workspace`
 
 ## PostgreSQL Tables
@@ -169,6 +174,7 @@ Generated from `src/data/generated/schema.json`.
 | `id` | `uuid` | No | PRIMARY KEY |
 | `board_id` | `uuid` | No | REFERENCES boards.id |
 | `name` | `text` | No | — |
+| `category` | `text` | No | — |
 | `position` | `doublePrecision` | No | — |
 | `wip_limit` | `integer` | Yes | — |
 | `color` | `text` | No | — |
@@ -194,6 +200,7 @@ Generated from `src/data/generated/schema.json`.
 | `assignee_id` | `uuid` | Yes | REFERENCES users.id |
 | `reporter_id` | `uuid` | Yes | REFERENCES users.id |
 | `due_date` | `timestamp` | Yes | — |
+| `sprint_id` | `uuid` | Yes | — |
 | `archived_at` | `timestamp` | Yes | — |
 | `position` | `integer` | No | — |
 | `created_at` | `timestamp` | No | — |
@@ -414,3 +421,205 @@ Generated from `src/data/generated/schema.json`.
 | `processed_events` | `integer` | No | — |
 | `last_error` | `text` | Yes | — |
 | `updated_at` | `timestamp` | No | — |
+
+### `audit_logs`
+
+| Column | Drizzle Type | Nullable | Constraints / References |
+| --- | --- | :---: | --- |
+| `id` | `uuid` | No | PRIMARY KEY |
+| `org_id` | `uuid` | Yes | REFERENCES orgs.id |
+| `actor_id` | `uuid` | Yes | REFERENCES users.id |
+| `actor_email` | `text` | Yes | — |
+| `action` | `text` | No | — |
+| `target_type` | `text` | Yes | — |
+| `target_id` | `text` | Yes | — |
+| `ip_address` | `text` | Yes | — |
+| `user_agent` | `text` | Yes | — |
+| `metadata` | `jsonb` | Yes | — |
+| `created_at` | `timestamp` | No | — |
+
+### `user_passkeys`
+
+| Column | Drizzle Type | Nullable | Constraints / References |
+| --- | --- | :---: | --- |
+| `id` | `uuid` | No | PRIMARY KEY |
+| `user_id` | `uuid` | No | REFERENCES users.id |
+| `credential_id` | `text` | No | UNIQUE |
+| `public_key_spki` | `text` | No | — |
+| `cose_alg` | `integer` | No | — |
+| `counter` | `integer` | No | — |
+| `transports` | `jsonb` | No | — |
+| `name` | `text` | No | — |
+| `last_used_at` | `timestamp` | Yes | — |
+| `created_at` | `timestamp` | No | — |
+
+### `auth_challenges`
+
+| Column | Drizzle Type | Nullable | Constraints / References |
+| --- | --- | :---: | --- |
+| `id` | `uuid` | No | PRIMARY KEY |
+| `kind` | `text` | No | — |
+| `user_id` | `uuid` | Yes | REFERENCES users.id |
+| `challenge_hash` | `text` | No | UNIQUE |
+| `payload` | `jsonb` | Yes | — |
+| `expires_at` | `timestamp` | No | — |
+| `created_at` | `timestamp` | No | — |
+
+### `backup_jobs`
+
+| Column | Drizzle Type | Nullable | Constraints / References |
+| --- | --- | :---: | --- |
+| `id` | `uuid` | No | PRIMARY KEY |
+| `org_id` | `uuid` | Yes | REFERENCES orgs.id |
+| `kind` | `text` | No | — |
+| `status` | `text` | No | — |
+| `size_bytes` | `bigint` | Yes | — |
+| `checksum_sha256` | `text` | Yes | — |
+| `storage_path` | `text` | Yes | — |
+| `verified_at` | `timestamp` | Yes | — |
+| `error_message` | `text` | Yes | — |
+| `created_by` | `uuid` | Yes | REFERENCES users.id |
+| `created_at` | `timestamp` | No | — |
+
+### `ticket_dependencies`
+
+| Column | Drizzle Type | Nullable | Constraints / References |
+| --- | --- | :---: | --- |
+| `id` | `uuid` | No | PRIMARY KEY |
+| `blocker_ticket_id` | `uuid` | No | REFERENCES tickets.id |
+| `blocked_ticket_id` | `uuid` | No | REFERENCES tickets.id |
+| `created_by_id` | `uuid` | Yes | REFERENCES users.id |
+| `created_at` | `timestamp` | No | — |
+
+### `ticket_subtasks`
+
+| Column | Drizzle Type | Nullable | Constraints / References |
+| --- | --- | :---: | --- |
+| `id` | `uuid` | No | PRIMARY KEY |
+| `ticket_id` | `uuid` | No | REFERENCES tickets.id |
+| `title` | `text` | No | — |
+| `completed` | `boolean` | No | — |
+| `position` | `integer` | No | — |
+| `created_by_id` | `uuid` | Yes | REFERENCES users.id |
+| `created_at` | `timestamp` | No | — |
+| `updated_at` | `timestamp` | No | — |
+
+### `sprints`
+
+| Column | Drizzle Type | Nullable | Constraints / References |
+| --- | --- | :---: | --- |
+| `id` | `uuid` | No | PRIMARY KEY |
+| `board_id` | `uuid` | No | REFERENCES boards.id |
+| `name` | `text` | No | — |
+| `goal` | `text` | No | — |
+| `status` | `text` | No | — |
+| `start_date` | `timestamp` | Yes | — |
+| `end_date` | `timestamp` | Yes | — |
+| `completed_at` | `timestamp` | Yes | — |
+| `created_by_id` | `uuid` | Yes | REFERENCES users.id |
+| `created_at` | `timestamp` | No | — |
+| `updated_at` | `timestamp` | No | — |
+
+### `ticket_templates`
+
+| Column | Drizzle Type | Nullable | Constraints / References |
+| --- | --- | :---: | --- |
+| `id` | `uuid` | No | PRIMARY KEY |
+| `board_id` | `uuid` | No | REFERENCES boards.id |
+| `name` | `text` | No | — |
+| `title_template` | `text` | No | — |
+| `description_template` | `text` | No | — |
+| `priority` | `text` | No | — |
+| `labels` | `text` | No | — |
+| `subtasks` | `jsonb` | No | — |
+| `created_by_id` | `uuid` | Yes | REFERENCES users.id |
+| `created_at` | `timestamp` | No | — |
+| `updated_at` | `timestamp` | No | — |
+
+### `recurring_tickets`
+
+| Column | Drizzle Type | Nullable | Constraints / References |
+| --- | --- | :---: | --- |
+| `id` | `uuid` | No | PRIMARY KEY |
+| `board_id` | `uuid` | No | REFERENCES boards.id |
+| `column_id` | `uuid` | No | REFERENCES columns.id |
+| `template_id` | `uuid` | Yes | REFERENCES ticketTemplates.id |
+| `name` | `text` | No | — |
+| `title` | `text` | No | — |
+| `description` | `text` | No | — |
+| `priority` | `text` | No | — |
+| `labels` | `text` | No | — |
+| `assignee_id` | `uuid` | Yes | REFERENCES users.id |
+| `cadence` | `text` | No | — |
+| `interval_value` | `integer` | No | — |
+| `enabled` | `boolean` | No | — |
+| `next_run_at` | `timestamp` | No | — |
+| `last_run_at` | `timestamp` | Yes | — |
+| `created_by_id` | `uuid` | Yes | REFERENCES users.id |
+| `created_at` | `timestamp` | No | — |
+
+### `saved_views`
+
+| Column | Drizzle Type | Nullable | Constraints / References |
+| --- | --- | :---: | --- |
+| `id` | `uuid` | No | PRIMARY KEY |
+| `org_id` | `uuid` | No | REFERENCES orgs.id |
+| `board_id` | `uuid` | Yes | REFERENCES boards.id |
+| `user_id` | `uuid` | No | REFERENCES users.id |
+| `name` | `text` | No | — |
+| `query` | `jsonb` | Yes | — |
+| `pinned` | `boolean` | No | — |
+| `position` | `integer` | No | — |
+| `created_at` | `timestamp` | No | — |
+
+### `inbound_git_webhooks`
+
+| Column | Drizzle Type | Nullable | Constraints / References |
+| --- | --- | :---: | --- |
+| `id` | `uuid` | No | PRIMARY KEY |
+| `org_id` | `uuid` | No | REFERENCES orgs.id |
+| `board_id` | `uuid` | No | REFERENCES boards.id |
+| `provider` | `text` | No | — |
+| `name` | `text` | No | — |
+| `secret_ciphertext` | `text` | No | — |
+| `secret_iv` | `text` | No | — |
+| `secret_auth_tag` | `text` | No | — |
+| `secret_key_version` | `integer` | No | — |
+| `auto_transition` | `boolean` | No | — |
+| `review_column_id` | `uuid` | Yes | REFERENCES columns.id |
+| `done_column_id` | `uuid` | Yes | REFERENCES columns.id |
+| `enabled` | `boolean` | No | — |
+| `created_by_id` | `uuid` | Yes | REFERENCES users.id |
+| `created_at` | `timestamp` | No | — |
+
+### `intake_forms`
+
+| Column | Drizzle Type | Nullable | Constraints / References |
+| --- | --- | :---: | --- |
+| `id` | `uuid` | No | PRIMARY KEY |
+| `org_id` | `uuid` | No | REFERENCES orgs.id |
+| `board_id` | `uuid` | No | REFERENCES boards.id |
+| `column_id` | `uuid` | No | REFERENCES columns.id |
+| `slug` | `text` | No | UNIQUE |
+| `title` | `text` | No | — |
+| `description` | `text` | No | — |
+| `default_priority` | `text` | No | — |
+| `labels` | `text` | No | — |
+| `token_hash` | `text` | No | — |
+| `enabled` | `boolean` | No | — |
+| `created_by_id` | `uuid` | Yes | REFERENCES users.id |
+| `created_at` | `timestamp` | No | — |
+
+### `personal_access_tokens`
+
+| Column | Drizzle Type | Nullable | Constraints / References |
+| --- | --- | :---: | --- |
+| `id` | `uuid` | No | PRIMARY KEY |
+| `user_id` | `uuid` | No | REFERENCES users.id |
+| `name` | `text` | No | — |
+| `token_prefix` | `text` | No | — |
+| `token_hash` | `text` | No | UNIQUE |
+| `scopes` | `text` | No | — |
+| `last_used_at` | `timestamp` | Yes | — |
+| `expires_at` | `timestamp` | Yes | — |
+| `created_at` | `timestamp` | No | — |

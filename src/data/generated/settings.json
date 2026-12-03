@@ -143,6 +143,12 @@
         "type": "enum [\"light\", \"dark\", \"system\"]"
       },
       {
+        "defaultValue": "\"UTC\"",
+        "name": "timezone",
+        "range": "—",
+        "type": "string"
+      },
+      {
         "defaultValue": "\"YYYY-MM-DD HH:mm\"",
         "name": "dateTimeFormat",
         "range": "[ \"YYYY-MM-DD HH:mm\", \"MM/DD/YYYY hh:mm A\", \"DD/MM/YYYY HH:mm\", ]",
@@ -161,7 +167,7 @@
         "type": "array"
       },
       {
-        "defaultValue": "[ { name: \"Backlog\", wipLimit: null, color: \"#434B56\" }, { name: \"In Progress\", wipLimit: 5, color: \"#C84317\" }, { name: \"Review\", wipLimit: 3, color: \"#C2410C\" }, { name: \"Done\", wipLimit: null, color: \"#15803D\" }, ]",
+        "defaultValue": "[ { name: \"Backlog\", category: \"todo\", wipLimit: null, color: \"#434B56\" }, { name: \"In Progress\", category: \"active\", wipLimit: 5, color: \"#C84317\" }, { name: \"Review\", category: \"active\", wipLimit: 3, color: \"#C2410C\" }, { name: \"Done\", category: \"done\", wipLimit: null, color: \"#15803D\" }, ]",
         "name": "defaultColumns",
         "range": "—",
         "type": "array"

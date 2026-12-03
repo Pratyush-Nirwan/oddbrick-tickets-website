@@ -7,11 +7,13 @@ import { Aside, Tabs, TabItem } from "@astrojs/starlight/components";
 
 This guide is for operators managing backups, upgrades, and disaster recovery.
 
-{/* ROADMAP_ADMONITION_START:backup-restore-ui */}
-<Aside type="note" title="Planned for v1.0.0">
-Not available in v0.8.1-beta: [Backup and restore UI](/documentation/project/roadmap/#backup-restore-ui). See the [v1.0.0 Roadmap](/documentation/project/roadmap/).
-</Aside>
-{/* ROADMAP_ADMONITION_END */}
+## System Configuration Backup & Restore UI
+
+Organization admins can manage backups directly in **System Configuration -> Data & Backup** (`/dashboard/system/data-backup`):
+
+- **Automated Schedule**: Enable worker-driven periodic backups (`backups` setting in `system_settings`), configure interval hours, retention count, and whether to bundle MinIO objects.
+- **Manual Backups & Verification**: Trigger on-demand `.tar.gz` archives (`pg_dump` + MinIO objects + `manifest.json`) and verify archive + per-file SHA-256 checksums.
+- **Guarded Restore**: Run a non-destructive dry-run verification first, or execute a live restore by typing `RESTORE` in the confirmation dialog.
 
 ## Recommended Backup Schedule
 

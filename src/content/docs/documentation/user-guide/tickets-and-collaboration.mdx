@@ -7,26 +7,28 @@ import { Aside } from "@astrojs/starlight/components";
 
 This guide is for engineering team members (`admin`, `lead`, `member`; `viewer` has read-only access).
 
-{/* ROADMAP_ADMONITION_START:in-app-notifications-mentions,ticket-watchers,ticket-templates-recurring,presence-typing-indicators */}
-<Aside type="note" title="Planned for v1.0.0">
-Not available in v0.8.1-beta: [Ticket templates and recurring tickets](/documentation/project/roadmap/#ticket-templates-recurring). See the [v1.0.0 Roadmap](/documentation/project/roadmap/).
-</Aside>
-{/* ROADMAP_ADMONITION_END */}
-
 <Aside type="note">
 **Role note**: Creating, editing, moving, and commenting on tickets requires `member` or higher. Teams using `developer` and `tester` sub-roles enforce column-transition rules unless overridden by a `lead` or `admin`.
 </Aside>
 
 ## Creating & Editing Tickets
 
-1. Click **+ New Ticket** in the top bar, press `c`, or run `/new <title>` in the Command Bar.
+1. Click **+ New Ticket** in the top bar (optionally picking a saved **Ticket Template**), press `c`, or run `/new <title>` in the Command Bar.
 2. Click any ticket card to open the detail inspector panel:
    - **Title & Markdown Description**: Supports headings, lists, code blocks, and inline formatting.
    - **Priority**: `urgent`, `high`, `medium`, `low`, or `none`.
    - **Assignee**: Assign to yourself or a team member.
    - **Labels & Due Date**: Tag tickets and set target dates (shown in Calendar view).
+   - **Checklist Subtasks**: Add, toggle, reorder, and delete subtasks (`completed/total` progress appears on cards and rows).
+   - **Dependencies**: Link `Blocked by` / `Blocks` relations by ticket key with automatic cycle detection (`/depends`).
 
 ![Patchwork ticket detail panel](../../../../assets/screenshots/ticket-panel-light.png)
+
+## Sprints, Templates & Bulk Actions
+
+- **Sprints**: Open **Sprints** in the board header to create upcoming/active sprints, roll over unfinished tickets on completion, view burndown and velocity charts, or assign tickets via `/sprint`.
+- **Templates & Recurring Tickets**: Open **Templates** in the board header to save reusable ticket templates or schedule daily, weekly, or monthly recurring tickets.
+- **Multi-Select Bulk Actions**: `Shift`-click or `Cmd`/`Ctrl`-click Kanban cards (or use List checkboxes) to bulk move, assign, label, prioritize, assign a sprint, or archive tickets.
 
 ## Moving Tickets & Workflow Rules
 

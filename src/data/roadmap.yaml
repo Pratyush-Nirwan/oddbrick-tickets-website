@@ -1,4 +1,4 @@
-currentVersion: "v0.8.1-beta"
+currentVersion: "v0.9.0"
 targetVersion: "v1.0.0"
 
 categories:
@@ -17,12 +17,12 @@ items:
   - id: "ticket-dependencies-subtasks"
     title: "Ticket dependencies and subtasks"
     category: "ticketing-and-workflow"
-    summary: "Tickets will support blocked-by and blocks relations, checklist subtasks, and blocked badges on Kanban cards. Slash commands for managing dependencies and subtasks are planned (command names to be decided; /link remains reserved for Git/GitLab URLs)."
-    status: "planned"
+    summary: "Tickets support blocked-by and blocks relations with cycle detection, checklist subtasks, blocked/subtask badges on cards, and /depends and /subtask slash commands."
+    status: "shipped"
     target: "v1.0.0"
-    shippedIn: ""
+    shippedIn: "v0.9.0"
     dependsOn: []
-    notes: "Command names to be decided; /link already exists for GitHub/GitLab URLs."
+    notes: "/link remains reserved for GitHub/GitLab URLs."
     codeSignals:
       commands: ["subtask", "depends", "blocks"]
       tables: ["ticket_dependencies", "ticket_subtasks"]
@@ -30,10 +30,10 @@ items:
   - id: "sprints-cycles"
     title: "Sprints and cycles"
     category: "ticketing-and-workflow"
-    summary: "Boards will support time-boxed iterations with active, upcoming, and completed states, burndown and velocity tracking, and a sprint filter."
-    status: "planned"
+    summary: "Boards support time-boxed sprints with upcoming, active, and completed states, unfinished-ticket rollover, burndown and velocity charts, and sprint filtering."
+    status: "shipped"
     target: "v1.0.0"
-    shippedIn: ""
+    shippedIn: "v0.9.0"
     dependsOn: []
     codeSignals:
       commands: ["sprint"]
@@ -42,32 +42,31 @@ items:
   - id: "ticket-templates-recurring"
     title: "Ticket templates and recurring tickets"
     category: "ticketing-and-workflow"
-    summary: "Teams will be able to define reusable field and markdown templates (for example Bug Report, Incident, Release Checklist) and schedule recurring tickets via a background worker (details to be decided)."
-    status: "planned"
+    summary: "Teams can define reusable markdown and field templates and schedule daily, weekly, or monthly recurring tickets via the background worker."
+    status: "shipped"
     target: "v1.0.0"
-    shippedIn: ""
+    shippedIn: "v0.9.0"
     dependsOn: []
-    notes: "Background worker scheduling details to be decided."
     codeSignals:
       tables: ["ticket_templates", "recurring_tickets"]
 
   - id: "bulk-actions-multiselect"
     title: "Bulk actions and multi-select"
     category: "ticketing-and-workflow"
-    summary: "Users will be able to Shift-click or Cmd/Ctrl-click cards on a board to bulk move, assign, label, or archive tickets in one action."
-    status: "planned"
+    summary: "Users can Shift-click or Cmd/Ctrl-click cards and list rows to bulk move, assign, label, prioritize, assign sprint, or archive tickets."
+    status: "shipped"
     target: "v1.0.0"
-    shippedIn: ""
+    shippedIn: "v0.9.0"
     dependsOn: []
     codeSignals: {}
 
   - id: "saved-views-filters"
     title: "Saved views and custom filters"
     category: "ticketing-and-workflow"
-    summary: "Users will be able to save filter queries as pinned views in the sidebar for quick access."
-    status: "planned"
+    summary: "Users can pin board filter queries as Saved Views in the sidebar for one-click access."
+    status: "shipped"
     target: "v1.0.0"
-    shippedIn: ""
+    shippedIn: "v0.9.0"
     dependsOn: []
     codeSignals:
       tables: ["saved_views"]
@@ -120,63 +119,67 @@ items:
   - id: "list-table-view"
     title: "List and table view"
     category: "views-and-analytics"
-    summary: "Boards will include a sortable, inline-editable table view alongside the existing Kanban board and Calendar views."
-    status: "planned"
+    summary: "Boards include a sortable, paginated, inline-editable table view alongside the Kanban board and Calendar views."
+    status: "shipped"
     target: "v1.0.0"
-    shippedIn: ""
+    shippedIn: "v0.9.0"
     dependsOn: []
-    codeSignals: {}
+    codeSignals:
+      routes: ["/api/boards/[boardId]/tickets"]
+      commands: ["view"]
 
   - id: "my-work"
     title: "My Work"
     category: "views-and-analytics"
-    summary: "A cross-board personal view will gather tickets assigned to you, created by you, and due soon."
-    status: "planned"
+    summary: "A cross-board personal workspace gathers tickets assigned to you, watched by you, created by you, due soon, and overdue."
+    status: "shipped"
     target: "v1.0.0"
-    shippedIn: ""
+    shippedIn: "v0.9.0"
     dependsOn: []
-    codeSignals: {}
+    codeSignals:
+      routes: ["/my-work", "/api/my-work"]
+      commands: ["my-work"]
 
   - id: "cycle-time-wip-metrics"
     title: "Cycle time and WIP metrics"
     category: "views-and-analytics"
-    summary: "Teams will be able to view lead time, cycle time per column, throughput, and bottleneck charts derived from existing activity history."
-    status: "planned"
+    summary: "Teams can view lead time, cycle time, weekly throughput, time in column, and WIP limit charts derived from activity history."
+    status: "shipped"
     target: "v1.0.0"
-    shippedIn: ""
+    shippedIn: "v0.9.0"
     dependsOn: []
-    codeSignals: {}
+    codeSignals:
+      routes: ["/api/boards/[boardId]/analytics"]
+      commands: ["view"]
 
   - id: "inbound-git-webhooks"
     title: "Inbound GitHub and GitLab webhooks"
     category: "git-and-developer-integrations"
-    summary: "Patchwork will automatically link commits, pull requests, and merge requests that mention a ticket key, with optional column transitions (for example to In Review on PR open and Done on merge; details to be decided)."
-    status: "planned"
+    summary: "Patchwork automatically links commits, pull requests, and merge requests that mention a ticket key, with HMAC/token verification and optional Review/Done column transitions."
+    status: "shipped"
     target: "v1.0.0"
-    shippedIn: ""
+    shippedIn: "v0.9.0"
     dependsOn: []
-    notes: "Webhook secret/transition rules to be decided."
     codeSignals: {}
 
   - id: "email-to-ticket-intake"
     title: "Email-to-ticket and public intake form"
     category: "git-and-developer-integrations"
-    summary: "Organizations will be able to accept external bug reports via a token-protected intake form or an email/webhook bridge (details to be decided)."
-    status: "planned"
+    summary: "Organizations can accept external bug reports via token-protected /intake/[slug] forms or the /api/intake/email bridge with rate limiting."
+    status: "shipped"
     target: "v1.0.0"
-    shippedIn: ""
+    shippedIn: "v0.9.0"
     dependsOn: []
-    notes: "Intake authentication and routing details to be decided."
     codeSignals:
       tables: ["intake_forms"]
 
   - id: "personal-api-tokens"
     title: "Personal API tokens"
     category: "git-and-developer-integrations"
-    summary: "Users will be able to create scoped personal access tokens for scripts and CI pipelines to call a REST API."
-    status: "planned"
+    summary: "Users can create scoped personal access tokens (pw_pat_...) with expiration presets for scripts and CI pipelines to call the REST API."
+    status: "shipped"
     target: "v1.0.0"
-    shippedIn: ""
+    shippedIn: "v0.9.0"
     dependsOn: []
     codeSignals:
       tables: ["api_tokens", "personal_access_tokens"]
@@ -184,34 +187,32 @@ items:
   - id: "audit-log-viewer"
     title: "Audit log viewer"
     category: "security-audit-and-operations"
-    summary: "System Configuration will add a searchable, exportable admin log of authentication events, role changes, exports, and destructive actions."
-    status: "planned"
+    summary: "System Configuration includes a searchable, filterable, CSV-exportable admin log of authentication events, passkey changes, role updates, exports, backups, and destructive actions."
+    status: "shipped"
     target: "v1.0.0"
-    shippedIn: ""
+    shippedIn: "v0.9.0"
     dependsOn: []
     codeSignals:
       tables: ["audit_logs", "audit_log"]
 
   - id: "two-factor-passkeys-sso"
-    title: "Two-factor authentication, passkeys, and SSO"
+    title: "Passkeys (WebAuthn)"
     category: "security-audit-and-operations"
-    summary: "Authentication will add optional TOTP two-factor authentication, WebAuthn passkeys, and OIDC single sign-on (for example Authentik, Keycloak, GitHub, Google; details to be decided)."
-    status: "planned"
+    summary: "WebAuthn passkeys support passwordless and email-hinted sign-in with ES256, RS256, and EdDSA credentials."
+    status: "shipped"
     target: "v1.0.0"
-    shippedIn: ""
+    shippedIn: "v0.9.0"
     dependsOn: []
-    notes: "OIDC provider configuration and account-linking details to be decided."
     codeSignals:
-      tables: ["user_passkeys", "sso_providers", "oidc_providers"]
-      envVars: ["OIDC_CLIENT_ID", "OIDC_ISSUER"]
+      tables: ["user_passkeys"]
 
   - id: "backup-restore-ui"
     title: "Backup and restore UI"
     category: "security-audit-and-operations"
-    summary: "System Configuration will add scheduled database and storage backups with export and verification status alongside the existing manual backup commands."
-    status: "planned"
+    summary: "System Configuration provides scheduled PostgreSQL and MinIO backup archives, SHA-256 checksum verification, download, and guarded dry-run/live restore alongside manual CLI commands."
+    status: "shipped"
     target: "v1.0.0"
-    shippedIn: ""
+    shippedIn: "v0.9.0"
     dependsOn: []
     codeSignals:
       tables: ["backup_jobs", "backups"]

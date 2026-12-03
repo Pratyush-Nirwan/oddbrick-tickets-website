@@ -31,6 +31,9 @@ This reference is generated from `src/data/generated/commands.json` and `shortcu
 | `/label` | `/label ticket tag` | `member` | undoable | Add or remove a label on a ticket |
 | `/due` | `/due ticket date` | `member` | undoable | Set or clear a ticket due date |
 | `/comment` | `/comment ticket text` | `member` | no-history | Add a markdown comment to a ticket |
+| `/depends` | `/depends ticket blocker` | `member` | — | Mark a ticket as blocked by another ticket |
+| `/subtask` | `/subtask ticket title` | `member` | — | Add a checklist subtask to a ticket |
+| `/sprint` | `/sprint ticket sprint` | `member` | — | Assign a ticket to a sprint (or none for backlog) |
 | `/link` | `/link ticket url` | `member` | — | Attach a GitHub or GitLab URL to a ticket |
 | `/archive` | `/archive ticket` | `member` | destructive, no-history | Archive a ticket (hides it from active boards) |
 | `/delete` | `/delete ticket` | `member` | destructive, no-history | Permanently delete a ticket (requires confirmation) |
@@ -117,6 +120,36 @@ This reference is generated from `src/data/generated/commands.json` and `shortcu
   - `text` (markdown, required): Comment body in markdown
 - **Examples:** `/comment ticket: TELE-1 text: Verified locally on Windows`
 
+#### `/depends`
+
+- **Usage:** `/depends ticket blocker`
+- **Minimum role:** `member`
+- **Aliases:** `/blocked-by`
+- **Arguments:**
+  - `ticket` (key, required): Ticket key that is blocked
+  - `blocker` (key, required): Blocker ticket key
+- **Examples:** `/depends ticket: CORE-12 blocker: CORE-10`
+
+#### `/subtask`
+
+- **Usage:** `/subtask ticket title`
+- **Minimum role:** `member`
+- **Aliases:** `/todo`
+- **Arguments:**
+  - `ticket` (key, required): Ticket key
+  - `title` (subtask title, required): Subtask checklist item
+- **Examples:** `/subtask ticket: CORE-12 title: Write unit tests`
+
+#### `/sprint`
+
+- **Usage:** `/sprint ticket sprint`
+- **Minimum role:** `member`
+- **Aliases:** `/cycle`
+- **Arguments:**
+  - `ticket` (key, required): Ticket key
+  - `sprint` (sprint name, required): Sprint name, active, or none
+- **Examples:** `/sprint ticket: CORE-12 sprint: Sprint 1`, `/sprint ticket: CORE-12 sprint: none`
+
 #### `/link`
 
 - **Usage:** `/link ticket url`
@@ -173,9 +206,11 @@ This reference is generated from `src/data/generated/commands.json` and `shortcu
 | Command | Usage | Min Role | Flags | Description |
 | --- | --- | --- | --- | --- |
 | `/go` | `/go target` | `viewer` | — | Jump to a board, project, or team |
-| `/view` | `/view kanban|calendar` | `viewer` | — | Switch board view between Kanban and Calendar |
+| `/view` | `/view kanban|list|calendar|analytics` | `viewer` | — | Switch board view between Kanban, List, Calendar, and Analytics |
 | `/filter` | `/filter expr` | `viewer` | — | Filter the active board by priority, assignee, label, or clear filters |
 | `/sidebar` | `/sidebar` | `viewer` | — | Toggle the left workspace sidebar |
+| `/my-work` | `/my-work` | `viewer` | — | Open My Work cross-board personal workspace |
+| `/analytics` | `/analytics` | `admin` | — | Open Organization-wide Admin Analytics |
 | `/notifications` | `/notifications` | `viewer` | — | Open your notifications inbox |
 
 #### `/go`
@@ -189,11 +224,11 @@ This reference is generated from `src/data/generated/commands.json` and `shortcu
 
 #### `/view`
 
-- **Usage:** `/view kanban|calendar`
+- **Usage:** `/view kanban|list|calendar|analytics`
 - **Minimum role:** `viewer`
 - **Arguments:**
-  - `mode` (view, required): Board layout mode (kanban or calendar)
-- **Examples:** `/view mode: calendar`, `/view mode: kanban`
+  - `mode` (view, required): Board layout mode (kanban, list, calendar, or analytics)
+- **Examples:** `/view mode: calendar`, `/view mode: kanban`, `/view mode: list`, `/view mode: analytics`
 
 #### `/filter`
 
@@ -208,6 +243,20 @@ This reference is generated from `src/data/generated/commands.json` and `shortcu
 - **Usage:** `/sidebar`
 - **Minimum role:** `viewer`
 - **Examples:** `/sidebar`
+
+#### `/my-work`
+
+- **Usage:** `/my-work`
+- **Minimum role:** `viewer`
+- **Aliases:** `/mywork`, `/inbox`
+- **Examples:** `/my-work`
+
+#### `/analytics`
+
+- **Usage:** `/analytics`
+- **Minimum role:** `admin`
+- **Aliases:** `/org-analytics`
+- **Examples:** `/analytics`
 
 #### `/notifications`
 

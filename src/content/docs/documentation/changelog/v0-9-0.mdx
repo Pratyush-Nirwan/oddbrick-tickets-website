@@ -1,0 +1,116 @@
+---
+title: "v0.9.0"
+description: "Release notes for Patchwork v0.9.0 (2026-12-03)."
+sidebar:
+  label: "v0.9.0"
+  order: 2
+---
+
+{/* Generated file, do not edit. Run `npm run generate` to update. */}
+
+import { Aside, Badge } from "@astrojs/starlight/components";
+
+<div class="pw-cl-meta">
+  <Badge text="Stable" variant="success" /> <time class="pw-cl-date" datetime="2026-12-03">Released 2026-12-03</time> <span class="pw-cl-meta-count">21 changes</span> <a class="pw-cl-back-link" href="/documentation/changelog/">&larr; All releases</a>
+</div>
+
+<Aside type="tip" title="Highlights">
+- Patchwork now ships List/Table views, My Work, Board & Org Analytics, Sprints, Dependencies & Subtasks, Templates & Recurring Tickets, Bulk Actions, and Saved Views.
+- Security and operations now include WebAuthn passkeys, scoped Personal API Tokens, an Audit Log viewer, and scheduled Backup & Restore UI.
+- External intake is now supported via HMAC-verified inbound GitHub/GitLab webhooks, `/intake/[slug]` public forms, and `/api/intake/email`.
+</Aside>
+
+<nav class="pw-cl-jump" aria-label="Change categories">
+  <a class="pw-cl-jump-pill" data-cat="added" href="#added">Added <span>18</span></a>
+  <a class="pw-cl-jump-pill" data-cat="fixed" href="#fixed">Fixed <span>3</span></a>
+</nav>
+
+<div class="pw-cl-measure">
+<section id="added" class="pw-cl-section" data-cat="added">
+
+## Added <span class="pw-cl-cat-count">18</span>
+
+<div class="pw-cl-list pw-cl-list--release">
+  <div class="pw-cl-scope-group">
+    <span class="pw-cl-scope">Boards</span>
+    <ul class="pw-cl-scope-items">
+      <li>Added `Shift`/`Cmd`/`Ctrl`-click multi-select bulk actions and pinned sidebar Saved Views.</li>
+      <li>Added a cross-board `/my-work` workspace with Assigned, Watching, Created, Due soon, and Overdue tabs.</li>
+      <li>Added a sortable, paginated, inline-editable List and Table board view plus `/view list` command.</li>
+      <li>Added admin-only `/analytics` organization-wide telemetry, team/board matrix, risk mix, and CSV export.</li>
+      <li>Added board Cycle Time, Lead Time, Throughput, Time in Column, and WIP metrics with SVG charts and table toggles.</li>
+      <li>Added board sprints (`upcoming`, `active`, `completed`), ticket rollover, burndown/velocity charts, and `/sprint` command.</li>
+    </ul>
+  </div>
+  <div class="pw-cl-scope-group">
+    <span class="pw-cl-scope">Tickets</span>
+    <ul class="pw-cl-scope-items">
+      <li>Added board ticket templates and worker-scheduled daily/weekly/monthly recurring ticket generation.</li>
+      <li>Added cycle-checked ticket dependencies, checklist subtasks, board badges, and `/depends` + `/subtask` commands.</li>
+      <li>Added token-protected `/intake/[slug]` public bug-report forms and `/api/intake/email` bridge.</li>
+      <li>Hardened single-writer ticket activity logs, workflow column categories, and historical backfill migration.</li>
+    </ul>
+  </div>
+  <div class="pw-cl-scope-group">
+    <span class="pw-cl-scope">System Configuration</span>
+    <ul class="pw-cl-scope-items">
+      <li>Added append-only security audit logging, `/api/system/audit-logs`, and a filterable CSV-exportable Audit Log viewer.</li>
+      <li>Added organization timezone setting and default column workflow categories in Appearance settings.</li>
+      <li>Added scheduled PostgreSQL and MinIO backup archives, SHA-256 verification, download, and guarded restore UI.</li>
+    </ul>
+  </div>
+  <div class="pw-cl-scope-group">
+    <span class="pw-cl-scope">Security</span>
+    <ul class="pw-cl-scope-items">
+      <li>Added scoped personal access tokens (`pw_pat_...`) with Bearer auth and Account Settings UI.</li>
+      <li>Added WebAuthn passkey registration, management, and passwordless sign-in alongside email and password.</li>
+    </ul>
+  </div>
+  <div class="pw-cl-scope-group">
+    <span class="pw-cl-scope">Webhooks</span>
+    <ul class="pw-cl-scope-items">
+      <li>Added HMAC/token-verified inbound GitHub & GitLab webhooks for auto-linking PRs/commits and transitions.</li>
+    </ul>
+  </div>
+  <div class="pw-cl-scope-group">
+    <span class="pw-cl-scope">Interface</span>
+    <ul class="pw-cl-scope-items">
+      <li>Added custom `404` and `500` error boundary pages with retry and workspace recovery actions.</li>
+      <li>Replaced the stacked org list with a compact org switcher dropdown and streamlined the workspace sidebar.</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section id="fixed" class="pw-cl-section" data-cat="fixed">
+
+## Fixed <span class="pw-cl-cat-count">3</span>
+
+<div class="pw-cl-list pw-cl-list--release">
+  <div class="pw-cl-scope-group">
+    <span class="pw-cl-scope">Installer</span>
+    <ul class="pw-cl-scope-items">
+      <li>Updated `getMigrationStatus` and diagnostics to track migrations `0012` through `0023`.</li>
+    </ul>
+  </div>
+  <div class="pw-cl-scope-group">
+    <span class="pw-cl-scope">Security</span>
+    <ul class="pw-cl-scope-items">
+      <li>Closed `POST /api/auth/register` on un-setup instances so public registration cannot bypass the Admin Setup Token.</li>
+    </ul>
+  </div>
+  <div class="pw-cl-scope-group">
+    <span class="pw-cl-scope">Interface</span>
+    <ul class="pw-cl-scope-items">
+      <li>Added modal `Escape` dismissal, control `aria-label` attributes, keyboard-focusable columns, and contrast fixes.</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+</div>
+
+<nav class="pw-cl-pager" aria-label="Release navigation">
+  <a class="pw-cl-pager-link" href="/documentation/changelog/v0-8-1-beta/"><span class="pw-cl-pager-dir">&larr; Previous</span><span class="pw-cl-pager-ver">v0.8.1-beta</span></a>
+  <a class="pw-cl-pager-link pw-cl-pager-link--next" href="/documentation/changelog/unreleased/"><span class="pw-cl-pager-dir">Next &rarr;</span><span class="pw-cl-pager-ver">Unreleased</span></a>
+</nav>

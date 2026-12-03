@@ -294,6 +294,111 @@
     "usage": "/comment ticket text"
   },
   {
+    "aliases": [
+      "blocked-by"
+    ],
+    "args": [
+      {
+        "argType": "word",
+        "autocomplete": "ticket",
+        "description": "Ticket key that is blocked",
+        "label": "ticket",
+        "name": "key",
+        "required": true,
+        "typeName": "key"
+      },
+      {
+        "argType": "word",
+        "autocomplete": "ticket",
+        "description": "Blocker ticket key",
+        "label": "blocker",
+        "name": "blocker",
+        "required": true,
+        "typeName": "key"
+      }
+    ],
+    "category": "Tickets",
+    "description": "Mark a ticket as blocked by another ticket",
+    "examples": [
+      "/depends ticket: CORE-12 blocker: CORE-10"
+    ],
+    "execution": "server",
+    "minRole": "member",
+    "name": "depends",
+    "usage": "/depends ticket blocker"
+  },
+  {
+    "aliases": [
+      "todo"
+    ],
+    "args": [
+      {
+        "argType": "word",
+        "autocomplete": "ticket",
+        "description": "Ticket key",
+        "label": "ticket",
+        "name": "key",
+        "required": true,
+        "typeName": "key"
+      },
+      {
+        "argType": "text",
+        "autocomplete": "none",
+        "description": "Subtask checklist item",
+        "greedyText": true,
+        "label": "title",
+        "name": "title",
+        "required": true,
+        "typeName": "subtask title"
+      }
+    ],
+    "category": "Tickets",
+    "description": "Add a checklist subtask to a ticket",
+    "examples": [
+      "/subtask ticket: CORE-12 title: Write unit tests"
+    ],
+    "execution": "server",
+    "minRole": "member",
+    "name": "subtask",
+    "usage": "/subtask ticket title"
+  },
+  {
+    "aliases": [
+      "cycle"
+    ],
+    "args": [
+      {
+        "argType": "word",
+        "autocomplete": "ticket",
+        "description": "Ticket key",
+        "label": "ticket",
+        "name": "key",
+        "required": true,
+        "typeName": "key"
+      },
+      {
+        "argType": "text",
+        "autocomplete": "none",
+        "description": "Sprint name, active, or none",
+        "greedyText": true,
+        "label": "sprint",
+        "name": "sprint",
+        "required": true,
+        "typeName": "sprint name"
+      }
+    ],
+    "category": "Tickets",
+    "description": "Assign a ticket to a sprint (or none for backlog)",
+    "examples": [
+      "/sprint ticket: CORE-12 sprint: Sprint 1",
+      "/sprint ticket: CORE-12 sprint: none"
+    ],
+    "execution": "server",
+    "minRole": "member",
+    "name": "sprint",
+    "usage": "/sprint ticket sprint"
+  },
+  {
     "aliases": [],
     "args": [
       {
@@ -410,25 +515,27 @@
       {
         "argType": "choice",
         "autocomplete": "view",
-        "description": "Board layout mode (kanban or calendar)",
+        "description": "Board layout mode (kanban, list, calendar, or analytics)",
         "label": "mode",
         "name": "mode",
         "required": true,
         "typeName": "view",
-        "usageLabel": "kanban|calendar"
+        "usageLabel": "kanban|list|calendar|analytics"
       }
     ],
     "category": "Navigation",
-    "description": "Switch board view between Kanban and Calendar",
+    "description": "Switch board view between Kanban, List, Calendar, and Analytics",
     "examples": [
       "/view mode: calendar",
-      "/view mode: kanban"
+      "/view mode: kanban",
+      "/view mode: list",
+      "/view mode: analytics"
     ],
     "execution": "client",
     "minRole": "viewer",
     "name": "view",
     "navigation": true,
-    "usage": "/view kanban|calendar"
+    "usage": "/view kanban|list|calendar|analytics"
   },
   {
     "aliases": [],
@@ -469,6 +576,39 @@
     "name": "sidebar",
     "navigation": true,
     "usage": "/sidebar"
+  },
+  {
+    "aliases": [
+      "mywork",
+      "inbox"
+    ],
+    "args": [],
+    "category": "Navigation",
+    "description": "Open My Work cross-board personal workspace",
+    "examples": [
+      "/my-work"
+    ],
+    "execution": "client",
+    "minRole": "viewer",
+    "name": "my-work",
+    "navigation": true,
+    "usage": "/my-work"
+  },
+  {
+    "aliases": [
+      "org-analytics"
+    ],
+    "args": [],
+    "category": "Navigation",
+    "description": "Open Organization-wide Admin Analytics",
+    "examples": [
+      "/analytics"
+    ],
+    "execution": "client",
+    "minRole": "admin",
+    "name": "analytics",
+    "navigation": true,
+    "usage": "/analytics"
   },
   {
     "aliases": [],

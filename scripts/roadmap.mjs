@@ -339,17 +339,16 @@ export function renderRoadmapPage(roadmap, meta) {
     lines.push(`</div>`, `</section>`, "");
   }
 
+  lines.push(`## Known Limitations in ${currentVer}`, "");
+  if (plannedItems.length > 0) {
+    lines.push(
+      `The following capabilities are **not yet available in ${currentVer}** and are tracked in the ${targetVer} roadmap above.`,
+      ""
+    );
+  } else {
+    lines.push(`All ${targetVer} roadmap capabilities are shipped in ${currentVer}.`, "");
+  }
   lines.push(
-    `## Known Limitations in ${currentVer}`,
-    "",
-    `The following capabilities are **not yet available in ${currentVer}** and are tracked in the ${targetVer} roadmap above:`,
-    "",
-    `- **Inbound GitHub and GitLab webhooks**: Planned for ${targetVer} ([Git and Developer Integrations](#git-and-developer-integrations)).`,
-    `- **Email-to-ticket intake**: Planned for ${targetVer} ([Git and Developer Integrations](#git-and-developer-integrations)).`,
-    `- **Standalone audit log viewer**: Planned for ${targetVer} ([Security, Audit, and Operations](#security-audit-and-operations)).`,
-    `- **Personal API tokens (PATs) and public REST API**: Planned for ${targetVer} ([Git and Developer Integrations](#git-and-developer-integrations)).`,
-    `- **2FA, passkeys, and SSO / OAuth login**: Planned for ${targetVer} ([Security, Audit, and Operations](#security-audit-and-operations)).`,
-    "",
     "### Out of Scope (Not on the Roadmap)",
     "",
     "- **Docker / container images**: Patchwork is intentionally native-only on Windows and Linux.",

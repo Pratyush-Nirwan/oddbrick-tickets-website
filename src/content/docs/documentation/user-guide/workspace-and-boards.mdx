@@ -7,11 +7,7 @@ import { Aside } from "@astrojs/starlight/components";
 
 This guide is for all workspace users (`admin`, `lead`, `member`, and `viewer`).
 
-{/* ROADMAP_ADMONITION_START:ticket-dependencies-subtasks,sprints-cycles,list-table-view,bulk-actions-multiselect */}
-<Aside type="note" title="Planned for v1.0.0">
-Not available in v0.8.1-beta: [Ticket dependencies and subtasks](/documentation/project/roadmap/#ticket-dependencies-subtasks), [Sprints and cycles](/documentation/project/roadmap/#sprints-cycles), [List and table view](/documentation/project/roadmap/#list-table-view), [Bulk actions and multi-select](/documentation/project/roadmap/#bulk-actions-multiselect). See the [v1.0.0 Roadmap](/documentation/project/roadmap/).
-</Aside>
-{/* ROADMAP_ADMONITION_END */}
+
 
 <Aside type="note">
 **Role note**: Viewers can browse boards and switch between Board and Calendar views. Members can move tickets between columns. Only Admins and Team Leads can create, rename, delete, or drag-reorder Kanban columns.
@@ -38,7 +34,22 @@ Toggle the navigation rail with `[` (customizable in Keyboard Shortcuts).
 
 - **Creating & editing columns** (`admin` / `lead`): Click **Add Column** in the top bar or edit a column header to set a name, color, and optional WIP limit.
 - **Reordering columns** (`admin` / `lead`): Drag the column grip handle horizontally to reorder columns.
+- **Column workflow categories** (`admin` / `lead`): Each column has a workflow category (`Todo`, `Active`, or `Done`) used by Cycle Time and Lead Time analytics.
 - **WIP capacity gauge**: Columns with a WIP limit show a progress track under the column title that turns red when the ticket count exceeds the limit.
+
+## Board Views & My Work
+
+Use the header view switcher or `/view <mode>` in the Command Palette to switch any board between:
+
+- **Board** (`kanban`): Drag-and-drop columns with WIP gauges.
+- **List** (`list`): Server-sorted, paginated table (`Key`, `Title`, `Status`, `Priority`, `Assignee`, `Labels`, `Due Date`, `Updated`) with inline editing for `member`, `lead`, and `admin` roles.
+- **Calendar** (`calendar`): Monthly schedule of due dates.
+- **Analytics** (`analytics`): Cycle Time, Lead Time, Weekly Throughput, Time in Column (average & median line graph), WIP Limit charts (`7d`, `30d`, `90d`), and **Person-wise Performance** leaderboard cards with SVG ring gauges and **View as table** toggles.
+  - **Role-based scope**: `member` and `viewer` roles see analytics for **My Tickets** (`assigneeId === userId`) only; team `lead`s see **Team** and **My Tickets**; `admin`s can switch between **All**, **Team**, and **My Tickets**.
+
+Open **My Work** (`/my-work` or `/my-work` in the Command Palette) from the left rail to view `Assigned`, `Watching`, `Created by me`, `Due soon` (next 7 days in the org timezone), and `Overdue` tickets across all accessible teams while keeping the workspace sidebar available.
+
+Use the compact **Organization Switcher** dropdown at the top of the left rail to switch between organizations or create a new one. Unexpected route errors and missing pages render custom `404` / `500` recovery screens with **Try again** and **Back to Workspace** actions.
 
 ## Expected Result
 

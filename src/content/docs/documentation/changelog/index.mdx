@@ -1,6 +1,6 @@
 ---
 title: "Changelog"
-description: "What changed in each release of Patchwork (current: v0.8.1-beta)."
+description: "What changed in each release of Patchwork (current: v0.9.0)."
 sidebar:
   label: "Overview"
   order: 0
@@ -11,7 +11,7 @@ sidebar:
 import { Badge } from "@astrojs/starlight/components";
 
 <div class="pw-cl-intro">
-  <p class="pw-cl-intro-lead">Release history for Patchwork. Current release: <strong>v0.8.1-beta</strong>.</p>
+  <p class="pw-cl-intro-lead">Release history for Patchwork. Current release: <strong>v0.9.0</strong>.</p>
   <div class="pw-cl-intro-links">
     <a href="/documentation/project/roadmap/">v1.0.0 Roadmap</a>
     <span aria-hidden="true">&middot;</span>
@@ -28,10 +28,26 @@ import { Badge } from "@astrojs/starlight/components";
 </div>
 
 <div class="pw-cl-timeline">
-<article class="pw-cl-release-row" data-cl-release="v0-8-1-beta" data-latest="true">
+<article class="pw-cl-release-row" data-cl-release="v0-9-0" data-latest="true">
   <span class="pw-cl-timeline-dot" aria-hidden="true"></span>
   <div class="pw-cl-release-header">
-    <div class="pw-cl-release-title"><h2><a href="/documentation/changelog/v0-8-1-beta/">v0.8.1-beta</a></h2> <Badge text="Beta" variant="caution" /> <span class="pw-cl-latest-pill">Latest</span></div>
+    <div class="pw-cl-release-title"><h2><a href="/documentation/changelog/v0-9-0/">v0.9.0</a></h2> <Badge text="Stable" variant="success" /> <span class="pw-cl-latest-pill">Latest</span></div>
+    <time class="pw-cl-date" datetime="2026-12-03">2026-12-03</time>
+  </div>
+  <div class="pw-cl-cat-pills"><span class="pw-cl-cat-pill" data-cat="added">18 added</span><span class="pw-cl-cat-pill" data-cat="fixed">3 fixed</span></div>
+  <ul class="pw-cl-highlights">
+    <li>Patchwork now ships List/Table views, My Work, Board & Org Analytics, Sprints, Dependencies & Subtasks, Templates & Recurring Tickets, Bulk Actions, and Saved Views.</li>
+    <li>Security and operations now include WebAuthn passkeys, scoped Personal API Tokens, an Audit Log viewer, and scheduled Backup & Restore UI.</li>
+    <li>External intake is now supported via HMAC-verified inbound GitHub/GitLab webhooks, `/intake/[slug]` public forms, and `/api/intake/email`.</li>
+  </ul>
+  <div class="pw-cl-release-footer">
+    <a class="pw-cl-btn" href="/documentation/changelog/v0-9-0/">View details <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</article>
+<article class="pw-cl-release-row" data-cl-release="v0-8-1-beta">
+  <span class="pw-cl-timeline-dot" aria-hidden="true"></span>
+  <div class="pw-cl-release-header">
+    <div class="pw-cl-release-title"><h2><a href="/documentation/changelog/v0-8-1-beta/">v0.8.1-beta</a></h2> <Badge text="Beta" variant="caution" /></div>
     <time class="pw-cl-date" datetime="2026-11-28">2026-11-28</time>
   </div>
   <div class="pw-cl-cat-pills"><span class="pw-cl-cat-pill" data-cat="added">2 added</span><span class="pw-cl-cat-pill" data-cat="changed">3 changed</span></div>

@@ -8,16 +8,21 @@
     "commands",
     "events",
     "health",
+    "intake",
     "links",
+    "my-work",
     "notifications",
     "orgs",
     "projects",
+    "saved-views",
     "search",
     "setup",
+    "sprints",
     "system",
     "teams",
     "tickets",
     "users",
+    "webhooks",
     "workspace"
   ],
   "tables": [
@@ -801,6 +806,15 @@
           "unique": false
         },
         {
+          "colName": "category",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "category",
+          "references": null,
+          "unique": false
+        },
+        {
           "colName": "position",
           "colType": "doublePrecision",
           "nullable": false,
@@ -983,6 +997,15 @@
           "nullable": true,
           "primaryKey": false,
           "propName": "dueDate",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "sprint_id",
+          "colType": "uuid",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "sprintId",
           "references": null,
           "unique": false
         },
@@ -2462,6 +2485,1317 @@
       ],
       "tableName": "worker_health",
       "varName": "workerHealth"
+    },
+    {
+      "columns": [
+        {
+          "colName": "id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": true,
+          "propName": "id",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "org_id",
+          "colType": "uuid",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "orgId",
+          "references": "orgs.id",
+          "unique": false
+        },
+        {
+          "colName": "actor_id",
+          "colType": "uuid",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "actorId",
+          "references": "users.id",
+          "unique": false
+        },
+        {
+          "colName": "actor_email",
+          "colType": "text",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "actorEmail",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "action",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "action",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "target_type",
+          "colType": "text",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "targetType",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "target_id",
+          "colType": "text",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "targetId",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "ip_address",
+          "colType": "text",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "ipAddress",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "user_agent",
+          "colType": "text",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "userAgent",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "metadata",
+          "colType": "jsonb",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "metadata",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "created_at",
+          "colType": "timestamp",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "createdAt",
+          "references": null,
+          "unique": false
+        }
+      ],
+      "tableName": "audit_logs",
+      "varName": "auditLogs"
+    },
+    {
+      "columns": [
+        {
+          "colName": "id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": true,
+          "propName": "id",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "user_id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "userId",
+          "references": "users.id",
+          "unique": false
+        },
+        {
+          "colName": "credential_id",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "credentialId",
+          "references": null,
+          "unique": true
+        },
+        {
+          "colName": "public_key_spki",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "publicKeySpki",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "cose_alg",
+          "colType": "integer",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "coseAlg",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "counter",
+          "colType": "integer",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "counter",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "transports",
+          "colType": "jsonb",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "transports",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "name",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "name",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "last_used_at",
+          "colType": "timestamp",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "lastUsedAt",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "created_at",
+          "colType": "timestamp",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "createdAt",
+          "references": null,
+          "unique": false
+        }
+      ],
+      "tableName": "user_passkeys",
+      "varName": "userPasskeys"
+    },
+    {
+      "columns": [
+        {
+          "colName": "id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": true,
+          "propName": "id",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "kind",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "kind",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "user_id",
+          "colType": "uuid",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "userId",
+          "references": "users.id",
+          "unique": false
+        },
+        {
+          "colName": "challenge_hash",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "challengeHash",
+          "references": null,
+          "unique": true
+        },
+        {
+          "colName": "payload",
+          "colType": "jsonb",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "payload",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "expires_at",
+          "colType": "timestamp",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "expiresAt",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "created_at",
+          "colType": "timestamp",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "createdAt",
+          "references": null,
+          "unique": false
+        }
+      ],
+      "tableName": "auth_challenges",
+      "varName": "authChallenges"
+    },
+    {
+      "columns": [
+        {
+          "colName": "id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": true,
+          "propName": "id",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "org_id",
+          "colType": "uuid",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "orgId",
+          "references": "orgs.id",
+          "unique": false
+        },
+        {
+          "colName": "kind",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "kind",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "status",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "status",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "size_bytes",
+          "colType": "bigint",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "sizeBytes",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "checksum_sha256",
+          "colType": "text",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "checksumSha256",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "storage_path",
+          "colType": "text",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "storagePath",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "verified_at",
+          "colType": "timestamp",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "verifiedAt",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "error_message",
+          "colType": "text",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "errorMessage",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "created_by",
+          "colType": "uuid",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "createdBy",
+          "references": "users.id",
+          "unique": false
+        },
+        {
+          "colName": "created_at",
+          "colType": "timestamp",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "createdAt",
+          "references": null,
+          "unique": false
+        }
+      ],
+      "tableName": "backup_jobs",
+      "varName": "backupJobs"
+    },
+    {
+      "columns": [
+        {
+          "colName": "id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": true,
+          "propName": "id",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "blocker_ticket_id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "blockerTicketId",
+          "references": "tickets.id",
+          "unique": false
+        },
+        {
+          "colName": "blocked_ticket_id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "blockedTicketId",
+          "references": "tickets.id",
+          "unique": false
+        },
+        {
+          "colName": "created_by_id",
+          "colType": "uuid",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "createdById",
+          "references": "users.id",
+          "unique": false
+        },
+        {
+          "colName": "created_at",
+          "colType": "timestamp",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "createdAt",
+          "references": null,
+          "unique": false
+        }
+      ],
+      "tableName": "ticket_dependencies",
+      "varName": "ticketDependencies"
+    },
+    {
+      "columns": [
+        {
+          "colName": "id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": true,
+          "propName": "id",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "ticket_id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "ticketId",
+          "references": "tickets.id",
+          "unique": false
+        },
+        {
+          "colName": "title",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "title",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "completed",
+          "colType": "boolean",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "completed",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "position",
+          "colType": "integer",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "position",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "created_by_id",
+          "colType": "uuid",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "createdById",
+          "references": "users.id",
+          "unique": false
+        },
+        {
+          "colName": "created_at",
+          "colType": "timestamp",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "createdAt",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "updated_at",
+          "colType": "timestamp",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "updatedAt",
+          "references": null,
+          "unique": false
+        }
+      ],
+      "tableName": "ticket_subtasks",
+      "varName": "ticketSubtasks"
+    },
+    {
+      "columns": [
+        {
+          "colName": "id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": true,
+          "propName": "id",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "board_id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "boardId",
+          "references": "boards.id",
+          "unique": false
+        },
+        {
+          "colName": "name",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "name",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "goal",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "goal",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "status",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "status",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "start_date",
+          "colType": "timestamp",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "startDate",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "end_date",
+          "colType": "timestamp",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "endDate",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "completed_at",
+          "colType": "timestamp",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "completedAt",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "created_by_id",
+          "colType": "uuid",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "createdById",
+          "references": "users.id",
+          "unique": false
+        },
+        {
+          "colName": "created_at",
+          "colType": "timestamp",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "createdAt",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "updated_at",
+          "colType": "timestamp",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "updatedAt",
+          "references": null,
+          "unique": false
+        }
+      ],
+      "tableName": "sprints",
+      "varName": "sprints"
+    },
+    {
+      "columns": [
+        {
+          "colName": "id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": true,
+          "propName": "id",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "board_id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "boardId",
+          "references": "boards.id",
+          "unique": false
+        },
+        {
+          "colName": "name",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "name",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "title_template",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "titleTemplate",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "description_template",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "descriptionTemplate",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "priority",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "priority",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "labels",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "labels",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "subtasks",
+          "colType": "jsonb",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "subtasks",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "created_by_id",
+          "colType": "uuid",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "createdById",
+          "references": "users.id",
+          "unique": false
+        },
+        {
+          "colName": "created_at",
+          "colType": "timestamp",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "createdAt",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "updated_at",
+          "colType": "timestamp",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "updatedAt",
+          "references": null,
+          "unique": false
+        }
+      ],
+      "tableName": "ticket_templates",
+      "varName": "ticketTemplates"
+    },
+    {
+      "columns": [
+        {
+          "colName": "id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": true,
+          "propName": "id",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "board_id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "boardId",
+          "references": "boards.id",
+          "unique": false
+        },
+        {
+          "colName": "column_id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "columnId",
+          "references": "columns.id",
+          "unique": false
+        },
+        {
+          "colName": "template_id",
+          "colType": "uuid",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "templateId",
+          "references": "ticketTemplates.id",
+          "unique": false
+        },
+        {
+          "colName": "name",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "name",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "title",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "title",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "description",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "description",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "priority",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "priority",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "labels",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "labels",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "assignee_id",
+          "colType": "uuid",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "assigneeId",
+          "references": "users.id",
+          "unique": false
+        },
+        {
+          "colName": "cadence",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "cadence",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "interval_value",
+          "colType": "integer",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "intervalValue",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "enabled",
+          "colType": "boolean",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "enabled",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "next_run_at",
+          "colType": "timestamp",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "nextRunAt",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "last_run_at",
+          "colType": "timestamp",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "lastRunAt",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "created_by_id",
+          "colType": "uuid",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "createdById",
+          "references": "users.id",
+          "unique": false
+        },
+        {
+          "colName": "created_at",
+          "colType": "timestamp",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "createdAt",
+          "references": null,
+          "unique": false
+        }
+      ],
+      "tableName": "recurring_tickets",
+      "varName": "recurringTickets"
+    },
+    {
+      "columns": [
+        {
+          "colName": "id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": true,
+          "propName": "id",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "org_id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "orgId",
+          "references": "orgs.id",
+          "unique": false
+        },
+        {
+          "colName": "board_id",
+          "colType": "uuid",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "boardId",
+          "references": "boards.id",
+          "unique": false
+        },
+        {
+          "colName": "user_id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "userId",
+          "references": "users.id",
+          "unique": false
+        },
+        {
+          "colName": "name",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "name",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "query",
+          "colType": "jsonb",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "query",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "pinned",
+          "colType": "boolean",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "pinned",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "position",
+          "colType": "integer",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "position",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "created_at",
+          "colType": "timestamp",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "createdAt",
+          "references": null,
+          "unique": false
+        }
+      ],
+      "tableName": "saved_views",
+      "varName": "savedViews"
+    },
+    {
+      "columns": [
+        {
+          "colName": "id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": true,
+          "propName": "id",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "org_id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "orgId",
+          "references": "orgs.id",
+          "unique": false
+        },
+        {
+          "colName": "board_id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "boardId",
+          "references": "boards.id",
+          "unique": false
+        },
+        {
+          "colName": "provider",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "provider",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "name",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "name",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "secret_ciphertext",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "secretCiphertext",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "secret_iv",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "secretIv",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "secret_auth_tag",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "secretAuthTag",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "secret_key_version",
+          "colType": "integer",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "secretKeyVersion",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "auto_transition",
+          "colType": "boolean",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "autoTransition",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "review_column_id",
+          "colType": "uuid",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "reviewColumnId",
+          "references": "columns.id",
+          "unique": false
+        },
+        {
+          "colName": "done_column_id",
+          "colType": "uuid",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "doneColumnId",
+          "references": "columns.id",
+          "unique": false
+        },
+        {
+          "colName": "enabled",
+          "colType": "boolean",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "enabled",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "created_by_id",
+          "colType": "uuid",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "createdById",
+          "references": "users.id",
+          "unique": false
+        },
+        {
+          "colName": "created_at",
+          "colType": "timestamp",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "createdAt",
+          "references": null,
+          "unique": false
+        }
+      ],
+      "tableName": "inbound_git_webhooks",
+      "varName": "inboundGitWebhooks"
+    },
+    {
+      "columns": [
+        {
+          "colName": "id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": true,
+          "propName": "id",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "org_id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "orgId",
+          "references": "orgs.id",
+          "unique": false
+        },
+        {
+          "colName": "board_id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "boardId",
+          "references": "boards.id",
+          "unique": false
+        },
+        {
+          "colName": "column_id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "columnId",
+          "references": "columns.id",
+          "unique": false
+        },
+        {
+          "colName": "slug",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "slug",
+          "references": null,
+          "unique": true
+        },
+        {
+          "colName": "title",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "title",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "description",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "description",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "default_priority",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "defaultPriority",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "labels",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "labels",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "token_hash",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "tokenHash",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "enabled",
+          "colType": "boolean",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "enabled",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "created_by_id",
+          "colType": "uuid",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "createdById",
+          "references": "users.id",
+          "unique": false
+        },
+        {
+          "colName": "created_at",
+          "colType": "timestamp",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "createdAt",
+          "references": null,
+          "unique": false
+        }
+      ],
+      "tableName": "intake_forms",
+      "varName": "intakeForms"
+    },
+    {
+      "columns": [
+        {
+          "colName": "id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": true,
+          "propName": "id",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "user_id",
+          "colType": "uuid",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "userId",
+          "references": "users.id",
+          "unique": false
+        },
+        {
+          "colName": "name",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "name",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "token_prefix",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "tokenPrefix",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "token_hash",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "tokenHash",
+          "references": null,
+          "unique": true
+        },
+        {
+          "colName": "scopes",
+          "colType": "text",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "scopes",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "last_used_at",
+          "colType": "timestamp",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "lastUsedAt",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "expires_at",
+          "colType": "timestamp",
+          "nullable": true,
+          "primaryKey": false,
+          "propName": "expiresAt",
+          "references": null,
+          "unique": false
+        },
+        {
+          "colName": "created_at",
+          "colType": "timestamp",
+          "nullable": false,
+          "primaryKey": false,
+          "propName": "createdAt",
+          "references": null,
+          "unique": false
+        }
+      ],
+      "tableName": "personal_access_tokens",
+      "varName": "personalAccessTokens"
     }
   ]
 }

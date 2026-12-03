@@ -7,15 +7,15 @@ import { Aside } from "@astrojs/starlight/components";
 
 This guide is for workspace members (`admin`, `lead`, `member`; `viewer` can download attachments and view links).
 
-{/* ROADMAP_ADMONITION_START:inbound-git-webhooks,personal-api-tokens */}
-<Aside type="note" title="Planned for v1.0.0">
-Not available in v0.8.1-beta: [Inbound GitHub and GitLab webhooks](/documentation/project/roadmap/#inbound-git-webhooks), [Personal API tokens](/documentation/project/roadmap/#personal-api-tokens). See the [v1.0.0 Roadmap](/documentation/project/roadmap/).
-</Aside>
-{/* ROADMAP_ADMONITION_END */}
-
 <Aside type="note">
 **Role note**: Uploading attachments (`attachment.upload`) and adding or removing forge links (`link.manage`) require `member` or higher.
 </Aside>
+
+## Inbound Git Webhooks, Intake Forms & API Tokens
+
+- **Inbound GitHub & GitLab Webhooks**: Admins can configure HMAC-SHA256 / token-verified webhooks under **System Configuration -> Integrations** to automatically link PRs, MRs, and commits mentioning a ticket key and optionally transition columns.
+- **Public Intake Forms & Email Bridge**: Admins can create token-protected intake forms at `/intake/<slug>` or forward email payloads to `POST /api/intake/email`.
+- **Personal API Tokens**: Open **Account Settings -> API Tokens** to generate scoped `pw_pat_...` Bearer tokens (`read` or `read + write`) for scripts and CI pipelines.
 
 ## Attachments
 
