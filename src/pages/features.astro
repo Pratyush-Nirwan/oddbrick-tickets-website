@@ -98,8 +98,14 @@ const heroWords = `Everything in ${appMeta.displayVersion}`.split(" ");
   <section class="pw-sub-cta" data-pw-reveal>
     <div class="pw-container pw-sub-cta-inner">
       <div>
-        <h2>Ready to self-host?</h2>
-        <p>Install on Windows or Linux in three steps.</p>
+        <h2>Ready to self-host ({appMeta.displayVersion})?</h2>
+        <p>
+          <strong>{appMeta.displayVersion} includes everything intended for v1.0.0</strong> — the
+          only remaining step before v1.0.0 is real-world testing across live systems and
+          organizations. Install it on your own system and report any issues on{" "}
+          <a href="https://github.com/Pratyush-Nirwan/patchwork/issues">GitHub Issues</a> or{" "}
+          <a href="https://www.linkedin.com/in/pratyush-nirwan/">LinkedIn</a>.
+        </p>
       </div>
       <div class="pw-cta-row">
         <a class="pw-btn pw-btn-primary" href={href("/get-started/")}>Get started</a>
