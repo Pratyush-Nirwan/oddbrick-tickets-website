@@ -1,4 +1,4 @@
-currentVersion: "v0.9.0"
+currentVersion: "v0.9.0-beta"
 targetVersion: "v1.0.0"
 
 categories:
@@ -20,7 +20,7 @@ items:
     summary: "Tickets support blocked-by and blocks relations with cycle detection, checklist subtasks, blocked/subtask badges on cards, and /depends and /subtask slash commands."
     status: "shipped"
     target: "v1.0.0"
-    shippedIn: "v0.9.0"
+    shippedIn: "v0.9.0-beta"
     dependsOn: []
     notes: "/link remains reserved for GitHub/GitLab URLs."
     codeSignals:
@@ -33,7 +33,7 @@ items:
     summary: "Boards support time-boxed sprints with upcoming, active, and completed states, unfinished-ticket rollover, burndown and velocity charts, and sprint filtering."
     status: "shipped"
     target: "v1.0.0"
-    shippedIn: "v0.9.0"
+    shippedIn: "v0.9.0-beta"
     dependsOn: []
     codeSignals:
       commands: ["sprint"]
@@ -45,7 +45,7 @@ items:
     summary: "Teams can define reusable markdown and field templates and schedule daily, weekly, or monthly recurring tickets via the background worker."
     status: "shipped"
     target: "v1.0.0"
-    shippedIn: "v0.9.0"
+    shippedIn: "v0.9.0-beta"
     dependsOn: []
     codeSignals:
       tables: ["ticket_templates", "recurring_tickets"]
@@ -56,7 +56,7 @@ items:
     summary: "Users can Shift-click or Cmd/Ctrl-click cards and list rows to bulk move, assign, label, prioritize, assign sprint, or archive tickets."
     status: "shipped"
     target: "v1.0.0"
-    shippedIn: "v0.9.0"
+    shippedIn: "v0.9.0-beta"
     dependsOn: []
     codeSignals: {}
 
@@ -66,7 +66,7 @@ items:
     summary: "Users can pin board filter queries as Saved Views in the sidebar for one-click access."
     status: "shipped"
     target: "v1.0.0"
-    shippedIn: "v0.9.0"
+    shippedIn: "v0.9.0-beta"
     dependsOn: []
     codeSignals:
       tables: ["saved_views"]
@@ -122,7 +122,7 @@ items:
     summary: "Boards include a sortable, paginated, inline-editable table view alongside the Kanban board and Calendar views."
     status: "shipped"
     target: "v1.0.0"
-    shippedIn: "v0.9.0"
+    shippedIn: "v0.9.0-beta"
     dependsOn: []
     codeSignals:
       routes: ["/api/boards/[boardId]/tickets"]
@@ -134,7 +134,7 @@ items:
     summary: "A cross-board personal workspace gathers tickets assigned to you, watched by you, created by you, due soon, and overdue."
     status: "shipped"
     target: "v1.0.0"
-    shippedIn: "v0.9.0"
+    shippedIn: "v0.9.0-beta"
     dependsOn: []
     codeSignals:
       routes: ["/my-work", "/api/my-work"]
@@ -146,7 +146,7 @@ items:
     summary: "Teams can view lead time, cycle time, weekly throughput, time in column, and WIP limit charts derived from activity history."
     status: "shipped"
     target: "v1.0.0"
-    shippedIn: "v0.9.0"
+    shippedIn: "v0.9.0-beta"
     dependsOn: []
     codeSignals:
       routes: ["/api/boards/[boardId]/analytics"]
@@ -158,7 +158,7 @@ items:
     summary: "Patchwork automatically links commits, pull requests, and merge requests that mention a ticket key, with HMAC/token verification and optional Review/Done column transitions."
     status: "shipped"
     target: "v1.0.0"
-    shippedIn: "v0.9.0"
+    shippedIn: "v0.9.0-beta"
     dependsOn: []
     codeSignals: {}
 
@@ -168,7 +168,7 @@ items:
     summary: "Organizations can accept external bug reports via token-protected /intake/[slug] forms or the /api/intake/email bridge with rate limiting."
     status: "shipped"
     target: "v1.0.0"
-    shippedIn: "v0.9.0"
+    shippedIn: "v0.9.0-beta"
     dependsOn: []
     codeSignals:
       tables: ["intake_forms"]
@@ -179,7 +179,7 @@ items:
     summary: "Users can create scoped personal access tokens (pw_pat_...) with expiration presets for scripts and CI pipelines to call the REST API."
     status: "shipped"
     target: "v1.0.0"
-    shippedIn: "v0.9.0"
+    shippedIn: "v0.9.0-beta"
     dependsOn: []
     codeSignals:
       tables: ["api_tokens", "personal_access_tokens"]
@@ -190,7 +190,7 @@ items:
     summary: "System Configuration includes a searchable, filterable, CSV-exportable admin log of authentication events, passkey changes, role updates, exports, backups, and destructive actions."
     status: "shipped"
     target: "v1.0.0"
-    shippedIn: "v0.9.0"
+    shippedIn: "v0.9.0-beta"
     dependsOn: []
     codeSignals:
       tables: ["audit_logs", "audit_log"]
@@ -201,7 +201,7 @@ items:
     summary: "WebAuthn passkeys support passwordless and email-hinted sign-in with ES256, RS256, and EdDSA credentials."
     status: "shipped"
     target: "v1.0.0"
-    shippedIn: "v0.9.0"
+    shippedIn: "v0.9.0-beta"
     dependsOn: []
     codeSignals:
       tables: ["user_passkeys"]
@@ -212,7 +212,7 @@ items:
     summary: "System Configuration provides scheduled PostgreSQL and MinIO backup archives, SHA-256 checksum verification, download, and guarded dry-run/live restore alongside manual CLI commands."
     status: "shipped"
     target: "v1.0.0"
-    shippedIn: "v0.9.0"
+    shippedIn: "v0.9.0-beta"
     dependsOn: []
     codeSignals:
       tables: ["backup_jobs", "backups"]

@@ -171,10 +171,13 @@ const roadmapCategories = [...roadmapRaw.matchAll(/^\s*title:\s*"([^"]+)"/gm)]
   <!-- ROADMAP_TEASER_START -->
   <section class="pw-section pw-section-alt pw-mobile-hide" data-pw-reveal>
     <div class="pw-container">
-      <h2>Planned for v1.0.0</h2>
+      <h2>Road to v1.0.0 ({appMeta.displayVersion})</h2>
       <p class="pw-measure">
-        This roadmap describes planned work. Scope and timing may change. Planned areas include:
-        <strong>{roadmapCategories.join(" · ")}</strong>.
+        <strong>{appMeta.displayVersion} includes everything intended for v1.0.0</strong> across{" "}
+        <strong>{roadmapCategories.join(" · ")}</strong>. The only remaining step before v1.0.0 is
+        real-world testing on live systems and organizations — try it on your own system and report
+        any issues on <a href="https://github.com/Pratyush-Nirwan/patchwork/issues">GitHub Issues</a>{" "}
+        or <a href="https://www.linkedin.com/in/pratyush-nirwan/">LinkedIn</a>.
       </p>
       <a href={href("/documentation/project/roadmap/")}>View the full v1.0.0 Roadmap &rarr;</a>
     </div>
@@ -204,7 +207,13 @@ const roadmapCategories = [...roadmapRaw.matchAll(/^\s*title:\s*"([^"]+)"/gm)]
           </details>
           <details>
             <summary>Is it ready for production ({appMeta.displayVersion})?</summary>
-            <p>It is pre-1.0 beta software. Back up your database, <code>.env</code>, and MinIO before upgrading.</p>
+            <p>
+              {appMeta.displayVersion} includes all planned v1.0.0 features and is now in real-world
+              beta testing. Try it on your system (back up your database, <code>.env</code>, and MinIO
+              before upgrading) and report any issues on{" "}
+              <a href="https://github.com/Pratyush-Nirwan/patchwork/issues">GitHub Issues</a> or{" "}
+              <a href="https://www.linkedin.com/in/pratyush-nirwan/">LinkedIn</a>.
+            </p>
           </details>
           <details>
             <summary>Which OSes are supported?</summary>

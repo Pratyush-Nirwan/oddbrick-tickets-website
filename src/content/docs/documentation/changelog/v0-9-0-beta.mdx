@@ -1,8 +1,8 @@
 ---
-title: "v0.9.0"
-description: "Release notes for Patchwork v0.9.0 (2026-12-03)."
+title: "v0.9.0-beta"
+description: "Release notes for Patchwork v0.9.0-beta (2026-12-03)."
 sidebar:
-  label: "v0.9.0"
+  label: "v0.9.0-beta"
   order: 2
 ---
 
@@ -11,10 +11,11 @@ sidebar:
 import { Aside, Badge } from "@astrojs/starlight/components";
 
 <div class="pw-cl-meta">
-  <Badge text="Stable" variant="success" /> <time class="pw-cl-date" datetime="2026-12-03">Released 2026-12-03</time> <span class="pw-cl-meta-count">21 changes</span> <a class="pw-cl-back-link" href="/documentation/changelog/">&larr; All releases</a>
+  <Badge text="Beta" variant="caution" /> <time class="pw-cl-date" datetime="2026-12-03">Released 2026-12-03</time> <span class="pw-cl-meta-count">21 changes</span> <a class="pw-cl-back-link" href="/documentation/changelog/">&larr; All releases</a>
 </div>
 
 <Aside type="tip" title="Highlights">
+- **Feature-complete for v1.0.0:** `v0.9.0-beta` includes every feature planned for `v1.0.0`; the only remaining step before `v1.0.0` is real-world testing across live systems and organizations. Try it on your own system and report any issues on [GitHub Issues](https://github.com/Pratyush-Nirwan/patchwork/issues) or [LinkedIn](https://www.linkedin.com/in/pratyush-nirwan/).
 - Patchwork now ships List/Table views, My Work, Board & Org Analytics, Sprints, Dependencies & Subtasks, Templates & Recurring Tickets, Bulk Actions, and Saved Views.
 - Security and operations now include WebAuthn passkeys, scoped Personal API Tokens, an Audit Log viewer, and scheduled Backup & Restore UI.
 - External intake is now supported via HMAC-verified inbound GitHub/GitLab webhooks, `/intake/[slug]` public forms, and `/api/intake/email`.
