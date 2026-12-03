@@ -93,17 +93,17 @@ const manifestoWords =
         <p>
           Type <code>/new</code>, <code>/move</code>, <code>/watch</code>, or <code>/mute</code> with live autocomplete.
         </p>
-        <div class="pw-pill-sim" data-pw-pill-sim>
+        <div class="pw-pill-sim" aria-hidden="true">
           <div class="pw-pill-sim-row">
-            <span class="pw-pill-sim-cmd" data-sim-cmd>/move</span>
-            <span class="pw-pill-chip"><span class="pw-pill-k" data-sim-k1>ticket:</span> <span data-sim-v1>INFRA-3</span></span>
-            <span class="pw-pill-chip"><span class="pw-pill-k" data-sim-k2>column:</span> <span data-sim-v2>In Review</span></span>
+            <span class="pw-pill-sim-cmd">/move</span>
+            <span class="pw-pill-chip"><span class="pw-pill-k">ticket:</span> <span>INFRA-3</span></span>
+            <span class="pw-pill-chip"><span class="pw-pill-k">column:</span> <span>In Review</span></span>
           </div>
-          <div class="pw-pill-sim-btns" role="group" aria-label="Switch command example">
-            <button type="button" class="is-active" data-sim-preset="move">/move</button>
-            <button type="button" data-sim-preset="new">/new</button>
-            <button type="button" data-sim-preset="watch">/watch</button>
-            <button type="button" data-sim-preset="mute">/mute</button>
+          <div class="pw-pill-sim-btns">
+            <span class="is-active">/move</span>
+            <span>/new</span>
+            <span>/watch</span>
+            <span>/mute</span>
           </div>
         </div>
       </article>
@@ -128,11 +128,11 @@ const manifestoWords =
         <div class="pw-bento-meta">Notifications</div>
         <h3>Watchers &amp; @mentions</h3>
         <p>Follow tickets, mute noise, and check your inbox.</p>
-        <div class="pw-watch-demo">
-          <button type="button" class="pw-watch-toggle" data-pw-watch-toggle aria-pressed="true">
-            <span data-pw-watch-label>Watching</span>
-            <span class="pw-watch-count pw-tabular" data-pw-watch-count>4</span>
-          </button>
+        <div class="pw-watch-demo" aria-hidden="true">
+          <div class="pw-watch-toggle is-active">
+            <span>Watching</span>
+            <span class="pw-watch-count pw-tabular">4</span>
+          </div>
           <span class="pw-mention-chip">@maya.haddad</span>
         </div>
       </article>
@@ -206,12 +206,11 @@ const manifestoWords =
   .pw-pill-chip { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.5rem; border-radius: 4px; border: 1px solid var(--pw-border); background: var(--pw-bg); }
   .pw-pill-k { color: var(--pw-ink-muted); }
   .pw-pill-sim-btns { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .pw-pill-sim-btns button { font-family: var(--pw-font-mono); font-size: 0.74rem; padding: 0.25rem 0.65rem; border-radius: 4px; border: 1px solid var(--pw-border); background: var(--pw-bg); color: var(--pw-ink-secondary); cursor: pointer; min-height: 30px; }
-  .pw-pill-sim-btns button.is-active { border-color: var(--pw-accent); color: var(--pw-accent); font-weight: 600; }
+  .pw-pill-sim-btns span { display: inline-flex; align-items: center; font-family: var(--pw-font-mono); font-size: 0.74rem; padding: 0.25rem 0.65rem; border-radius: 4px; border: 1px solid var(--pw-border); background: var(--pw-bg); color: var(--pw-ink-secondary); min-height: 30px; }
+  .pw-pill-sim-btns span.is-active { border-color: var(--pw-accent); color: var(--pw-accent); font-weight: 600; }
   .pw-presence-demo { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 0.4rem; }
   .pw-presence-stack { display: flex; align-items: center; }
-  .pw-p-av { width: 28px; height: 28px; border-radius: 999px; border: 2px solid var(--pw-surface); display: inline-flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; margin-left: -7px; transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1); }
-  .pw-p-av:hover { transform: translateY(-4px) scale(1.1); z-index: 2; }
+  .pw-p-av { width: 28px; height: 28px; border-radius: 999px; border: 2px solid var(--pw-surface); display: inline-flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; margin-left: -7px; }
   .pw-p-av1 { background: #1d4ed8; color: #fff; animation: pw-av-bob 3.6s ease-in-out infinite; }
   .pw-p-av2 { background: #c84317; color: #fff; animation: pw-av-bob 3.6s ease-in-out 0.45s infinite; }
   .pw-p-av3 { background: #0f766e; color: #fff; animation: pw-av-bob 3.6s ease-in-out 0.9s infinite; }
@@ -222,8 +221,8 @@ const manifestoWords =
   .pw-dots span:nth-child(3) { animation-delay: 0.4s; }
   @keyframes pw-blink { 0%, 80%, 100% { opacity: 0.2; } 40% { opacity: 1; } }
   .pw-watch-demo { margin-top: auto; display: flex; align-items: center; gap: 0.6rem; padding-top: 0.4rem; }
-  .pw-watch-toggle { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.8rem; border-radius: 6px; border: 1px solid var(--pw-border); background: var(--pw-bg); color: var(--pw-ink); font-family: var(--pw-font-mono); font-size: 0.76rem; cursor: pointer; min-height: 44px; }
-  .pw-watch-toggle[aria-pressed="true"] { border-color: var(--pw-accent); color: var(--pw-accent); }
+  .pw-watch-toggle { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.8rem; border-radius: 6px; border: 1px solid var(--pw-border); background: var(--pw-bg); color: var(--pw-ink); font-family: var(--pw-font-mono); font-size: 0.76rem; min-height: 44px; }
+  .pw-watch-toggle.is-active { border-color: var(--pw-accent); color: var(--pw-accent); }
   .pw-watch-count { padding-left: 0.45rem; border-left: 1px solid var(--pw-border); }
   .pw-mention-chip { font-family: var(--pw-font-mono); font-size: 0.75rem; color: var(--pw-accent); font-weight: 500; }
   .pw-sse-stream { margin-top: auto; display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--pw-font-mono); font-size: 0.74rem; color: var(--pw-ink-secondary); padding-top: 0.4rem; }
@@ -290,54 +289,6 @@ const manifestoWords =
       { rootMargin: "-35% 0px -45% 0px", threshold: 0.1 }
     );
     storyCards.forEach((c) => storyObs.observe(c));
-  }
-  const presets: Record<string, { cmd: string; k1: string; v1: string; k2: string; v2: string }> = {
-    move: { cmd: "/move", k1: "ticket:", v1: "INFRA-3", k2: "column:", v2: "In Review" },
-    new: { cmd: "/new", k1: "title:", v1: "Fix SSE backoff", k2: "priority:", v2: "high" },
-    watch: { cmd: "/watch", k1: "ticket:", v1: "CORE-8", k2: "mode:", v2: "all updates" },
-    mute: { cmd: "/mute", k1: "ticket:", v1: "API-14", k2: "state:", v2: "muted" },
-  };
-  const sim = document.querySelector("[data-pw-pill-sim]");
-  if (sim) {
-    const row = sim.querySelector(".pw-pill-sim-row");
-    const btns = [...sim.querySelectorAll("[data-sim-preset]")];
-    const cmdEl = sim.querySelector("[data-sim-cmd]");
-    const k1El = sim.querySelector("[data-sim-k1]");
-    const v1El = sim.querySelector("[data-sim-v1]");
-    const k2El = sim.querySelector("[data-sim-k2]");
-    const v2El = sim.querySelector("[data-sim-v2]");
-    btns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const key = btn.getAttribute("data-sim-preset") || "move";
-        const p = presets[key];
-        if (!p) return;
-        btns.forEach((b) => b.classList.toggle("is-active", b === btn));
-        if (row) {
-          row.classList.remove("is-swapping");
-          void (row as HTMLElement).offsetWidth;
-          row.classList.add("is-swapping");
-        }
-        if (cmdEl) cmdEl.textContent = p.cmd;
-        if (k1El) k1El.textContent = p.k1;
-        if (v1El) v1El.textContent = p.v1;
-        if (k2El) k2El.textContent = p.k2;
-        if (v2El) v2El.textContent = p.v2;
-      });
-    });
-  }
-  const watchBtn = document.querySelector("[data-pw-watch-toggle]");
-  if (watchBtn) {
-    watchBtn.addEventListener("click", () => {
-      const pressed = watchBtn.getAttribute("aria-pressed") === "true";
-      watchBtn.setAttribute("aria-pressed", String(!pressed));
-      watchBtn.classList.remove("is-popping");
-      void (watchBtn as HTMLElement).offsetWidth;
-      watchBtn.classList.add("is-popping");
-      const label = watchBtn.querySelector("[data-pw-watch-label]");
-      const count = watchBtn.querySelector("[data-pw-watch-count]");
-      if (label) label.textContent = pressed ? "Watch" : "Watching";
-      if (count) count.textContent = pressed ? "3" : "4";
-    });
   }
   const sseLog = document.querySelector("[data-pw-sse-log]");
   const sseEvents = [
