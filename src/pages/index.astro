@@ -29,7 +29,7 @@ const roadmapCategories = [...roadmapRaw.matchAll(/^\s*title:\s*"([^"]+)"/gm)]
 
 <MarketingLayout
   title={`Patchwork (${appMeta.displayVersion}) — Self-hosted engineering ticketing`}
-  description="Self-hosted ticketing for engineering orgs with teams, projects, and Kanban boards. Runs natively on Windows and Linux with Node.js, PostgreSQL, and MinIO."
+  description={`Patchwork ${appMeta.displayVersion}: self-hosted engineering ticketing with boards, dependencies, analytics, webhooks, and native Windows/Linux install without Docker.`}
   canonicalPath="/"
 >
   <MotionHeroStage href={href} repoUrl={repoUrl} />
