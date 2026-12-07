@@ -8,16 +8,16 @@ const href = (p: string) => `${basePrefix}${p}`;
 ---
 
 <MarketingLayout
-  title="Page not found — Patchwork"
+  title="Page not found — Tickets by Oddbrick"
   description="The requested page could not be found."
   canonicalPath="/404.html"
   noindex={true}
 >
-  <div class="pw-container pw-page-body">
-    <p class="pw-code pw-tabular">404</p>
+  <div class="ob-container ob-page-body">
+    <p class="ob-code ob-tabular">404</p>
     <h1>Page not found</h1>
-    <p>The page you requested does not exist in Patchwork {appMeta.displayVersion}.</p>
-    <div class="pw-links">
+    <p>The page you requested does not exist in Tickets by Oddbrick {appMeta.displayVersion}.</p>
+    <div class="ob-links">
       <a href={href("/")}>Home</a>
       <a href={href("/documentation/")}>Documentation</a>
       <a href={href("/features/")}>Features</a>
@@ -27,17 +27,17 @@ const href = (p: string) => `${basePrefix}${p}`;
 </MarketingLayout>
 
 <style>
-  .pw-page-body {
+  .ob-page-body {
     padding: 4rem 1.25rem;
     max-width: 720px;
   }
-  .pw-code {
-    font-family: var(--pw-font-mono);
+  .ob-code {
+    font-family: var(--ob-font-mono);
     font-size: 1rem;
-    color: var(--pw-accent);
+    color: var(--ob-accent);
     margin: 0 0 0.5rem;
   }
-  .pw-links {
+  .ob-links {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;

@@ -22,10 +22,10 @@ Use **Advanced mode** (`npm run setup -- --advanced`) for large production deplo
 ## Running the Advanced Installer
 
 ```bash
-git clone https://github.com/Pratyush-Nirwan/patchwork.git
-cd patchwork
+git clone https://github.com/Pratyush-Nirwan/oddbrick-tickets.git
+cd oddbrick-tickets
 npm ci
 npm run setup -- --advanced
 ```
 
-In Advanced mode, the installer connects to your existing PostgreSQL server, provisions the database/role, verifies MinIO (or downloads it if you choose "Install MinIO for me"), generates `.env`, and optionally installs `deploy/patchwork.service` and `deploy/minio.service` on Linux.
+In Advanced mode, the installer connects to your existing PostgreSQL server, provisions the database/role, verifies MinIO (or downloads it if you choose "Install MinIO for me"), generates `.env`, and optionally installs `deploy/oddbrick-tickets.service` and `deploy/minio.service` on Linux.

@@ -1,4 +1,4 @@
-# Patchwork Changelog Redesign Plan
+# Tickets by Oddbrick Changelog Redesign Plan
 
 ## 1. Step 0 Inspection Findings (What Makes the Current Page Hard to Read)
 

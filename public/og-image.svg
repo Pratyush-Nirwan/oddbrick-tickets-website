@@ -14,7 +14,7 @@
       <line x1="19.5" y1="23" x2="25.5" y2="23" stroke="#1D242E" stroke-width="2.2" stroke-linecap="round" />
     </g>
   </g>
-  <text x="84" y="368" fill="#EAEEF3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="72" font-weight="700" letter-spacing="-1.5">Patchwork</text>
+  <text x="84" y="368" fill="#EAEEF3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="72" font-weight="700" letter-spacing="-1.5">Tickets by Oddbrick</text>
   <text x="84" y="432" fill="#9AA6B5" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="32" font-weight="400">Ticketing for engineering orgs that run their own stack.</text>
   <text x="84" y="532" fill="#F05A28" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" font-weight="600">Native Windows &amp; Linux · PostgreSQL + MinIO · No Docker · AGPL-3.0</text>
 </svg>

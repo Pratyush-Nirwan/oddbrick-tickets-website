@@ -66,7 +66,7 @@ test("built website HTML includes SEO, Open Graph, JSON-LD, sitemap, robots.txt,
     assert.match(html, /<html[^>]+lang="en"/i, `${item.rel} missing html[lang]`);
     assert.match(html, /<title>[^<]+<\/title>/i, `${item.rel} missing <title>`);
     assert.match(html, /<meta[^>]+name="description"[^>]+content="[^"]+"/i, `${item.rel} missing description`);
-    assert.match(html, /<meta[^>]+property="og:site_name"[^>]+content="Patchwork"/i, `${item.rel} missing og:site_name`);
+    assert.match(html, /<meta[^>]+property="og:site_name"[^>]+content="Tickets by Oddbrick"/i, `${item.rel} missing og:site_name`);
     assert.match(html, /<meta[^>]+property="og:title"[^>]+>/i, `${item.rel} missing og:title`);
     assert.match(html, /<meta[^>]+property="og:description"[^>]+>/i, `${item.rel} missing og:description`);
     assert.match(html, /<meta[^>]+property="og:image"[^>]+>/i, `${item.rel} missing og:image`);

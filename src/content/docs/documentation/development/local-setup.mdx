@@ -5,12 +5,12 @@ description: "Repository layout, local development setup on Windows and Linux, r
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 
-This guide is for contributors developing Patchwork locally.
+This guide is for contributors developing Tickets by Oddbrick locally.
 
 ## Repository Layout
 
 - `src/app/` — Next.js App Router pages and `/api/*` route handlers
-- `src/components/` — UI components (`PatchworkApp.tsx`, `CommandPalette.tsx`, `SystemConfigView.tsx`, `SetupWizard.tsx`)
+- `src/components/` — UI components (`TicketsApp.tsx`, `CommandPalette.tsx`, `SystemConfigView.tsx`, `SetupWizard.tsx`)
 - `src/db/` — Drizzle PostgreSQL connection and `src/db/schema.ts`
 - `src/lib/` — Domain logic (`rbac.ts`, `settings.ts`, `commands/`, `setup.ts`, `search.ts`, `realtime.ts`)
 - `scripts/` — Cross-platform Node.js CLI scripts (`setup.mjs`, `seed.mjs`, `docs/`)

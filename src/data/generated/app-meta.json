@@ -1,13 +1,13 @@
 {
   "channel": "beta",
-  "cloneUrl": "https://github.com/Pratyush-Nirwan/patchwork.git",
+  "cloneUrl": "https://github.com/Pratyush-Nirwan/oddbrick-tickets.git",
   "displayVersion": "v0.9.0-beta",
-  "docsSiteUrl": "https://getpatchwork.in/",
+  "docsSiteUrl": "https://tickets.oddbrick.in/",
   "license": "AGPL-3.0",
-  "name": "Patchwork",
+  "name": "Tickets by Oddbrick",
   "nodeRequirement": ">=20",
-  "packageName": "patchwork",
-  "repositoryUrl": "https://github.com/Pratyush-Nirwan/patchwork",
+  "packageName": "oddbrick-tickets",
+  "repositoryUrl": "https://github.com/Pratyush-Nirwan/oddbrick-tickets",
   "supportedOs": [
     "Windows 10/11",
     "Linux (Ubuntu 22.04/24.04, Debian 12)"

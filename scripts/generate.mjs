@@ -36,7 +36,7 @@ function renderCommandPalettePage(commands, shortcuts) {
   const lines = [
     "---",
     'title: "Command Palette & Shortcuts Reference"',
-    'description: "Generated reference of all Patchwork slash commands, keyboard shortcuts, and filter tokens."',
+    'description: "Generated reference of all Tickets by Oddbrick slash commands, keyboard shortcuts, and filter tokens."',
     "---",
     "",
     GENERATED_HEADER,
@@ -114,7 +114,7 @@ function renderPermissionsPage(permissions) {
   const lines = [
     "---",
     'title: "Roles & Permissions Matrix"',
-    'description: "Generated matrix of Patchwork organization and team roles against workspace actions."',
+    'description: "Generated matrix of Tickets by Oddbrick organization and team roles against workspace actions."',
     "---",
     "",
     GENERATED_HEADER,
@@ -141,7 +141,7 @@ function renderConfigurationPage(envVars, settingSections) {
   const lines = [
     "---",
     'title: "Configuration & Settings Reference"',
-    'description: "Generated reference for Patchwork environment variables and runtime system settings."',
+    'description: "Generated reference for Tickets by Oddbrick environment variables and runtime system settings."',
     "---",
     "",
     GENERATED_HEADER,

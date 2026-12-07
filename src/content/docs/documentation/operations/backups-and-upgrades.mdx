@@ -26,18 +26,18 @@ Organization admins can manage backups directly in **System Configuration -> Dat
 <Tabs>
   <TabItem label="Windows (PowerShell)">
     ```powershell
-    pg_dump -Fc -U postgres patchwork > patchwork-$(Get-Date -Format yyyy-MM-dd).dump
+    pg_dump -Fc -U postgres oddbrick-tickets > oddbrick-tickets-$(Get-Date -Format yyyy-MM-dd).dump
     # Restore:
-    pg_restore -d patchwork --clean --if-exists -U postgres patchwork-YYYY-MM-DD.dump
+    pg_restore -d oddbrick-tickets --clean --if-exists -U postgres oddbrick-tickets-YYYY-MM-DD.dump
     ```
   </TabItem>
   <TabItem label="Linux (bash)">
     ```bash
-    sudo -u postgres pg_dump -Fc patchwork > /var/backups/patchwork-$(date +%F).dump
+    sudo -u postgres pg_dump -Fc oddbrick-tickets > /var/backups/oddbrick-tickets-$(date +%F).dump
     sudo rsync -a --delete /var/lib/minio/data/ /var/backups/minio-data/
 
     # Restore:
-    sudo -u postgres pg_restore -d patchwork --clean --if-exists /var/backups/patchwork-YYYY-MM-DD.dump
+    sudo -u postgres pg_restore -d oddbrick-tickets --clean --if-exists /var/backups/oddbrick-tickets-YYYY-MM-DD.dump
     ```
   </TabItem>
 </Tabs>
@@ -51,7 +51,7 @@ Organization admins can manage backups directly in **System Configuration -> Dat
    npm run db:migrate
    npm run build
    ```
-3. Restart Patchwork (`sudo systemctl restart patchwork.service` on Linux, or `npm run stop` then `npm run start`).
+3. Restart Tickets by Oddbrick (`sudo systemctl restart oddbrick-tickets.service` on Linux, or `npm run stop` then `npm run start`).
 
 ## Disaster Recovery
 
@@ -69,14 +69,14 @@ Organization admins can manage backups directly in **System Configuration -> Dat
 
 In Easy mode, all persistent state lives in `.env`, `./data/postgres/`, and `./data/minio/`:
 
-1. While Patchwork is running (`npm run start`), dump PostgreSQL using the bundled `pg_dump` (or `psql`) from `node_modules/@embedded-postgres/*/native/bin/pg_dump` against `DATABASE_URL` in `.env`.
+1. While Tickets by Oddbrick is running (`npm run start`), dump PostgreSQL using the bundled `pg_dump` (or `psql`) from `node_modules/@embedded-postgres/*/native/bin/pg_dump` against `DATABASE_URL` in `.env`.
 2. Stop the stack (`npm run stop`) and copy `./data/minio/` and `.env` to a safe backup directory.
 3. Running `npm run setup -- --action=reset` also offers an automatic `pg_dump` + `./data/minio` backup into `./backups/` before wiping data.
 
 ## Moving from Easy Mode to Advanced Mode
 
-1. Dump the Easy-mode database while running: `pg_dump "<easy-DATABASE_URL>" > patchwork-backup.sql`
+1. Dump the Easy-mode database while running: `pg_dump "<easy-DATABASE_URL>" > oddbrick-tickets-backup.sql`
 2. Stop the Easy-mode supervisor (`npm run stop`).
-3. Provision your external PostgreSQL 16+ database and restore: `psql "<advanced-DATABASE_URL>" < patchwork-backup.sql`
+3. Provision your external PostgreSQL 16+ database and restore: `psql "<advanced-DATABASE_URL>" < oddbrick-tickets-backup.sql`
 4. Copy `./data/minio/` to your external MinIO data directory (or point your external MinIO server at the copied directory).
-5. Update `.env` (`PATCHWORK_INSTALL_MODE=advanced`, `DATABASE_URL`, `S3_ENDPOINT`, `MINIO_PUBLIC_URL`, `S3_ACCESS_KEY`, `S3_SECRET_KEY`), then start with `npm run start`.
+5. Update `.env` (`ODDBRICK_INSTALL_MODE=advanced`, `DATABASE_URL`, `S3_ENDPOINT`, `MINIO_PUBLIC_URL`, `S3_ACCESS_KEY`, `S3_SECRET_KEY`), then start with `npm run start`.

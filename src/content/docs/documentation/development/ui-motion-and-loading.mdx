@@ -1,9 +1,9 @@
 ---
 title: UI Motion & Loading States
-description: Motion tokens, shared animation primitives, geometry-matched skeletons, and reduced-motion accessibility in Patchwork.
+description: Motion tokens, shared animation primitives, geometry-matched skeletons, and reduced-motion accessibility in Tickets by Oddbrick.
 ---
 
-Patchwork uses a lightweight CSS-and-React motion and skeleton system designed for zero layout shift (`CLS <= 0.05`) and zero heavy animation dependencies.
+Tickets by Oddbrick uses a lightweight CSS-and-React motion and skeleton system designed for zero layout shift (`CLS <= 0.05`) and zero heavy animation dependencies.
 
 ## Motion Tokens
 
@@ -11,16 +11,16 @@ Defined in `src/app/globals.css` and mirrored in `src/lib/motion.ts`:
 
 | Token | Value | Usage |
 | --- | --- | --- |
-| `--pw-dur-instant` | `0ms` | Immediate state switches and reduced motion |
-| `--pw-dur-fast` | `120ms` | Micro-transitions, fade-ins, command palette |
-| `--pw-dur-base` | `180ms` | Drawers, modals, snackbars, collapse panels |
-| `--pw-dur-slow` | `260ms` | Rollback shake and multi-step confirmations |
-| `--pw-dur-page` | `320ms` | Route-level transitions |
-| `--pw-ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` | Entering elements |
-| `--pw-ease-in` | `cubic-bezier(0.7, 0, 0.84, 0)` | Exiting elements |
-| `--pw-ease-in-out` | `cubic-bezier(0.65, 0, 0.35, 1)` | Shimmer and progress loops |
-| `--pw-dist-xs` / `sm` / `md` | `4px` / `8px` / `16px` | Slide offsets |
-| `--pw-stagger-step` | `24ms` | List stagger step (capped at 12 items) |
+| `--ob-dur-instant` | `0ms` | Immediate state switches and reduced motion |
+| `--ob-dur-fast` | `120ms` | Micro-transitions, fade-ins, command palette |
+| `--ob-dur-base` | `180ms` | Drawers, modals, snackbars, collapse panels |
+| `--ob-dur-slow` | `260ms` | Rollback shake and multi-step confirmations |
+| `--ob-dur-page` | `320ms` | Route-level transitions |
+| `--ob-ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` | Entering elements |
+| `--ob-ease-in` | `cubic-bezier(0.7, 0, 0.84, 0)` | Exiting elements |
+| `--ob-ease-in-out` | `cubic-bezier(0.65, 0, 0.35, 1)` | Shimmer and progress loops |
+| `--ob-dist-xs` / `sm` / `md` | `4px` / `8px` / `16px` | Slide offsets |
+| `--ob-stagger-step` | `24ms` | List stagger step (capped at 12 items) |
 
 All keyframes and transitions animate **`transform` and `opacity` only** — never `width`, `height`, `top`, `left`, `margin`, or `box-shadow` on large elements.
 
@@ -36,12 +36,12 @@ Skeleton colors are derived from their immediate surface via `color-mix(in oklab
 
 | Surface (`data-sk-surface`) | Light Base (`--sk-surface`) | Dark Base (`--sk-surface`) | Direction |
 | --- | --- | --- | --- |
-| `page`, `card`, `input`, `code` | `--pw-bg` (`#F6F5F2`) | `--pw-bg` (`#0D1014`) | Darker in light, lighter in dark |
-| `surface`, `panel`, `popover`, `dialog`, `table-row`, `command` | `--pw-surface` (`#FFFFFF`) | `--pw-surface` (`#13181E`) | Darker in light, lighter in dark |
-| `rail` | `--pw-rail-bg` (`#141920`) | `--pw-rail-bg` (`#090C10`) | Always lighter (dark rail) |
-| `table-header`, `table-stripe`, `chip` | `--pw-surface-muted` (`#ECEAE4`) | `--pw-surface-muted` (`#1A2129`) | Darker in light, lighter in dark |
-| `table-hover` | `--pw-surface-hover` (`#F0EFEA`) | `--pw-surface-hover` (`#1E2630`) | Darker in light, lighter in dark |
-| `accent`, `table-selected` | `--pw-accent-soft` (`#FCECE6`) | `--pw-accent-soft` (`#2D1A14`) | Tinted toward surface ink |
+| `page`, `card`, `input`, `code` | `--ob-bg` (`#F6F5F2`) | `--ob-bg` (`#0D1014`) | Darker in light, lighter in dark |
+| `surface`, `panel`, `popover`, `dialog`, `table-row`, `command` | `--ob-surface` (`#FFFFFF`) | `--ob-surface` (`#13181E`) | Darker in light, lighter in dark |
+| `rail` | `--ob-rail-bg` (`#141920`) | `--ob-rail-bg` (`#090C10`) | Always lighter (dark rail) |
+| `table-header`, `table-stripe`, `chip` | `--ob-surface-muted` (`#ECEAE4`) | `--ob-surface-muted` (`#1A2129`) | Darker in light, lighter in dark |
+| `table-hover` | `--ob-surface-hover` (`#F0EFEA`) | `--ob-surface-hover` (`#1E2630`) | Darker in light, lighter in dark |
+| `accent`, `table-selected` | `--ob-accent-soft` (`#FCECE6`) | `--ob-accent-soft` (`#2D1A14`) | Tinted toward surface ink |
 | `success`, `warning`, `destructive`, `info` | Semantic soft tokens | Dark semantic soft tokens | Tinted toward surface ink |
 
 ### Adding a New Surface
@@ -61,7 +61,7 @@ All data-dependent regions must render geometry-matched skeletons. Allowed excep
 ## Latency Harness, Dev Gallery, and Enforcement
 
 - **Dev Gallery**: Visit `/dev/skeletons` in development (`npm run dev`) to inspect all 25 surface variants, nested surfaces, theme/reduced-motion/forced-colors toggles, and region compositions. Returns `404` in production builds.
-- **Latency Harness**: Set `PATCHWORK_TEST_LATENCY_MS=1800` in non-production environments to delay `/api/*` requests and inspect skeleton geometry and zero-CLS transitions.
+- **Latency Harness**: Set `ODDBRICK_TEST_LATENCY_MS=1800` in non-production environments to delay `/api/*` requests and inspect skeleton geometry and zero-CLS transitions.
 - **Static Enforcement**: `npm run loading:check` (`scripts/check-loading-states.mjs`, run by `npm run lint` and `npm run verify`) fails on forbidden loading text literals, un-allowlisted spinners, `fallback={null}`, `if (loading) return null`, hardcoded skeleton colors, or route segments missing `loading.tsx`.
 
 ## Anti-Flash & Stale-While-Revalidate
@@ -72,6 +72,6 @@ All data-dependent regions must render geometry-matched skeletons. Allowed excep
 ## Reduced Motion & Test Determinism
 
 - Respects OS `prefers-reduced-motion: reduce`.
-- Users can also toggle **Reduce motion** in **Preferences & Keyboard Shortcuts** (`UserSettingsModal`), persisted under `patchwork_reduce_motion` and applied before paint via `data-reduce-motion="true"`.
+- Users can also toggle **Reduce motion** in **Preferences & Keyboard Shortcuts** (`UserSettingsModal`), persisted under `oddbrick_reduce_motion` and applied before paint via `data-reduce-motion="true"`.
 - Background tabs pause CSS animations automatically via `useDocumentHidden()`.
-- Automated tests can disable animations via `NEXT_PUBLIC_DISABLE_ANIMATIONS=1` or `window.__PATCHWORK_TEST_DISABLE_ANIMATIONS__ = true`.
+- Automated tests can disable animations via `NEXT_PUBLIC_DISABLE_ANIMATIONS=1` or `window.__ODDBRICK_TEST_DISABLE_ANIMATIONS__ = true`.

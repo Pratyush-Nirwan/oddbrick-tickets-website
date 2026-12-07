@@ -63,10 +63,10 @@ The embedded static documentation bundle in `documentation-dist/` has not been b
 ## Easy Mode & Installer Issues
 
 - **Port already in use**: Easy mode picks free high ports automatically (`15432+` for PostgreSQL, `19000+` for MinIO). If app port `3000` is busy, accept the prompt to switch to `3001+` or set `PORT` in `.env`.
-- **Running as `root` on Linux**: PostgreSQL refuses to initialize or start as `root`. Re-run `npm run setup` as a normal user, or accept the installer's prompt to create a dedicated `patchwork` user.
+- **Running as `root` on Linux**: PostgreSQL refuses to initialize or start as `root`. Re-run `npm run setup` as a normal user, or accept the installer's prompt to create a dedicated `oddbrick-tickets` user.
 - **No network or behind a proxy**: Set `HTTPS_PROXY` (and `NO_PROXY` if needed), or place the downloaded MinIO binary and `.sha256sum` into `./data/cache/` for offline verification.
 - **SHA-256 checksum mismatch**: The installer deletes partial/corrupt files automatically. Re-run `npm run setup`; if behind an intercepting proxy, download the `.exe`/binary and `.sha256sum` manually and verify locally.
 - **Low disk space**: Easy mode requires at least ~600 MB free for PostgreSQL binaries, MinIO (~105 MB), and the Next.js build.
 - **Windows antivirus blocking `./bin/minio.exe`**: Add an exclusion for `./bin` and `./data` in Windows Security (Virus & threat protection), then run `npm run setup -- --action=repair`.
-- **PostgreSQL or MinIO won't start**: Run `npm run setup -- --action=repair` to clear stale `postmaster.pid` / `.patchwork*.pid` files, re-verify `./bin/minio`, and re-check `.env`.
+- **PostgreSQL or MinIO won't start**: Run `npm run setup -- --action=repair` to clear stale `postmaster.pid` / `.oddbrick-tickets*.pid` files, re-verify `./bin/minio`, and re-check `.env`.
 - **Presigned attachment URLs failing**: Verify `MINIO_PUBLIC_URL` in `.env` matches the exact origin your browser uses (`http://localhost:<port>`, `http://<lan-ip>:<port>`, or `https://files.<domain>`).

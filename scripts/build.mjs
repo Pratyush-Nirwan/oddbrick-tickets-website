@@ -76,4 +76,4 @@ if (target === "website") {
   }
 }
 
-console.log(`Built @patchwork/website (target=${target})`);
+console.log(`Built @oddbrick/tickets-website (target=${target})`);

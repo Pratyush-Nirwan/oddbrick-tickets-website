@@ -272,24 +272,24 @@ export function renderRoadmapPage(roadmap, meta) {
   const lines = [
     "---",
     'title: "Roadmap & Known Limitations"',
-    `description: "Features targeted for Patchwork ${targetVer}, their current delivery status, and known scope boundaries in ${currentVer}."`,
+    `description: "Features targeted for Tickets by Oddbrick ${targetVer}, their current delivery status, and known scope boundaries in ${currentVer}."`,
     "---",
     "",
     GENERATED_HEADER,
     "",
-    `<div class="pw-cl-meta">`,
+    `<div class="ob-cl-meta">`,
     "",
     `Current release: **${currentVer}** &middot; Target release: **${targetVer}**`,
     "",
-    `  <a class="pw-cl-back-link" href="/documentation/introduction/overview/">Feature Overview &rarr;</a>`,
+    `  <a class="ob-cl-back-link" href="/documentation/introduction/overview/">Feature Overview &rarr;</a>`,
     `</div>`,
     "",
-    `<p class="pw-rm-disclaimer"><strong>${currentVer} includes everything intended for ${targetVer}.</strong> The only remaining step before ${targetVer} is real-world testing on live systems and organizations. Try Patchwork on your own system and report any issues on <a href="https://github.com/Pratyush-Nirwan/patchwork/issues">GitHub Issues</a> or <a href="https://www.linkedin.com/in/pratyush-nirwan/">LinkedIn</a>.</p>`,
+    `<p class="ob-rm-disclaimer"><strong>${currentVer} includes everything intended for ${targetVer}.</strong> The only remaining step before ${targetVer} is real-world testing on live systems and organizations. Try Tickets by Oddbrick on your own system and report any issues on <a href="https://github.com/Pratyush-Nirwan/oddbrick-tickets/issues">GitHub Issues</a> or <a href="https://www.linkedin.com/in/pratyush-nirwan/">LinkedIn</a>.</p>`,
     "",
-    `<div class="pw-rm-legend" aria-label="Status legend">`,
-    `  <span class="pw-rm-legend-item" data-status="planned"><strong>Planned</strong> &mdash; Intended for ${targetVer}; not available in ${currentVer}</span>`,
-    `  <span class="pw-rm-legend-item" data-status="in-progress"><strong>In progress</strong> &mdash; Actively under development</span>`,
-    `  <span class="pw-rm-legend-item" data-status="shipped"><strong>Shipped</strong> &mdash; Released and documented</span>`,
+    `<div class="ob-rm-legend" aria-label="Status legend">`,
+    `  <span class="ob-rm-legend-item" data-status="planned"><strong>Planned</strong> &mdash; Intended for ${targetVer}; not available in ${currentVer}</span>`,
+    `  <span class="ob-rm-legend-item" data-status="in-progress"><strong>In progress</strong> &mdash; Actively under development</span>`,
+    `  <span class="ob-rm-legend-item" data-status="shipped"><strong>Shipped</strong> &mdash; Released and documented</span>`,
     `</div>`,
     "",
   ];
@@ -306,13 +306,13 @@ export function renderRoadmapPage(roadmap, meta) {
       })
       .join(", ");
 
-    lines.push(`  <div class="pw-rm-item" id="${item.id}" data-status="${item.status}">`);
-    lines.push(`    <div class="pw-rm-status"><span>${mdxEscape(statusText)}</span></div>`);
-    lines.push(`    <div class="pw-rm-body">`);
-    lines.push(`      <div class="pw-rm-title">${mdxEscape(item.title)}</div>`);
-    lines.push(`      <p class="pw-rm-summary">${mdxEscape(item.summary)}</p>`);
+    lines.push(`  <div class="ob-rm-item" id="${item.id}" data-status="${item.status}">`);
+    lines.push(`    <div class="ob-rm-status"><span>${mdxEscape(statusText)}</span></div>`);
+    lines.push(`    <div class="ob-rm-body">`);
+    lines.push(`      <div class="ob-rm-title">${mdxEscape(item.title)}</div>`);
+    lines.push(`      <p class="ob-rm-summary">${mdxEscape(item.summary)}</p>`);
     if (deps) {
-      lines.push(`      <p class="pw-rm-deps">Depends on: ${deps}</p>`);
+      lines.push(`      <p class="ob-rm-deps">Depends on: ${deps}</p>`);
     }
     lines.push(`    </div>`);
     lines.push(`  </div>`);
@@ -323,7 +323,7 @@ export function renderRoadmapPage(roadmap, meta) {
     const catItems = allItems.filter((it) => it.category === cat.id);
     if (catItems.length === 0) continue;
     lines.push(`<section id="${cat.id}">`, "", `## ${cat.title}`, "");
-    lines.push(`<div class="pw-rm-list">`);
+    lines.push(`<div class="ob-rm-list">`);
     for (const item of catItems) {
       renderItemRow(item, cat.id);
     }
@@ -342,8 +342,8 @@ export function renderRoadmapPage(roadmap, meta) {
   lines.push(
     "### Out of Scope (Not on the Roadmap)",
     "",
-    "- **Docker / container images**: Patchwork is intentionally native-only on Windows and Linux.",
-    "- **Native desktop or mobile apps**: Patchwork is a responsive web application for desktop and mobile browsers.",
+    "- **Docker / container images**: Tickets by Oddbrick is intentionally native-only on Windows and Linux.",
+    "- **Native desktop or mobile apps**: Tickets by Oddbrick is a responsive web application for desktop and mobile browsers.",
     ""
   );
 
@@ -354,12 +354,12 @@ export function renderLandingStrip(roadmap) {
   const catNames = (roadmap.categories || []).map((c) => c.title).join(" · ");
   return [
     "{/* ROADMAP_STRIP_START */}",
-    `<div class="pw-docs-roadmap-strip">`,
-    `  <div class="pw-docs-roadmap-copy">`,
+    `<div class="ob-docs-roadmap-strip">`,
+    `  <div class="ob-docs-roadmap-copy">`,
     `    <strong>${roadmap.currentVersion} includes all ${roadmap.targetVersion} features</strong>`,
-    `    <span>${catNames} &mdash; now in real-world testing. Deploy it on your system and share feedback on <a href="https://github.com/Pratyush-Nirwan/patchwork/issues">GitHub Issues</a> or <a href="https://www.linkedin.com/in/pratyush-nirwan/">LinkedIn</a>.</span>`,
+    `    <span>${catNames} &mdash; now in real-world testing. Deploy it on your system and share feedback on <a href="https://github.com/Pratyush-Nirwan/oddbrick-tickets/issues">GitHub Issues</a> or <a href="https://www.linkedin.com/in/pratyush-nirwan/">LinkedIn</a>.</span>`,
     `  </div>`,
-    `  <a class="pw-cl-btn" href="/documentation/project/roadmap/">View ${roadmap.targetVersion} Roadmap &rarr;</a>`,
+    `  <a class="ob-cl-btn" href="/documentation/project/roadmap/">View ${roadmap.targetVersion} Roadmap &rarr;</a>`,
     `</div>`,
     "{/* ROADMAP_STRIP_END */}",
   ].join("\n");

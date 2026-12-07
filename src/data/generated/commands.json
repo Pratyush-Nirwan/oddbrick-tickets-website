@@ -770,7 +770,7 @@
       }
     ],
     "category": "Appearance & Help",
-    "description": "Open Patchwork documentation",
+    "description": "Open Tickets by Oddbrick documentation",
     "examples": [
       "/docs",
       "/docs topic: command-palette",
@@ -789,7 +789,7 @@
     "args": [],
     "category": "Appearance & Help",
     "confirmLabel": "Sign out of your session",
-    "description": "Sign out of Patchwork",
+    "description": "Sign out of Tickets by Oddbrick",
     "destructive": true,
     "examples": [
       "/logout"

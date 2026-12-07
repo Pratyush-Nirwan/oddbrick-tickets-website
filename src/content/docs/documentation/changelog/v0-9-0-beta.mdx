@@ -1,6 +1,6 @@
 ---
 title: "v0.9.0-beta"
-description: "Release notes for Patchwork v0.9.0-beta (2026-12-03)."
+description: "Release notes for Tickets by Oddbrick v0.9.0-beta (2026-12-03)."
 sidebar:
   label: "v0.9.0-beta"
   order: 2
@@ -10,31 +10,31 @@ sidebar:
 
 import { Aside, Badge } from "@astrojs/starlight/components";
 
-<div class="pw-cl-meta">
-  <Badge text="Beta" variant="caution" /> <time class="pw-cl-date" datetime="2026-12-03">Released 2026-12-03</time> <span class="pw-cl-meta-count">21 changes</span> <a class="pw-cl-back-link" href="/documentation/changelog/">&larr; All releases</a>
+<div class="ob-cl-meta">
+  <Badge text="Beta" variant="caution" /> <time class="ob-cl-date" datetime="2026-12-03">Released 2026-12-03</time> <span class="ob-cl-meta-count">21 changes</span> <a class="ob-cl-back-link" href="/documentation/changelog/">&larr; All releases</a>
 </div>
 
 <Aside type="tip" title="Highlights">
-- **Feature-complete for v1.0.0:** `v0.9.0-beta` includes every feature planned for `v1.0.0`; the only remaining step before `v1.0.0` is real-world testing across live systems and organizations. Try it on your own system and report any issues on [GitHub Issues](https://github.com/Pratyush-Nirwan/patchwork/issues) or [LinkedIn](https://www.linkedin.com/in/pratyush-nirwan/).
-- Patchwork now ships List/Table views, My Work, Board & Org Analytics, Sprints, Dependencies & Subtasks, Templates & Recurring Tickets, Bulk Actions, and Saved Views.
+- **Feature-complete for v1.0.0:** `v0.9.0-beta` includes every feature planned for `v1.0.0`; the only remaining step before `v1.0.0` is real-world testing across live systems and organizations. Try it on your own system and report any issues on [GitHub Issues](https://github.com/Pratyush-Nirwan/oddbrick-tickets/issues) or [LinkedIn](https://www.linkedin.com/in/pratyush-nirwan/).
+- Tickets by Oddbrick now ships List/Table views, My Work, Board & Org Analytics, Sprints, Dependencies & Subtasks, Templates & Recurring Tickets, Bulk Actions, and Saved Views.
 - Security and operations now include WebAuthn passkeys, scoped Personal API Tokens, an Audit Log viewer, and scheduled Backup & Restore UI.
 - External intake is now supported via HMAC-verified inbound GitHub/GitLab webhooks, `/intake/[slug]` public forms, and `/api/intake/email`.
 </Aside>
 
-<nav class="pw-cl-jump" aria-label="Change categories">
-  <a class="pw-cl-jump-pill" data-cat="added" href="#added">Added <span>18</span></a>
-  <a class="pw-cl-jump-pill" data-cat="fixed" href="#fixed">Fixed <span>3</span></a>
+<nav class="ob-cl-jump" aria-label="Change categories">
+  <a class="ob-cl-jump-pill" data-cat="added" href="#added">Added <span>18</span></a>
+  <a class="ob-cl-jump-pill" data-cat="fixed" href="#fixed">Fixed <span>3</span></a>
 </nav>
 
-<div class="pw-cl-measure">
-<section id="added" class="pw-cl-section" data-cat="added">
+<div class="ob-cl-measure">
+<section id="added" class="ob-cl-section" data-cat="added">
 
-## Added <span class="pw-cl-cat-count">18</span>
+## Added <span class="ob-cl-cat-count">18</span>
 
-<div class="pw-cl-list pw-cl-list--release">
-  <div class="pw-cl-scope-group">
-    <span class="pw-cl-scope">Boards</span>
-    <ul class="pw-cl-scope-items">
+<div class="ob-cl-list ob-cl-list--release">
+  <div class="ob-cl-scope-group">
+    <span class="ob-cl-scope">Boards</span>
+    <ul class="ob-cl-scope-items">
       <li>Added `Shift`/`Cmd`/`Ctrl`-click multi-select bulk actions and pinned sidebar Saved Views.</li>
       <li>Added a cross-board `/my-work` workspace with Assigned, Watching, Created, Due soon, and Overdue tabs.</li>
       <li>Added a sortable, paginated, inline-editable List and Table board view plus `/view list` command.</li>
@@ -43,39 +43,39 @@ import { Aside, Badge } from "@astrojs/starlight/components";
       <li>Added board sprints (`upcoming`, `active`, `completed`), ticket rollover, burndown/velocity charts, and `/sprint` command.</li>
     </ul>
   </div>
-  <div class="pw-cl-scope-group">
-    <span class="pw-cl-scope">Tickets</span>
-    <ul class="pw-cl-scope-items">
+  <div class="ob-cl-scope-group">
+    <span class="ob-cl-scope">Tickets</span>
+    <ul class="ob-cl-scope-items">
       <li>Added board ticket templates and worker-scheduled daily/weekly/monthly recurring ticket generation.</li>
       <li>Added cycle-checked ticket dependencies, checklist subtasks, board badges, and `/depends` + `/subtask` commands.</li>
       <li>Added token-protected `/intake/[slug]` public bug-report forms and `/api/intake/email` bridge.</li>
       <li>Hardened single-writer ticket activity logs, workflow column categories, and historical backfill migration.</li>
     </ul>
   </div>
-  <div class="pw-cl-scope-group">
-    <span class="pw-cl-scope">System Configuration</span>
-    <ul class="pw-cl-scope-items">
+  <div class="ob-cl-scope-group">
+    <span class="ob-cl-scope">System Configuration</span>
+    <ul class="ob-cl-scope-items">
       <li>Added append-only security audit logging, `/api/system/audit-logs`, and a filterable CSV-exportable Audit Log viewer.</li>
       <li>Added organization timezone setting and default column workflow categories in Appearance settings.</li>
       <li>Added scheduled PostgreSQL and MinIO backup archives, SHA-256 verification, download, and guarded restore UI.</li>
     </ul>
   </div>
-  <div class="pw-cl-scope-group">
-    <span class="pw-cl-scope">Security</span>
-    <ul class="pw-cl-scope-items">
-      <li>Added scoped personal access tokens (`pw_pat_...`) with Bearer auth and Account Settings UI.</li>
+  <div class="ob-cl-scope-group">
+    <span class="ob-cl-scope">Security</span>
+    <ul class="ob-cl-scope-items">
+      <li>Added scoped personal access tokens (`ob_pat_...`) with Bearer auth and Account Settings UI.</li>
       <li>Added WebAuthn passkey registration, management, and passwordless sign-in alongside email and password.</li>
     </ul>
   </div>
-  <div class="pw-cl-scope-group">
-    <span class="pw-cl-scope">Webhooks</span>
-    <ul class="pw-cl-scope-items">
+  <div class="ob-cl-scope-group">
+    <span class="ob-cl-scope">Webhooks</span>
+    <ul class="ob-cl-scope-items">
       <li>Added HMAC/token-verified inbound GitHub & GitLab webhooks for auto-linking PRs/commits and transitions.</li>
     </ul>
   </div>
-  <div class="pw-cl-scope-group">
-    <span class="pw-cl-scope">Interface</span>
-    <ul class="pw-cl-scope-items">
+  <div class="ob-cl-scope-group">
+    <span class="ob-cl-scope">Interface</span>
+    <ul class="ob-cl-scope-items">
       <li>Added custom `404` and `500` error boundary pages with retry and workspace recovery actions.</li>
       <li>Replaced the stacked org list with a compact org switcher dropdown and streamlined the workspace sidebar.</li>
     </ul>
@@ -83,26 +83,26 @@ import { Aside, Badge } from "@astrojs/starlight/components";
 </div>
 </section>
 
-<section id="fixed" class="pw-cl-section" data-cat="fixed">
+<section id="fixed" class="ob-cl-section" data-cat="fixed">
 
-## Fixed <span class="pw-cl-cat-count">3</span>
+## Fixed <span class="ob-cl-cat-count">3</span>
 
-<div class="pw-cl-list pw-cl-list--release">
-  <div class="pw-cl-scope-group">
-    <span class="pw-cl-scope">Installer</span>
-    <ul class="pw-cl-scope-items">
+<div class="ob-cl-list ob-cl-list--release">
+  <div class="ob-cl-scope-group">
+    <span class="ob-cl-scope">Installer</span>
+    <ul class="ob-cl-scope-items">
       <li>Updated `getMigrationStatus` and diagnostics to track migrations `0012` through `0023`.</li>
     </ul>
   </div>
-  <div class="pw-cl-scope-group">
-    <span class="pw-cl-scope">Security</span>
-    <ul class="pw-cl-scope-items">
+  <div class="ob-cl-scope-group">
+    <span class="ob-cl-scope">Security</span>
+    <ul class="ob-cl-scope-items">
       <li>Closed `POST /api/auth/register` on un-setup instances so public registration cannot bypass the Admin Setup Token.</li>
     </ul>
   </div>
-  <div class="pw-cl-scope-group">
-    <span class="pw-cl-scope">Interface</span>
-    <ul class="pw-cl-scope-items">
+  <div class="ob-cl-scope-group">
+    <span class="ob-cl-scope">Interface</span>
+    <ul class="ob-cl-scope-items">
       <li>Added modal `Escape` dismissal, control `aria-label` attributes, keyboard-focusable columns, and contrast fixes.</li>
     </ul>
   </div>
@@ -111,7 +111,7 @@ import { Aside, Badge } from "@astrojs/starlight/components";
 
 </div>
 
-<nav class="pw-cl-pager" aria-label="Release navigation">
-  <a class="pw-cl-pager-link" href="/documentation/changelog/v0-8-1-beta/"><span class="pw-cl-pager-dir">&larr; Previous</span><span class="pw-cl-pager-ver">v0.8.1-beta</span></a>
-  <a class="pw-cl-pager-link pw-cl-pager-link--next" href="/documentation/changelog/unreleased/"><span class="pw-cl-pager-dir">Next &rarr;</span><span class="pw-cl-pager-ver">Unreleased</span></a>
+<nav class="ob-cl-pager" aria-label="Release navigation">
+  <a class="ob-cl-pager-link" href="/documentation/changelog/v0-8-1-beta/"><span class="ob-cl-pager-dir">&larr; Previous</span><span class="ob-cl-pager-ver">v0.8.1-beta</span></a>
+  <a class="ob-cl-pager-link ob-cl-pager-link--next" href="/documentation/changelog/unreleased/"><span class="ob-cl-pager-dir">Next &rarr;</span><span class="ob-cl-pager-ver">Unreleased</span></a>
 </nav>

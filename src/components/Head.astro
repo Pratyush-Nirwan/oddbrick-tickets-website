@@ -6,18 +6,18 @@ const pathname = Astro.url.pathname;
 const isChangelog = pathname.includes("/documentation/changelog");
 const ogFile = isChangelog ? "og-changelog.png" : "og-docs.png";
 const ogAlt = isChangelog
-  ? "Patchwork Changelog — Release notes, upgrades, and roadmap."
-  : "Patchwork Documentation — Guides, reference, and architecture.";
+  ? "Tickets by Oddbrick Changelog — Release notes, upgrades, and roadmap."
+  : "Tickets by Oddbrick Documentation — Guides, reference, and architecture.";
 
 const isEmbedded = !Astro.site;
 const base = import.meta.env.BASE_URL.replace(/\/+$/, "");
 const ogPath = isEmbedded ? `/documentation/${ogFile}` : `${base}/${ogFile}`;
 const ogImageUrl = Astro.site ? new URL(ogPath, Astro.site).toString() : ogPath;
 
-const entryTitle = Astro.props.entry?.data?.title || "Patchwork Documentation";
+const entryTitle = Astro.props.entry?.data?.title || "Tickets by Oddbrick Documentation";
 const entryDesc =
   Astro.props.entry?.data?.description ||
-  "Official documentation for Patchwork, a self-hosted engineering ticketing platform.";
+  "Official documentation for Tickets by Oddbrick, a self-hosted engineering ticketing platform.";
 
 const siteRoot = Astro.site ? new URL(`${base || ""}/`, Astro.site).toString() : "/";
 const docsRoot = Astro.site ? new URL(`${base || ""}/documentation/`, Astro.site).toString() : "/documentation/";
@@ -54,7 +54,7 @@ const jsonLd = !isEmbedded
 ---
 
 <Default {...Astro.props} />
-<meta property="og:site_name" content="Patchwork" />
+<meta property="og:site_name" content="Tickets by Oddbrick" />
 <meta property="og:image" content={ogImageUrl} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -66,8 +66,8 @@ const jsonLd = !isEmbedded
 <script is:inline>
   try {
     var pwTheme =
-      localStorage.getItem("patchwork_theme") ||
-      localStorage.getItem("patchwork-theme");
+      localStorage.getItem("oddbrick_theme") ||
+      localStorage.getItem("oddbrick-tickets-theme");
     if (pwTheme === "light" || pwTheme === "dark") {
       document.documentElement.dataset.theme = pwTheme;
       localStorage.setItem("starlight-theme", pwTheme);

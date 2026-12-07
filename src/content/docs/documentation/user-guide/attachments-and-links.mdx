@@ -15,11 +15,11 @@ This guide is for workspace members (`admin`, `lead`, `member`; `viewer` can dow
 
 - **Inbound GitHub & GitLab Webhooks**: Admins can configure HMAC-SHA256 / token-verified webhooks under **System Configuration -> Integrations** to automatically link PRs, MRs, and commits mentioning a ticket key and optionally transition columns.
 - **Public Intake Forms & Email Bridge**: Admins can create token-protected intake forms at `/intake/<slug>` or forward email payloads to `POST /api/intake/email`.
-- **Personal API Tokens**: Open **Account Settings -> API Tokens** to generate scoped `pw_pat_...` Bearer tokens (`read` or `read + write`) for scripts and CI pipelines.
+- **Personal API Tokens**: Open **Account Settings -> API Tokens** to generate scoped `ob_pat_...` Bearer tokens (`read` or `read + write`) for scripts and CI pipelines.
 
 ## Attachments
 
-Patchwork stores attachments in MinIO using browser-direct presigned URLs:
+Tickets by Oddbrick stores attachments in MinIO using browser-direct presigned URLs:
 
 1. Open a ticket and drag a file into the **Attachments** dropzone or click **Upload**.
 2. Default allowed file types: `.txt`, `.md`, `.markdown`, `.csv`, `.json`, `.pdf`, `.png`, `.jpg`, `.jpeg`, `.webp`, `.gif` (configurable by Admins in **Storage & Files**).
@@ -29,7 +29,7 @@ Patchwork stores attachments in MinIO using browser-direct presigned URLs:
 ## GitHub & GitLab Links
 
 1. In the ticket panel under **External Links**, paste a GitHub or GitLab PR, MR, issue, or commit URL.
-2. Patchwork validates the host against **Allowed Forge Hosts** (default: `github.com`, `gitlab.com`) and fetches live status metadata.
+2. Tickets by Oddbrick validates the host against **Allowed Forge Hosts** (default: `github.com`, `gitlab.com`) and fetches live status metadata.
 3. Admins can configure optional `GITHUB_TOKEN` / `GITLAB_TOKEN` credentials for higher API rate limits or private repositories.
 
 ## Expected Result

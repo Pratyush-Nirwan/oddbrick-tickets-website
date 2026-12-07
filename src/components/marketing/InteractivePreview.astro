@@ -4,14 +4,14 @@ import boardLight from "../../assets/screenshots/board-light.png";
 import boardDark from "../../assets/screenshots/board-dark.png";
 ---
 
-<div class="pw-preview-shell" data-pw-preview>
-  <div class="pw-preview-bar">
-    <div class="pw-preview-bar-left">
-      <span class="pw-preview-badge">Interactive workspace &middot; Sample data</span>
-      <span class="pw-preview-hint">Drag cards across columns, use arrow keys, or press <code>Ctrl+K</code></span>
+<div class="ob-preview-shell" data-ob-preview>
+  <div class="ob-preview-bar">
+    <div class="ob-preview-bar-left">
+      <span class="ob-preview-badge">Interactive workspace &middot; Sample data</span>
+      <span class="ob-preview-hint">Drag cards across columns, use arrow keys, or press <code>Ctrl+K</code></span>
     </div>
-    <div class="pw-preview-actions">
-      <button type="button" class="pw-cmd-trigger" id="pw-preview-cmd-btn">
+    <div class="ob-preview-actions">
+      <button type="button" class="ob-cmd-trigger" id="ob-preview-cmd-btn">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="11" cy="11" r="8" />
           <path d="m21 21-4.3-4.3" />
@@ -22,32 +22,32 @@ import boardDark from "../../assets/screenshots/board-dark.png";
     </div>
   </div>
 
-  <div class="pw-preview-board" id="pw-preview-board" hidden>
-    <section class="pw-preview-col" data-col="New" data-wip="4">
-      <div class="pw-col-header">
-        <div class="pw-col-top">
-          <div class="pw-col-title-wrap">
-            <span class="pw-col-dot" style="background:#64748b"></span>
+  <div class="ob-preview-board" id="ob-preview-board" hidden>
+    <section class="ob-preview-col" data-col="New" data-wip="4">
+      <div class="ob-col-header">
+        <div class="ob-col-top">
+          <div class="ob-col-title-wrap">
+            <span class="ob-col-dot" style="background:#64748b"></span>
             <h3>New</h3>
           </div>
-          <span class="pw-wip-badge pw-tabular" data-col-count>1/4</span>
+          <span class="ob-wip-badge ob-tabular" data-col-count>1/4</span>
         </div>
-        <div class="pw-wip-track"><div class="pw-wip-fill" data-wip-fill style="width:25%"></div></div>
+        <div class="ob-wip-track"><div class="ob-wip-fill" data-wip-fill style="width:25%"></div></div>
       </div>
-      <div class="pw-col-list" data-col-list>
-        <article class="pw-card" draggable="true" tabindex="0" data-card-id="API-14" data-title="Add SSE reconnect backoff" data-watching="false">
-          <div class="pw-card-top">
-            <span class="pw-card-key pw-tabular">API-14</span>
-            <span class="pw-prio pw-prio-high">HIGH</span>
+      <div class="ob-col-list" data-col-list>
+        <article class="ob-card" draggable="true" tabindex="0" data-card-id="API-14" data-title="Add SSE reconnect backoff" data-watching="false">
+          <div class="ob-card-top">
+            <span class="ob-card-key ob-tabular">API-14</span>
+            <span class="ob-prio ob-prio-high">HIGH</span>
           </div>
-          <h4 class="pw-card-title">Add SSE reconnect backoff</h4>
-          <div class="pw-card-labels">
+          <h4 class="ob-card-title">Add SSE reconnect backoff</h4>
+          <div class="ob-card-labels">
             <span>sse</span>
             <span>realtime</span>
           </div>
-          <div class="pw-card-foot">
-            <span class="pw-card-assignee">Alex Chen</span>
-            <div class="pw-card-metrics pw-tabular">
+          <div class="ob-card-foot">
+            <span class="ob-card-assignee">Alex Chen</span>
+            <div class="ob-card-metrics ob-tabular">
               <span title="Comments">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                 3
@@ -56,46 +56,46 @@ import boardDark from "../../assets/screenshots/board-dark.png";
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
                 1
               </span>
-              <span class="pw-watch-eye" data-watch-eye hidden title="Watching" aria-label="Watching">
+              <span class="ob-watch-eye" data-watch-eye hidden title="Watching" aria-label="Watching">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
               </span>
             </div>
           </div>
         </article>
       </div>
-      <div class="pw-col-footer">
-        <button type="button" class="pw-add-ticket-btn" data-quick-new>
+      <div class="ob-col-footer">
+        <button type="button" class="ob-add-ticket-btn" data-quick-new>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
           <span>Add Ticket</span>
         </button>
       </div>
     </section>
 
-    <section class="pw-preview-col" data-col="In Progress" data-wip="3">
-      <div class="pw-col-header">
-        <div class="pw-col-top">
-          <div class="pw-col-title-wrap">
-            <span class="pw-col-dot" style="background:#2563eb"></span>
+    <section class="ob-preview-col" data-col="In Progress" data-wip="3">
+      <div class="ob-col-header">
+        <div class="ob-col-top">
+          <div class="ob-col-title-wrap">
+            <span class="ob-col-dot" style="background:#2563eb"></span>
             <h3>In Progress</h3>
           </div>
-          <span class="pw-wip-badge pw-tabular" data-col-count>1/3</span>
+          <span class="ob-wip-badge ob-tabular" data-col-count>1/3</span>
         </div>
-        <div class="pw-wip-track"><div class="pw-wip-fill" data-wip-fill style="width:33%"></div></div>
+        <div class="ob-wip-track"><div class="ob-wip-fill" data-wip-fill style="width:33%"></div></div>
       </div>
-      <div class="pw-col-list" data-col-list>
-        <article class="pw-card" draggable="true" tabindex="0" data-card-id="CORE-8" data-title="Index PDF attachments in FTS" data-watching="true">
-          <div class="pw-card-top">
-            <span class="pw-card-key pw-tabular">CORE-8</span>
-            <span class="pw-prio pw-prio-urgent">URGENT</span>
+      <div class="ob-col-list" data-col-list>
+        <article class="ob-card" draggable="true" tabindex="0" data-card-id="CORE-8" data-title="Index PDF attachments in FTS" data-watching="true">
+          <div class="ob-card-top">
+            <span class="ob-card-key ob-tabular">CORE-8</span>
+            <span class="ob-prio ob-prio-urgent">URGENT</span>
           </div>
-          <h4 class="pw-card-title">Index PDF attachments in FTS</h4>
-          <div class="pw-card-labels">
+          <h4 class="ob-card-title">Index PDF attachments in FTS</h4>
+          <div class="ob-card-labels">
             <span>postgres</span>
             <span>fts</span>
           </div>
-          <div class="pw-card-foot">
-            <span class="pw-card-assignee">Maya Haddad</span>
-            <div class="pw-card-metrics pw-tabular">
+          <div class="ob-card-foot">
+            <span class="ob-card-assignee">Maya Haddad</span>
+            <div class="ob-card-metrics ob-tabular">
               <span title="Comments">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                 5
@@ -104,45 +104,45 @@ import boardDark from "../../assets/screenshots/board-dark.png";
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
                 2
               </span>
-              <span class="pw-watch-eye" data-watch-eye title="Watching" aria-label="Watching">
+              <span class="ob-watch-eye" data-watch-eye title="Watching" aria-label="Watching">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
               </span>
             </div>
           </div>
         </article>
       </div>
-      <div class="pw-col-footer">
-        <button type="button" class="pw-add-ticket-btn" data-quick-new>
+      <div class="ob-col-footer">
+        <button type="button" class="ob-add-ticket-btn" data-quick-new>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
           <span>Add Ticket</span>
         </button>
       </div>
     </section>
 
-    <section class="pw-preview-col" data-col="In Review" data-wip="2">
-      <div class="pw-col-header">
-        <div class="pw-col-top">
-          <div class="pw-col-title-wrap">
-            <span class="pw-col-dot" style="background:#d97706"></span>
+    <section class="ob-preview-col" data-col="In Review" data-wip="2">
+      <div class="ob-col-header">
+        <div class="ob-col-top">
+          <div class="ob-col-title-wrap">
+            <span class="ob-col-dot" style="background:#d97706"></span>
             <h3>In Review</h3>
           </div>
-          <span class="pw-wip-badge pw-tabular" data-col-count>1/2</span>
+          <span class="ob-wip-badge ob-tabular" data-col-count>1/2</span>
         </div>
-        <div class="pw-wip-track"><div class="pw-wip-fill" data-wip-fill style="width:50%"></div></div>
+        <div class="ob-wip-track"><div class="ob-wip-fill" data-wip-fill style="width:50%"></div></div>
       </div>
-      <div class="pw-col-list" data-col-list>
-        <article class="pw-card" draggable="true" tabindex="0" data-card-id="WEB-21" data-title="Link GitHub PR #42 preview" data-watching="false">
-          <div class="pw-card-top">
-            <span class="pw-card-key pw-tabular">WEB-21</span>
-            <span class="pw-prio pw-prio-medium">MEDIUM</span>
+      <div class="ob-col-list" data-col-list>
+        <article class="ob-card" draggable="true" tabindex="0" data-card-id="WEB-21" data-title="Link GitHub PR #42 preview" data-watching="false">
+          <div class="ob-card-top">
+            <span class="ob-card-key ob-tabular">WEB-21</span>
+            <span class="ob-prio ob-prio-medium">MEDIUM</span>
           </div>
-          <h4 class="pw-card-title">Link GitHub PR #42 preview</h4>
-          <div class="pw-card-labels">
+          <h4 class="ob-card-title">Link GitHub PR #42 preview</h4>
+          <div class="ob-card-labels">
             <span>github</span>
           </div>
-          <div class="pw-card-foot">
-            <span class="pw-card-assignee">Devon Kim</span>
-            <div class="pw-card-metrics pw-tabular">
+          <div class="ob-card-foot">
+            <span class="ob-card-assignee">Devon Kim</span>
+            <div class="ob-card-metrics ob-tabular">
               <span title="Comments">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                 2
@@ -151,37 +151,37 @@ import boardDark from "../../assets/screenshots/board-dark.png";
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>
                 1
               </span>
-              <span class="pw-watch-eye" data-watch-eye hidden title="Watching" aria-label="Watching">
+              <span class="ob-watch-eye" data-watch-eye hidden title="Watching" aria-label="Watching">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
               </span>
             </div>
           </div>
         </article>
       </div>
-      <div class="pw-col-footer">
-        <button type="button" class="pw-add-ticket-btn" data-quick-new>
+      <div class="ob-col-footer">
+        <button type="button" class="ob-add-ticket-btn" data-quick-new>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
           <span>Add Ticket</span>
         </button>
       </div>
     </section>
 
-    <section class="pw-preview-col" data-col="Done" data-wip="6">
-      <div class="pw-col-header">
-        <div class="pw-col-top">
-          <div class="pw-col-title-wrap">
-            <span class="pw-col-dot" style="background:#16a34a"></span>
+    <section class="ob-preview-col" data-col="Done" data-wip="6">
+      <div class="ob-col-header">
+        <div class="ob-col-top">
+          <div class="ob-col-title-wrap">
+            <span class="ob-col-dot" style="background:#16a34a"></span>
             <h3>Done</h3>
           </div>
-          <span class="pw-wip-badge pw-tabular" data-col-count>0/6</span>
+          <span class="ob-wip-badge ob-tabular" data-col-count>0/6</span>
         </div>
-        <div class="pw-wip-track"><div class="pw-wip-fill" data-wip-fill style="width:0%"></div></div>
+        <div class="ob-wip-track"><div class="ob-wip-fill" data-wip-fill style="width:0%"></div></div>
       </div>
-      <div class="pw-col-list" data-col-list>
-        <div class="pw-empty-drop" data-empty-drop>Drop tickets here</div>
+      <div class="ob-col-list" data-col-list>
+        <div class="ob-empty-drop" data-empty-drop>Drop tickets here</div>
       </div>
-      <div class="pw-col-footer">
-        <button type="button" class="pw-add-ticket-btn" data-quick-new>
+      <div class="ob-col-footer">
+        <button type="button" class="ob-add-ticket-btn" data-quick-new>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
           <span>Add Ticket</span>
         </button>
@@ -189,52 +189,52 @@ import boardDark from "../../assets/screenshots/board-dark.png";
     </section>
   </div>
 
-  <div class="pw-preview-fallback" id="pw-preview-fallback">
-    <Image src={boardLight} alt="Patchwork Kanban board static preview (light)" class="pw-img-light" loading="lazy" />
-    <Image src={boardDark} alt="Patchwork Kanban board static preview (dark)" class="pw-img-dark" loading="lazy" />
+  <div class="ob-preview-fallback" id="ob-preview-fallback">
+    <Image src={boardLight} alt="Tickets by Oddbrick Kanban board static preview (light)" class="ob-img-light" loading="lazy" />
+    <Image src={boardDark} alt="Tickets by Oddbrick Kanban board static preview (dark)" class="ob-img-dark" loading="lazy" />
   </div>
 
-  <div class="pw-snackbar" id="pw-preview-snackbar" role="status" aria-live="polite" hidden></div>
+  <div class="ob-snackbar" id="ob-preview-snackbar" role="status" aria-live="polite" hidden></div>
 
-  <dialog class="pw-spotlight-dialog" id="pw-preview-dialog" aria-label="Patchwork Command Bar">
-    <div class="pw-spotlight-panel">
-      <div class="pw-spotlight-input-row" id="pw-spotlight-search-row">
-        <svg class="pw-spotlight-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+  <dialog class="ob-spotlight-dialog" id="ob-preview-dialog" aria-label="Tickets by Oddbrick Command Bar">
+    <div class="ob-spotlight-panel">
+      <div class="ob-spotlight-input-row" id="ob-spotlight-search-row">
+        <svg class="ob-spotlight-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="11" cy="11" r="8" />
           <path d="m21 21-4.3-4.3" />
         </svg>
-        <input type="text" id="pw-preview-input" autocomplete="off" spellcheck="false" placeholder="Search tickets, boards, or type / for commands..." aria-label="Command bar input" />
-        <button type="button" class="pw-spotlight-clear" id="pw-spotlight-clear-btn" aria-label="Clear command input" hidden>&times;</button>
+        <input type="text" id="ob-preview-input" autocomplete="off" spellcheck="false" placeholder="Search tickets, boards, or type / for commands..." aria-label="Command bar input" />
+        <button type="button" class="ob-spotlight-clear" id="ob-spotlight-clear-btn" aria-label="Clear command input" hidden>&times;</button>
       </div>
 
-      <div class="pw-spotlight-input-row" id="pw-spotlight-pill-row" hidden>
-        <svg class="pw-spotlight-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <div class="ob-spotlight-input-row" id="ob-spotlight-pill-row" hidden>
+        <svg class="ob-spotlight-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="11" cy="11" r="8" />
           <path d="m21 21-4.3-4.3" />
         </svg>
-        <div class="pw-pill-group" role="group" aria-label="Command">
-          <span class="pw-pill-cmd" id="pw-pill-cmd">/move</span>
-          <div id="pw-pill-slots" class="pw-pill-slots"></div>
-          <span class="pw-run-badge" id="pw-pill-run" hidden>&#8629; Run</span>
+        <div class="ob-pill-group" role="group" aria-label="Command">
+          <span class="ob-pill-cmd" id="ob-pill-cmd">/move</span>
+          <div id="ob-pill-slots" class="ob-pill-slots"></div>
+          <span class="ob-run-badge" id="ob-pill-run" hidden>&#8629; Run</span>
         </div>
-        <button type="button" class="pw-spotlight-clear" id="pw-pill-clear-btn" aria-label="Clear command input">&times;</button>
+        <button type="button" class="ob-spotlight-clear" id="ob-pill-clear-btn" aria-label="Clear command input">&times;</button>
       </div>
 
-      <div class="pw-spotlight-list" id="pw-spotlight-list" role="listbox" aria-label="Commands and results">
-        <div class="pw-spotlight-group-label">Slash Commands</div>
-        <button type="button" class="pw-spotlight-item" data-cmd-pick="new"><span class="pw-item-left"><code>/new</code> <span>Create a new ticket</span></span><span class="pw-item-hint">title: ticket title</span></button>
-        <button type="button" class="pw-spotlight-item" data-cmd-pick="move"><span class="pw-item-left"><code>/move</code> <span>Move a ticket to another column</span></span><span class="pw-item-hint">ticket: key column: column</span></button>
-        <button type="button" class="pw-spotlight-item" data-cmd-pick="watch"><span class="pw-item-left"><code>/watch</code> <span>Subscribe to ticket updates</span></span><span class="pw-item-hint">ticket: key</span></button>
-        <button type="button" class="pw-spotlight-item" data-cmd-pick="unwatch"><span class="pw-item-left"><code>/unwatch</code> <span>Stop watching a ticket</span></span><span class="pw-item-hint">ticket: key</span></button>
-        <button type="button" class="pw-spotlight-item" data-cmd-pick="theme"><span class="pw-item-left"><code>/theme</code> <span>Switch light or dark theme</span></span><span class="pw-item-hint">mode: light | dark</span></button>
+      <div class="ob-spotlight-list" id="ob-spotlight-list" role="listbox" aria-label="Commands and results">
+        <div class="ob-spotlight-group-label">Slash Commands</div>
+        <button type="button" class="ob-spotlight-item" data-cmd-pick="new"><span class="ob-item-left"><code>/new</code> <span>Create a new ticket</span></span><span class="ob-item-hint">title: ticket title</span></button>
+        <button type="button" class="ob-spotlight-item" data-cmd-pick="move"><span class="ob-item-left"><code>/move</code> <span>Move a ticket to another column</span></span><span class="ob-item-hint">ticket: key column: column</span></button>
+        <button type="button" class="ob-spotlight-item" data-cmd-pick="watch"><span class="ob-item-left"><code>/watch</code> <span>Subscribe to ticket updates</span></span><span class="ob-item-hint">ticket: key</span></button>
+        <button type="button" class="ob-spotlight-item" data-cmd-pick="unwatch"><span class="ob-item-left"><code>/unwatch</code> <span>Stop watching a ticket</span></span><span class="ob-item-hint">ticket: key</span></button>
+        <button type="button" class="ob-spotlight-item" data-cmd-pick="theme"><span class="ob-item-left"><code>/theme</code> <span>Switch light or dark theme</span></span><span class="ob-item-hint">mode: light | dark</span></button>
       </div>
 
-      <div class="pw-spotlight-footer">
-        <span class="pw-cmd-status" id="pw-preview-cmd-status" role="status">Type <code>/new </code>, <code>/move </code>, or <code>/watch </code> to enter labeled pill mode</span>
-        <div class="pw-spotlight-keys">
+      <div class="ob-spotlight-footer">
+        <span class="ob-cmd-status" id="ob-preview-cmd-status" role="status">Type <code>/new </code>, <code>/move </code>, or <code>/watch </code> to enter labeled pill mode</span>
+        <div class="ob-spotlight-keys">
           <span><kbd>Tab</kbd> Next pill</span>
           <span><kbd>&#8629;</kbd> Run</span>
-          <button type="button" class="pw-esc-btn" id="pw-preview-close"><kbd>Esc</kbd></button>
+          <button type="button" class="ob-esc-btn" id="ob-preview-close"><kbd>Esc</kbd></button>
         </div>
       </div>
     </div>
@@ -242,9 +242,9 @@ import boardDark from "../../assets/screenshots/board-dark.png";
 </div>
 
 <script>
-  const board = document.getElementById("pw-preview-board");
-  const fallback = document.getElementById("pw-preview-fallback");
-  const snackbar = document.getElementById("pw-preview-snackbar");
+  const board = document.getElementById("ob-preview-board");
+  const fallback = document.getElementById("ob-preview-fallback");
+  const snackbar = document.getElementById("ob-preview-snackbar");
   if (board && fallback) { board.hidden = false; fallback.hidden = true; }
   let snackTimer: ReturnType<typeof setTimeout> | undefined;
   const showSnack = (msg: string) => {
@@ -254,10 +254,10 @@ import boardDark from "../../assets/screenshots/board-dark.png";
     clearTimeout(snackTimer);
     snackTimer = setTimeout(() => { snackbar.hidden = true; }, 2600);
   };
-  const cols = Array.from(document.querySelectorAll(".pw-preview-col"));
+  const cols = Array.from(document.querySelectorAll(".ob-preview-col"));
   const updateCounts = () => {
     for (const c of cols) {
-      const count = c.querySelectorAll(".pw-card").length;
+      const count = c.querySelectorAll(".ob-card").length;
       const wip = Number(c.getAttribute("data-wip") || "0");
       const badge = c.querySelector("[data-col-count]");
       const fill = c.querySelector("[data-wip-fill]") as HTMLElement | null;
@@ -268,19 +268,19 @@ import boardDark from "../../assets/screenshots/board-dark.png";
     }
   };
   let draggedId = "";
-  board?.addEventListener("dragstart", (e) => { const card = e.target instanceof Element ? e.target.closest(".pw-card") : null; if (card) { draggedId = card.getAttribute("data-card-id") || ""; card.classList.add("is-dragging"); } });
-  board?.addEventListener("dragend", (e) => { const card = e.target instanceof Element ? e.target.closest(".pw-card") : null; card?.classList.remove("is-dragging"); });
+  board?.addEventListener("dragstart", (e) => { const card = e.target instanceof Element ? e.target.closest(".ob-card") : null; if (card) { draggedId = card.getAttribute("data-card-id") || ""; card.classList.add("is-dragging"); } });
+  board?.addEventListener("dragend", (e) => { const card = e.target instanceof Element ? e.target.closest(".ob-card") : null; card?.classList.remove("is-dragging"); });
   board?.addEventListener("dragover", (e) => e.preventDefault());
   board?.addEventListener("drop", (e) => {
     e.preventDefault();
-    const col = e.target instanceof Element ? e.target.closest(".pw-preview-col") : null;
-    const card = board.querySelector(`.pw-card[data-card-id="${draggedId}"]`);
+    const col = e.target instanceof Element ? e.target.closest(".ob-preview-col") : null;
+    const card = board.querySelector(`.ob-card[data-card-id="${draggedId}"]`);
     if (col && card) { col.querySelector("[data-col-list]")?.appendChild(card); updateCounts(); showSnack(`Moved ${draggedId} to ${col.getAttribute("data-col")}`); }
   });
   board?.addEventListener("keydown", (e) => {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-    const card = e.target instanceof Element ? e.target.closest(".pw-card") : null;
-    const col = card?.closest(".pw-preview-col");
+    const card = e.target instanceof Element ? e.target.closest(".ob-card") : null;
+    const col = card?.closest(".ob-preview-col");
     if (!card || !col) return;
     e.preventDefault();
     const idx = cols.indexOf(col);
@@ -292,18 +292,18 @@ import boardDark from "../../assets/screenshots/board-dark.png";
       showSnack(`Moved ${card.getAttribute("data-card-id")} to ${cols[nextIdx].getAttribute("data-col")}`);
     }
   });
-  const dlg = document.getElementById("pw-preview-dialog") as HTMLDialogElement | null;
-  const cmdBtn = document.getElementById("pw-preview-cmd-btn");
-  const closeBtn = document.getElementById("pw-preview-close");
-  const searchRow = document.getElementById("pw-spotlight-search-row");
-  const pillRow = document.getElementById("pw-spotlight-pill-row");
-  const input = document.getElementById("pw-preview-input") as HTMLInputElement | null;
-  const clearBtn = document.getElementById("pw-spotlight-clear-btn");
-  const pillClearBtn = document.getElementById("pw-pill-clear-btn");
-  const pillCmdEl = document.getElementById("pw-pill-cmd");
-  const pillSlotsEl = document.getElementById("pw-pill-slots");
-  const pillRunEl = document.getElementById("pw-pill-run");
-  const status = document.getElementById("pw-preview-cmd-status");
+  const dlg = document.getElementById("ob-preview-dialog") as HTMLDialogElement | null;
+  const cmdBtn = document.getElementById("ob-preview-cmd-btn");
+  const closeBtn = document.getElementById("ob-preview-close");
+  const searchRow = document.getElementById("ob-spotlight-search-row");
+  const pillRow = document.getElementById("ob-spotlight-pill-row");
+  const input = document.getElementById("ob-preview-input") as HTMLInputElement | null;
+  const clearBtn = document.getElementById("ob-spotlight-clear-btn");
+  const pillClearBtn = document.getElementById("ob-pill-clear-btn");
+  const pillCmdEl = document.getElementById("ob-pill-cmd");
+  const pillSlotsEl = document.getElementById("ob-pill-slots");
+  const pillRunEl = document.getElementById("ob-pill-run");
+  const status = document.getElementById("ob-preview-cmd-status");
   interface PillSpec { key: string; label: string; placeholder: string; value: string; }
   const COMMAND_SPECS: Record<string, PillSpec[]> = {
     new: [{ key: "title", label: "title", placeholder: "ticket title", value: "" }, { key: "priority", label: "priority", placeholder: "medium", value: "" }],
@@ -326,9 +326,9 @@ import boardDark from "../../assets/screenshots/board-dark.png";
     pillCmdEl.textContent = `/${activeCmd}`;
     pillSlotsEl.innerHTML = "";
     activePills.forEach((p, idx) => {
-      const chip = document.createElement("div"); chip.className = "pw-pill-chip";
-      const lbl = document.createElement("span"); lbl.className = "pw-pill-label"; lbl.textContent = `${p.label}:`;
-      const inp = document.createElement("input"); inp.type = "text"; inp.className = "pw-pill-input";
+      const chip = document.createElement("div"); chip.className = "ob-pill-chip";
+      const lbl = document.createElement("span"); lbl.className = "ob-pill-label"; lbl.textContent = `${p.label}:`;
+      const inp = document.createElement("input"); inp.type = "text"; inp.className = "ob-pill-input";
       inp.placeholder = p.placeholder; inp.value = p.value; inp.size = Math.max((p.value || p.placeholder).length + 1, 6);
       inp.addEventListener("input", () => { p.value = inp.value; inp.size = Math.max((p.value || p.placeholder).length + 1, 6); pillRunEl.hidden = !Boolean(activePills[0]?.value.trim()); });
       inp.addEventListener("keydown", (e) => {
@@ -353,26 +353,26 @@ import boardDark from "../../assets/screenshots/board-dark.png";
     if (activeCmd === "new") {
       const title = v0 || "New sample ticket";
       const prio = ["low", "medium", "high", "urgent"].includes(v1.toLowerCase()) ? v1.toLowerCase() : "medium";
-      const id = `PW-${Math.floor(30 + Math.random() * 60)}`;
-      const card = document.createElement("article"); card.className = "pw-card"; card.draggable = true; card.tabIndex = 0; card.setAttribute("data-card-id", id);
-      card.innerHTML = `<div class="pw-card-top"><span class="pw-card-key pw-tabular">${id}</span><span class="pw-prio pw-prio-${prio}">${prio.toUpperCase()}</span></div><h4 class="pw-card-title"></h4><div class="pw-card-foot"><span class="pw-card-assignee">You</span><div class="pw-card-metrics pw-tabular"><span class="pw-watch-eye" data-watch-eye title="Watching"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span></div></div>`;
-      const tEl = card.querySelector(".pw-card-title"); if (tEl) tEl.textContent = title;
+      const id = `OB-${Math.floor(30 + Math.random() * 60)}`;
+      const card = document.createElement("article"); card.className = "ob-card"; card.draggable = true; card.tabIndex = 0; card.setAttribute("data-card-id", id);
+      card.innerHTML = `<div class="ob-card-top"><span class="ob-card-key ob-tabular">${id}</span><span class="ob-prio ob-prio-${prio}">${prio.toUpperCase()}</span></div><h4 class="ob-card-title"></h4><div class="ob-card-foot"><span class="ob-card-assignee">You</span><div class="ob-card-metrics ob-tabular"><span class="ob-watch-eye" data-watch-eye title="Watching"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span></div></div>`;
+      const tEl = card.querySelector(".ob-card-title"); if (tEl) tEl.textContent = title;
       cols[0]?.querySelector("[data-col-list]")?.prepend(card); updateCounts(); showSnack(`Created ${id}: ${title}`); dlg?.close();
     } else if (activeCmd === "move") {
       const key = v0.toUpperCase(); const target = (v1 || "Done").toLowerCase();
-      const card = board?.querySelector(`.pw-card[data-card-id="${key}"]`);
+      const card = board?.querySelector(`.ob-card[data-card-id="${key}"]`);
       const col = cols.find((c) => (c.getAttribute("data-col") || "").toLowerCase().includes(target));
       if (card && col) { col.querySelector("[data-col-list]")?.appendChild(card); updateCounts(); showSnack(`Moved ${key} to ${col.getAttribute("data-col")}`); dlg?.close(); }
       else if (status) status.textContent = `Ticket "${key}" or column "${v1 || "Done"}" not found.`;
     } else if (activeCmd === "watch" || activeCmd === "unwatch") {
-      const key = v0.toUpperCase(); const card = board?.querySelector(`.pw-card[data-card-id="${key}"]`);
+      const key = v0.toUpperCase(); const card = board?.querySelector(`.ob-card[data-card-id="${key}"]`);
       const eye = card?.querySelector("[data-watch-eye]") as HTMLElement | null;
       if (card && eye) { const watching = activeCmd === "watch"; eye.hidden = !watching; showSnack(`${watching ? "Watching" : "Unwatched"} ${key}`); dlg?.close(); }
       else if (status) status.textContent = `Ticket "${key}" not found.`;
     } else if (activeCmd === "theme") {
       const mode = v0.toLowerCase() === "light" ? "light" : "dark";
       document.documentElement.dataset.theme = mode;
-      try { localStorage.setItem("patchwork_theme", mode); localStorage.setItem("starlight-theme", mode); } catch {}
+      try { localStorage.setItem("oddbrick_theme", mode); localStorage.setItem("starlight-theme", mode); } catch {}
       showSnack(`Switched to ${mode} theme`); dlg?.close();
     }
   };
@@ -387,79 +387,79 @@ import boardDark from "../../assets/screenshots/board-dark.png";
 </script>
 
 <style>
-  .pw-preview-shell { position: relative; }
-  .pw-preview-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
-  .pw-preview-bar-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; }
-  .pw-preview-badge { font-family: var(--pw-font-mono); font-size: 0.72rem; font-weight: 600; padding: 0.2rem 0.55rem; border-radius: var(--pw-radius-sm); background: var(--pw-accent-soft); color: var(--pw-accent); }
-  .pw-preview-hint { font-size: 0.8rem; color: var(--pw-ink-secondary); }
-  .pw-cmd-trigger { appearance: none; display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid var(--pw-border); background: var(--pw-bg); color: var(--pw-ink-secondary); border-radius: var(--pw-radius-sm); padding: 0.4rem 0.75rem; min-height: 38px; font-size: 0.8rem; cursor: pointer; }
-  .pw-cmd-trigger kbd { font-family: var(--pw-font-mono); font-size: 0.7rem; padding: 0.1rem 0.35rem; border: 1px solid var(--pw-border); border-radius: 3px; background: var(--pw-surface); color: var(--pw-ink); }
-  .pw-preview-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; align-items: start; }
-  @media (max-width: 900px) { .pw-preview-board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 520px) { .pw-preview-board { grid-template-columns: 1fr; } }
-  .pw-preview-col { background: var(--pw-surface); border: 1px solid var(--pw-border); border-radius: var(--pw-radius-sm); display: flex; flex-direction: column; min-height: 220px; }
-  .pw-col-header { padding: 0.65rem; border-bottom: 1px solid var(--pw-border); display: grid; gap: 0.45rem; }
-  .pw-col-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
-  .pw-col-title-wrap { display: flex; align-items: center; gap: 0.45rem; min-width: 0; }
-  .pw-col-dot { width: 9px; height: 9px; border-radius: 999px; flex-shrink: 0; }
-  .pw-col-title-wrap h3 { margin: 0; font-size: 0.78rem; font-weight: 600; }
-  .pw-wip-badge { font-family: var(--pw-font-mono); font-size: 0.68rem; padding: 0.1rem 0.4rem; border-radius: 4px; background: var(--pw-surface-muted); color: var(--pw-ink-secondary); }
-  .pw-wip-badge.is-over { background: rgba(220, 38, 38, 0.15); color: #dc2626; font-weight: 700; }
-  .pw-wip-track { height: 4px; width: 100%; border-radius: 999px; background: var(--pw-surface-muted); overflow: hidden; }
-  .pw-wip-fill { height: 100%; background: var(--pw-accent); transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1); }
-  .pw-wip-fill.is-over { background: #dc2626; }
-  .pw-col-list { flex: 1; padding: 0.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
-  .pw-empty-drop { border: 1px dashed var(--pw-border); border-radius: 4px; padding: 1rem 0.5rem; text-align: center; font-size: 0.75rem; color: var(--pw-ink-muted); }
-  .pw-col-footer { border-top: 1px solid var(--pw-border); padding: 0.45rem 0.5rem; }
-  .pw-add-ticket-btn { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; padding: 0.3rem; border: 0; border-radius: 4px; background: transparent; color: var(--pw-ink-secondary); font-size: 0.75rem; font-weight: 500; cursor: pointer; }
-  .pw-add-ticket-btn:hover { background: var(--pw-surface-muted); color: var(--pw-ink); }
-  .pw-card { background: var(--pw-bg); border: 1px solid var(--pw-border); border-radius: var(--pw-radius-sm); padding: 0.6rem; cursor: grab; transition: transform 150ms ease, opacity 150ms ease, border-color 150ms ease; }
-  .pw-card:hover { border-color: var(--pw-ink-muted); }
-  .pw-card-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.35rem; }
-  .pw-card-key { font-family: var(--pw-font-mono); font-size: 0.68rem; font-weight: 600; color: var(--pw-accent); }
-  .pw-prio { font-family: var(--pw-font-mono); font-size: 0.62rem; font-weight: 600; padding: 0.1rem 0.35rem; border-radius: 3px; }
-  .pw-prio-urgent { background: rgba(220, 38, 38, 0.14); color: #dc2626; }
-  .pw-prio-high { background: rgba(234, 88, 12, 0.14); color: #ea580c; }
-  .pw-prio-medium { background: rgba(37, 99, 235, 0.12); color: #2563eb; }
-  .pw-prio-low { background: var(--pw-surface-muted); color: var(--pw-ink-secondary); }
-  .pw-card-title { margin: 0 0 0.45rem; font-size: 0.78rem; font-weight: 500; line-height: 1.35; }
-  .pw-card-labels { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 0.45rem; }
-  .pw-card-labels span { font-family: var(--pw-font-mono); font-size: 0.62rem; padding: 0.08rem 0.35rem; border-radius: 3px; border: 1px solid var(--pw-border); background: var(--pw-surface); color: var(--pw-ink-secondary); }
-  .pw-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; padding-top: 0.4rem; border-top: 1px solid color-mix(in oklab, var(--pw-border) 65%, transparent); font-family: var(--pw-font-mono); font-size: 0.64rem; color: var(--pw-ink-secondary); }
-  .pw-card-assignee { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .pw-card-metrics { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--pw-ink-muted); flex-shrink: 0; }
-  .pw-card-metrics span { display: inline-flex; align-items: center; gap: 0.18rem; }
-  .pw-watch-eye { color: var(--pw-accent); }
-  .pw-spotlight-dialog { border: 0; padding: 0; background: transparent; width: min(640px, 94vw); margin: 12vh auto auto; color: var(--pw-ink); }
-  .pw-spotlight-dialog::backdrop { background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(2px); }
-  .pw-spotlight-panel { border: 1px solid var(--pw-border); border-radius: 12px; background: var(--pw-surface); overflow: hidden; box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.45); }
-  .pw-spotlight-input-row { display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--pw-border); }
-  .pw-spotlight-icon { color: var(--pw-ink-muted); flex-shrink: 0; }
-  .pw-spotlight-input-row > input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--pw-ink); font-size: 0.9rem; outline: none; }
-  .pw-spotlight-clear { border: 0; background: transparent; color: var(--pw-ink-muted); font-size: 1.1rem; cursor: pointer; }
-  .pw-pill-group { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; min-width: 0; }
-  .pw-pill-cmd { font-size: 0.88rem; font-weight: 500; }
-  .pw-pill-slots { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
-  :global(.pw-pill-chip) { display: inline-flex; align-items: center; gap: 0.25rem; border: 1px solid var(--pw-border); background: var(--pw-surface-muted); border-radius: 4px; padding: 0.15rem 0.5rem; font-size: 0.85rem; }
-  :global(.pw-pill-label) { color: var(--pw-ink-muted); user-select: none; }
-  :global(.pw-pill-input) { border: 0; background: transparent; color: var(--pw-ink); font-size: 0.85rem; outline: none; min-width: 3ch; }
-  .pw-run-badge { font-family: var(--pw-font-mono); font-size: 0.65rem; padding: 0.1rem 0.35rem; border: 1px solid var(--pw-border); border-radius: 3px; background: var(--pw-bg); color: var(--pw-ink-muted); }
-  .pw-spotlight-list { padding: 0.45rem; max-height: 280px; overflow-y: auto; display: grid; gap: 0.15rem; }
-  .pw-spotlight-group-label { font-family: var(--pw-font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--pw-ink-muted); padding: 0.35rem 0.55rem 0.2rem; }
-  .pw-spotlight-item { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; width: 100%; padding: 0.5rem 0.6rem; border: 0; border-radius: 6px; background: transparent; color: var(--pw-ink); font-size: 0.82rem; text-align: left; cursor: pointer; }
-  .pw-spotlight-item:hover { background: var(--pw-surface-muted); }
-  .pw-item-left { display: inline-flex; align-items: center; gap: 0.5rem; }
-  .pw-item-left code { font-family: var(--pw-font-mono); color: var(--pw-accent); font-weight: 600; }
-  .pw-item-hint { font-family: var(--pw-font-mono); font-size: 0.72rem; color: var(--pw-ink-muted); }
-  .pw-spotlight-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 0.85rem; border-top: 1px solid var(--pw-border); background: var(--pw-bg); font-size: 0.72rem; color: var(--pw-ink-muted); }
-  .pw-spotlight-keys { display: inline-flex; align-items: center; gap: 0.65rem; }
-  .pw-spotlight-keys kbd, .pw-esc-btn kbd { font-family: var(--pw-font-mono); font-size: 0.66rem; padding: 0.08rem 0.32rem; border: 1px solid var(--pw-border); border-radius: 3px; background: var(--pw-surface); }
-  .pw-esc-btn { border: 0; background: transparent; padding: 0; cursor: pointer; color: inherit; }
-  .pw-snackbar { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 60; padding: 0.6rem 0.9rem; border-radius: 6px; border: 1px solid var(--pw-border); background: var(--pw-rail-bg); color: var(--pw-rail-ink); font-size: 0.82rem; box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.45); }
-  .pw-spotlight-dialog[open] .pw-spotlight-panel { animation: pw-spotlight-in 220ms cubic-bezier(0.16, 1, 0.3, 1); }
-  @keyframes pw-spotlight-in { from { opacity: 0; transform: scale(0.96) translate3d(0, -8px, 0); } to { opacity: 1; transform: scale(1) translate3d(0, 0, 0); } }
-  .pw-snackbar:not([hidden]) { animation: pw-snack-in 260ms cubic-bezier(0.16, 1, 0.3, 1); }
-  @keyframes pw-snack-in { from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.97); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
-  .pw-preview-fallback img { width: 100%; height: auto; border-radius: var(--pw-radius-sm); }
-  :root[data-theme="light"] .pw-img-dark, :root[data-theme="dark"] .pw-img-light { display: none; }
+  .ob-preview-shell { position: relative; }
+  .ob-preview-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+  .ob-preview-bar-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; }
+  .ob-preview-badge { font-family: var(--ob-font-mono); font-size: 0.72rem; font-weight: 600; padding: 0.2rem 0.55rem; border-radius: var(--ob-radius-sm); background: var(--ob-accent-soft); color: var(--ob-accent); }
+  .ob-preview-hint { font-size: 0.8rem; color: var(--ob-ink-secondary); }
+  .ob-cmd-trigger { appearance: none; display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid var(--ob-border); background: var(--ob-bg); color: var(--ob-ink-secondary); border-radius: var(--ob-radius-sm); padding: 0.4rem 0.75rem; min-height: 38px; font-size: 0.8rem; cursor: pointer; }
+  .ob-cmd-trigger kbd { font-family: var(--ob-font-mono); font-size: 0.7rem; padding: 0.1rem 0.35rem; border: 1px solid var(--ob-border); border-radius: 3px; background: var(--ob-surface); color: var(--ob-ink); }
+  .ob-preview-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; align-items: start; }
+  @media (max-width: 900px) { .ob-preview-board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .ob-preview-board { grid-template-columns: 1fr; } }
+  .ob-preview-col { background: var(--ob-surface); border: 1px solid var(--ob-border); border-radius: var(--ob-radius-sm); display: flex; flex-direction: column; min-height: 220px; }
+  .ob-col-header { padding: 0.65rem; border-bottom: 1px solid var(--ob-border); display: grid; gap: 0.45rem; }
+  .ob-col-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+  .ob-col-title-wrap { display: flex; align-items: center; gap: 0.45rem; min-width: 0; }
+  .ob-col-dot { width: 9px; height: 9px; border-radius: 999px; flex-shrink: 0; }
+  .ob-col-title-wrap h3 { margin: 0; font-size: 0.78rem; font-weight: 600; }
+  .ob-wip-badge { font-family: var(--ob-font-mono); font-size: 0.68rem; padding: 0.1rem 0.4rem; border-radius: 4px; background: var(--ob-surface-muted); color: var(--ob-ink-secondary); }
+  .ob-wip-badge.is-over { background: rgba(220, 38, 38, 0.15); color: #dc2626; font-weight: 700; }
+  .ob-wip-track { height: 4px; width: 100%; border-radius: 999px; background: var(--ob-surface-muted); overflow: hidden; }
+  .ob-wip-fill { height: 100%; background: var(--ob-accent); transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .ob-wip-fill.is-over { background: #dc2626; }
+  .ob-col-list { flex: 1; padding: 0.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .ob-empty-drop { border: 1px dashed var(--ob-border); border-radius: 4px; padding: 1rem 0.5rem; text-align: center; font-size: 0.75rem; color: var(--ob-ink-muted); }
+  .ob-col-footer { border-top: 1px solid var(--ob-border); padding: 0.45rem 0.5rem; }
+  .ob-add-ticket-btn { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; padding: 0.3rem; border: 0; border-radius: 4px; background: transparent; color: var(--ob-ink-secondary); font-size: 0.75rem; font-weight: 500; cursor: pointer; }
+  .ob-add-ticket-btn:hover { background: var(--ob-surface-muted); color: var(--ob-ink); }
+  .ob-card { background: var(--ob-bg); border: 1px solid var(--ob-border); border-radius: var(--ob-radius-sm); padding: 0.6rem; cursor: grab; transition: transform 150ms ease, opacity 150ms ease, border-color 150ms ease; }
+  .ob-card:hover { border-color: var(--ob-ink-muted); }
+  .ob-card-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.35rem; }
+  .ob-card-key { font-family: var(--ob-font-mono); font-size: 0.68rem; font-weight: 600; color: var(--ob-accent); }
+  .ob-prio { font-family: var(--ob-font-mono); font-size: 0.62rem; font-weight: 600; padding: 0.1rem 0.35rem; border-radius: 3px; }
+  .ob-prio-urgent { background: rgba(220, 38, 38, 0.14); color: #dc2626; }
+  .ob-prio-high { background: rgba(234, 88, 12, 0.14); color: #ea580c; }
+  .ob-prio-medium { background: rgba(37, 99, 235, 0.12); color: #2563eb; }
+  .ob-prio-low { background: var(--ob-surface-muted); color: var(--ob-ink-secondary); }
+  .ob-card-title { margin: 0 0 0.45rem; font-size: 0.78rem; font-weight: 500; line-height: 1.35; }
+  .ob-card-labels { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 0.45rem; }
+  .ob-card-labels span { font-family: var(--ob-font-mono); font-size: 0.62rem; padding: 0.08rem 0.35rem; border-radius: 3px; border: 1px solid var(--ob-border); background: var(--ob-surface); color: var(--ob-ink-secondary); }
+  .ob-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; padding-top: 0.4rem; border-top: 1px solid color-mix(in oklab, var(--ob-border) 65%, transparent); font-family: var(--ob-font-mono); font-size: 0.64rem; color: var(--ob-ink-secondary); }
+  .ob-card-assignee { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ob-card-metrics { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--ob-ink-muted); flex-shrink: 0; }
+  .ob-card-metrics span { display: inline-flex; align-items: center; gap: 0.18rem; }
+  .ob-watch-eye { color: var(--ob-accent); }
+  .ob-spotlight-dialog { border: 0; padding: 0; background: transparent; width: min(640px, 94vw); margin: 12vh auto auto; color: var(--ob-ink); }
+  .ob-spotlight-dialog::backdrop { background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(2px); }
+  .ob-spotlight-panel { border: 1px solid var(--ob-border); border-radius: 12px; background: var(--ob-surface); overflow: hidden; box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.45); }
+  .ob-spotlight-input-row { display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--ob-border); }
+  .ob-spotlight-icon { color: var(--ob-ink-muted); flex-shrink: 0; }
+  .ob-spotlight-input-row > input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ob-ink); font-size: 0.9rem; outline: none; }
+  .ob-spotlight-clear { border: 0; background: transparent; color: var(--ob-ink-muted); font-size: 1.1rem; cursor: pointer; }
+  .ob-pill-group { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; min-width: 0; }
+  .ob-pill-cmd { font-size: 0.88rem; font-weight: 500; }
+  .ob-pill-slots { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+  :global(.ob-pill-chip) { display: inline-flex; align-items: center; gap: 0.25rem; border: 1px solid var(--ob-border); background: var(--ob-surface-muted); border-radius: 4px; padding: 0.15rem 0.5rem; font-size: 0.85rem; }
+  :global(.ob-pill-label) { color: var(--ob-ink-muted); user-select: none; }
+  :global(.ob-pill-input) { border: 0; background: transparent; color: var(--ob-ink); font-size: 0.85rem; outline: none; min-width: 3ch; }
+  .ob-run-badge { font-family: var(--ob-font-mono); font-size: 0.65rem; padding: 0.1rem 0.35rem; border: 1px solid var(--ob-border); border-radius: 3px; background: var(--ob-bg); color: var(--ob-ink-muted); }
+  .ob-spotlight-list { padding: 0.45rem; max-height: 280px; overflow-y: auto; display: grid; gap: 0.15rem; }
+  .ob-spotlight-group-label { font-family: var(--ob-font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ob-ink-muted); padding: 0.35rem 0.55rem 0.2rem; }
+  .ob-spotlight-item { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; width: 100%; padding: 0.5rem 0.6rem; border: 0; border-radius: 6px; background: transparent; color: var(--ob-ink); font-size: 0.82rem; text-align: left; cursor: pointer; }
+  .ob-spotlight-item:hover { background: var(--ob-surface-muted); }
+  .ob-item-left { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .ob-item-left code { font-family: var(--ob-font-mono); color: var(--ob-accent); font-weight: 600; }
+  .ob-item-hint { font-family: var(--ob-font-mono); font-size: 0.72rem; color: var(--ob-ink-muted); }
+  .ob-spotlight-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 0.85rem; border-top: 1px solid var(--ob-border); background: var(--ob-bg); font-size: 0.72rem; color: var(--ob-ink-muted); }
+  .ob-spotlight-keys { display: inline-flex; align-items: center; gap: 0.65rem; }
+  .ob-spotlight-keys kbd, .ob-esc-btn kbd { font-family: var(--ob-font-mono); font-size: 0.66rem; padding: 0.08rem 0.32rem; border: 1px solid var(--ob-border); border-radius: 3px; background: var(--ob-surface); }
+  .ob-esc-btn { border: 0; background: transparent; padding: 0; cursor: pointer; color: inherit; }
+  .ob-snackbar { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 60; padding: 0.6rem 0.9rem; border-radius: 6px; border: 1px solid var(--ob-border); background: var(--ob-rail-bg); color: var(--ob-rail-ink); font-size: 0.82rem; box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.45); }
+  .ob-spotlight-dialog[open] .ob-spotlight-panel { animation: ob-spotlight-in 220ms cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes ob-spotlight-in { from { opacity: 0; transform: scale(0.96) translate3d(0, -8px, 0); } to { opacity: 1; transform: scale(1) translate3d(0, 0, 0); } }
+  .ob-snackbar:not([hidden]) { animation: ob-snack-in 260ms cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes ob-snack-in { from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.97); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+  .ob-preview-fallback img { width: 100%; height: auto; border-radius: var(--ob-radius-sm); }
+  :root[data-theme="light"] .ob-img-dark, :root[data-theme="dark"] .ob-img-light { display: none; }
 </style>

@@ -1,6 +1,6 @@
-# @patchwork/website
+# @oddbrick/tickets-website
 
-Self-contained Astro + Starlight marketing site and documentation package for **Patchwork**.
+Self-contained Astro + Starlight marketing site and documentation package for **Tickets by Oddbrick**.
 
 ## Quick Start (Standalone)
 
@@ -15,15 +15,15 @@ npm run preview
 ## Build Targets
 
 - **`BUILD_TARGET=website`** (`npm run build:website`): Public marketing site (`/`, `/features/`, `/get-started/`, `/security/`, `/license/`) plus documentation at `/documentation/...`.
-- **`BUILD_TARGET=embedded`** (`npm run build:embedded`): Documentation only for the Patchwork app's `/documentation` route (`noindex`, no marketing pages, assets under `documentation/_astro/`).
+- **`BUILD_TARGET=embedded`** (`npm run build:embedded`): Documentation only for the Tickets by Oddbrick app's `/documentation` route (`noindex`, no marketing pages, assets under `documentation/_astro/`).
 
 ## Environment Variables
 
 | Variable | Default | Purpose |
 | :--- | :--- | :--- |
 | `BUILD_TARGET` | `website` | `website` or `embedded` |
-| `SITE_URL` | *(unset)* | Canonical public origin (e.g. `https://patchwork.example.com`) |
-| `SITE_BASE` | `/` | Base path for project-path hosting (e.g. `/patchwork`) |
+| `SITE_URL` | *(unset)* | Canonical public origin (e.g. `https://oddbrick-tickets.example.com`) |
+| `SITE_BASE` | `/` | Base path for project-path hosting (e.g. `/oddbrick-tickets`) |
 | `REPO_URL` | from `app-meta.json` | GitHub repository URL |
 | `WEBSITE_URL` | `/` | Header link back to marketing site from docs |
 

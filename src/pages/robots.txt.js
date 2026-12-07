@@ -2,7 +2,7 @@ import appMeta from "../data/generated/app-meta.json";
 
 export const GET = () => {
   const isEmbedded = process.env.BUILD_TARGET === "embedded";
-  const defaultOrigin = new URL(appMeta.docsSiteUrl || "https://getpatchwork.in/").origin;
+  const defaultOrigin = new URL(appMeta.docsSiteUrl || "https://tickets.oddbrick.in/").origin;
   const rawSiteUrl =
     process.env.SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL

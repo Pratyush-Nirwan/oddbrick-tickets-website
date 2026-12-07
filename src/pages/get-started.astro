@@ -6,107 +6,107 @@ const rawBase = process.env.SITE_BASE || "/";
 const basePrefix = rawBase === "/" ? "" : `/${rawBase.replace(/^\/+|\/+$/g, "")}`;
 const href = (p: string) => `${basePrefix}${p}`;
 const heroWords = "Running in three steps.".split(" ");
-const cloneSnippet = `git clone ${appMeta.cloneUrl}\ncd patchwork\nnpm ci`;
+const cloneSnippet = `git clone ${appMeta.cloneUrl}\ncd oddbrick-tickets\nnpm ci`;
 ---
 
 <MarketingLayout
-  title={`Get started — Patchwork ${appMeta.displayVersion}`}
-  description="Install Patchwork in three steps on Windows and Linux with only Node.js and git."
+  title={`Get started — Tickets by Oddbrick ${appMeta.displayVersion}`}
+  description="Install Tickets by Oddbrick in three steps on Windows and Linux with only Node.js and git."
   canonicalPath="/get-started/"
   ogImage="/og-get-started.png"
-  ogImageAlt="Get started with Patchwork — Native installation in three steps."
+  ogImageAlt="Get started with Tickets by Oddbrick — Native installation in three steps."
 >
-  <div class="pw-scroll-progress" aria-hidden="true">
-    <div class="pw-scroll-progress-bar" data-pw-scroll-progress></div>
+  <div class="ob-scroll-progress" aria-hidden="true">
+    <div class="ob-scroll-progress-bar" data-ob-scroll-progress></div>
   </div>
 
-  <section class="pw-subhero">
-    <div class="pw-subhero-ambient" aria-hidden="true">
-      <div class="pw-subhero-grid-bg"></div>
-      <div class="pw-subhero-glow"></div>
+  <section class="ob-subhero">
+    <div class="ob-subhero-ambient" aria-hidden="true">
+      <div class="ob-subhero-grid-bg"></div>
+      <div class="ob-subhero-glow"></div>
     </div>
 
-    <div class="pw-container pw-subhero-inner">
-      <h1 class="pw-subhero-h1" aria-label="Running in three steps.">
+    <div class="ob-container ob-subhero-inner">
+      <h1 class="ob-subhero-h1" aria-label="Running in three steps.">
         {heroWords.map((w, i) => (
-          <span class="pw-h1-clip">
-            <span class="pw-h1-word" style={`--wi:${i}`}>{w}</span>
+          <span class="ob-h1-clip">
+            <span class="ob-h1-word" style={`--wi:${i}`}>{w}</span>
           </span>
         ))}
       </h1>
-      <p class="pw-lead" data-pw-stagger="2">
+      <p class="ob-lead" data-ob-stagger="2">
         No Docker needed. Pick Easy mode for automatic setup, or Advanced for existing services.
       </p>
 
-      <div class="pw-mode-switch" role="group" aria-label="Install mode" data-pw-stagger="3">
+      <div class="ob-mode-switch" role="group" aria-label="Install mode" data-ob-stagger="3">
         <button type="button" class="is-active" data-install-mode="easy">Easy mode (Recommended)</button>
         <button type="button" data-install-mode="advanced">Advanced mode (Existing DB + MinIO)</button>
       </div>
     </div>
   </section>
 
-  <section class="pw-section">
-    <div class="pw-container pw-gs-grid">
-      <div class="pw-gs-sticky">
-        <p class="pw-gs-kicker">Three-step setup</p>
+  <section class="ob-section">
+    <div class="ob-container ob-gs-grid">
+      <div class="ob-gs-sticky">
+        <p class="ob-gs-kicker">Three-step setup</p>
         <h2>Native on Windows &amp; Linux.</h2>
-        <p class="pw-gs-sub" data-mode-summary>
+        <p class="ob-gs-sub" data-mode-summary>
           Easy mode sets up PostgreSQL in <code>./data/postgres</code> and MinIO automatically.
         </p>
-        <div class="pw-os-pills" role="group" aria-label="Operating system">
+        <div class="ob-os-pills" role="group" aria-label="Operating system">
           <button type="button" class="is-active" data-os="win">Windows (PowerShell)</button>
           <button type="button" data-os="linux">Linux (bash)</button>
         </div>
       </div>
 
-      <div class="pw-gs-rail">
-        <article class="pw-gs-beat is-active" data-pw-beat>
-          <div class="pw-beat-head">
-            <span class="pw-beat-num">Step 01</span>
-            <button type="button" class="pw-copy-btn" data-copy-text={cloneSnippet} aria-label="Copy clone commands" title="Copy command">
-              <svg class="pw-copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <div class="ob-gs-rail">
+        <article class="ob-gs-beat is-active" data-ob-beat>
+          <div class="ob-beat-head">
+            <span class="ob-beat-num">Step 01</span>
+            <button type="button" class="ob-copy-btn" data-copy-text={cloneSnippet} aria-label="Copy clone commands" title="Copy command">
+              <svg class="ob-copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
               </svg>
-              <svg class="pw-check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="ob-check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="20 6 9 17 4 12" />
               </svg>
             </button>
           </div>
           <h3>Clone and install dependencies</h3>
-          <div class="pw-terminal">
-            <pre><code><span class="pw-tok-cmd">git</span> clone {appMeta.cloneUrl}
-<span class="pw-tok-cmd">cd</span> patchwork
-<span class="pw-tok-cmd">npm</span> ci</code></pre>
+          <div class="ob-terminal">
+            <pre><code><span class="ob-tok-cmd">git</span> clone {appMeta.cloneUrl}
+<span class="ob-tok-cmd">cd</span> oddbrick-tickets
+<span class="ob-tok-cmd">npm</span> ci</code></pre>
           </div>
         </article>
 
-        <article class="pw-gs-beat" data-pw-beat>
-          <div class="pw-beat-head">
-            <span class="pw-beat-num">Step 02</span>
-            <button type="button" class="pw-copy-btn" data-copy-setup data-copy-text="npm run setup" aria-label="Copy setup command" title="Copy command">
-              <svg class="pw-copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <article class="ob-gs-beat" data-ob-beat>
+          <div class="ob-beat-head">
+            <span class="ob-beat-num">Step 02</span>
+            <button type="button" class="ob-copy-btn" data-copy-setup data-copy-text="npm run setup" aria-label="Copy setup command" title="Copy command">
+              <svg class="ob-copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
               </svg>
-              <svg class="pw-check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="ob-check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="20 6 9 17 4 12" />
               </svg>
             </button>
           </div>
           <h3>Run the interactive installer</h3>
-          <div class="pw-terminal">
-            <pre><code data-setup-cmd><span class="pw-tok-cmd">npm</span> run setup<span class="pw-term-cursor" aria-hidden="true"></span></code></pre>
+          <div class="ob-terminal">
+            <pre><code data-setup-cmd><span class="ob-tok-cmd">npm</span> run setup<span class="ob-term-cursor" aria-hidden="true"></span></code></pre>
           </div>
           <p data-setup-desc>
             Pick <strong>Easy</strong> to set up PostgreSQL, MinIO, and your admin setup token.
           </p>
         </article>
 
-        <article class="pw-gs-beat" data-pw-beat>
-          <div class="pw-beat-head">
-            <span class="pw-beat-num">Step 03</span>
-            <span class="pw-beat-tag" data-os-note>Windows 10/11</span>
+        <article class="ob-gs-beat" data-ob-beat>
+          <div class="ob-beat-head">
+            <span class="ob-beat-num">Step 03</span>
+            <span class="ob-beat-tag" data-os-note>Windows 10/11</span>
           </div>
           <h3>Finish setup in the browser</h3>
           <p>
@@ -117,26 +117,26 @@ const cloneSnippet = `git clone ${appMeta.cloneUrl}\ncd patchwork\nnpm ci`;
     </div>
   </section>
 
-  <section class="pw-section pw-section-alt" data-pw-reveal>
-    <div class="pw-container">
-      <div class="pw-section-head">
+  <section class="ob-section ob-section-alt" data-ob-reveal>
+    <div class="ob-container">
+      <div class="ob-section-head">
         <h2>Day-two operations</h2>
         <a href={href("/documentation/getting-started/quick-start/")}>Full Quick Start docs &rarr;</a>
       </div>
-      <div class="pw-ops-grid">
-        <div class="pw-op-cell">
+      <div class="ob-ops-grid">
+        <div class="ob-op-cell">
           <code>npm run start</code>
           <p>Start the production server and background worker.</p>
         </div>
-        <div class="pw-op-cell">
+        <div class="ob-op-cell">
           <code>npm run status</code>
           <p>Check database, MinIO bucket, and service health.</p>
         </div>
-        <div class="pw-op-cell">
+        <div class="ob-op-cell">
           <code>npm run setup -- --repair</code>
           <p>Non-destructively repair missing services or env keys.</p>
         </div>
-        <div class="pw-op-cell">
+        <div class="ob-op-cell">
           <code>npm run stop</code>
           <p>Gracefully stop managed native services.</p>
         </div>
@@ -146,113 +146,113 @@ const cloneSnippet = `git clone ${appMeta.cloneUrl}\ncd patchwork\nnpm ci`;
 </MarketingLayout>
 
 <style>
-  .pw-scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 100; pointer-events: none; }
-  .pw-scroll-progress-bar { height: 100%; width: 100%; background: var(--pw-accent); transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
+  .ob-scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 100; pointer-events: none; }
+  .ob-scroll-progress-bar { height: 100%; width: 100%; background: var(--ob-accent); transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
 
-  .pw-subhero { position: relative; overflow: hidden; padding: clamp(4rem, 7vw, 6.5rem) 0 clamp(3rem, 5vw, 4.5rem); border-bottom: 1px solid var(--pw-border); }
-  .pw-subhero-ambient { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-  .pw-subhero { position: relative; overflow: hidden; }
-  .pw-subhero-grid-bg { position: absolute; inset: -48px; background-image: linear-gradient(to right, var(--pw-border) 1px, transparent 1px), linear-gradient(to bottom, var(--pw-border) 1px, transparent 1px); background-size: 48px 48px; opacity: 0.45; mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 35%, transparent 100%); animation: pw-grid-drift 28s linear infinite; }
-  .pw-subhero-glow { position: absolute; top: -180px; left: 50%; width: min(860px, 110vw); height: 420px; transform: translateX(-50%); background: radial-gradient(circle, color-mix(in oklab, var(--pw-accent) 20%, transparent) 0%, transparent 68%); }
-  @keyframes pw-grid-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(48px, 48px, 0); } }
+  .ob-subhero { position: relative; overflow: hidden; padding: clamp(4rem, 7vw, 6.5rem) 0 clamp(3rem, 5vw, 4.5rem); border-bottom: 1px solid var(--ob-border); }
+  .ob-subhero-ambient { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .ob-subhero { position: relative; overflow: hidden; }
+  .ob-subhero-grid-bg { position: absolute; inset: -48px; background-image: linear-gradient(to right, var(--ob-border) 1px, transparent 1px), linear-gradient(to bottom, var(--ob-border) 1px, transparent 1px); background-size: 48px 48px; opacity: 0.45; mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 35%, transparent 100%); animation: ob-grid-drift 28s linear infinite; }
+  .ob-subhero-glow { position: absolute; top: -180px; left: 50%; width: min(860px, 110vw); height: 420px; transform: translateX(-50%); background: radial-gradient(circle, color-mix(in oklab, var(--ob-accent) 20%, transparent) 0%, transparent 68%); }
+  @keyframes ob-grid-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(48px, 48px, 0); } }
 
-  .pw-subhero-inner { position: relative; z-index: 1; }
-  .pw-eyebrow { margin: 0 0 0.85rem; font-family: var(--pw-font-mono); font-size: 0.78rem; color: var(--pw-accent); }
-  .pw-subhero-h1 { font-size: clamp(2.3rem, 4.8vw, 3.9rem); line-height: 1.06; letter-spacing: -0.03em; margin: 0 0 1rem; display: flex; flex-wrap: wrap; column-gap: 0.28em; }
-  .pw-h1-clip { display: inline-block; overflow: hidden; padding-bottom: 0.06em; }
-  .pw-h1-word { display: inline-block; transform: translate3d(0, 110%, 0); opacity: 0; animation: pw-word-rise 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: calc(60ms + var(--wi, 0) * 50ms); }
-  @keyframes pw-word-rise { to { transform: translate3d(0, 0, 0); opacity: 1; } }
+  .ob-subhero-inner { position: relative; z-index: 1; }
+  .ob-eyebrow { margin: 0 0 0.85rem; font-family: var(--ob-font-mono); font-size: 0.78rem; color: var(--ob-accent); }
+  .ob-subhero-h1 { font-size: clamp(2.3rem, 4.8vw, 3.9rem); line-height: 1.06; letter-spacing: -0.03em; margin: 0 0 1rem; display: flex; flex-wrap: wrap; column-gap: 0.28em; }
+  .ob-h1-clip { display: inline-block; overflow: hidden; padding-bottom: 0.06em; }
+  .ob-h1-word { display: inline-block; transform: translate3d(0, 110%, 0); opacity: 0; animation: ob-word-rise 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: calc(60ms + var(--wi, 0) * 50ms); }
+  @keyframes ob-word-rise { to { transform: translate3d(0, 0, 0); opacity: 1; } }
 
-  .pw-lead { font-size: clamp(1.02rem, 1.3vw, 1.15rem); color: var(--pw-ink-secondary); max-width: 56ch; margin: 0 0 1.75rem; }
-  [data-pw-stagger] { opacity: 0; transform: translate3d(0, 14px, 0); animation: pw-rise 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-  [data-pw-stagger="0"] { animation-delay: 40ms; }
-  [data-pw-stagger="2"] { animation-delay: 180ms; }
-  [data-pw-stagger="3"] { animation-delay: 260ms; }
-  @keyframes pw-rise { to { opacity: 1; transform: translate3d(0, 0, 0); } }
+  .ob-lead { font-size: clamp(1.02rem, 1.3vw, 1.15rem); color: var(--ob-ink-secondary); max-width: 56ch; margin: 0 0 1.75rem; }
+  [data-ob-stagger] { opacity: 0; transform: translate3d(0, 14px, 0); animation: ob-rise 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  [data-ob-stagger="0"] { animation-delay: 40ms; }
+  [data-ob-stagger="2"] { animation-delay: 180ms; }
+  [data-ob-stagger="3"] { animation-delay: 260ms; }
+  @keyframes ob-rise { to { opacity: 1; transform: translate3d(0, 0, 0); } }
 
-  .pw-mode-switch, .pw-os-pills { display: inline-flex; flex-wrap: wrap; gap: 0.45rem; }
-  .pw-mode-switch button, .pw-os-pills button {
-    font-family: var(--pw-font-mono); font-size: 0.78rem; padding: 0.45rem 0.9rem;
-    border-radius: 999px; border: 1px solid var(--pw-border); background: var(--pw-surface);
-    color: var(--pw-ink-secondary); cursor: pointer; min-height: 44px;
+  .ob-mode-switch, .ob-os-pills { display: inline-flex; flex-wrap: wrap; gap: 0.45rem; }
+  .ob-mode-switch button, .ob-os-pills button {
+    font-family: var(--ob-font-mono); font-size: 0.78rem; padding: 0.45rem 0.9rem;
+    border-radius: 999px; border: 1px solid var(--ob-border); background: var(--ob-surface);
+    color: var(--ob-ink-secondary); cursor: pointer; min-height: 44px;
     transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
   }
-  .pw-mode-switch button.is-active, .pw-os-pills button.is-active { border-color: var(--pw-accent); color: var(--pw-accent); font-weight: 600; }
+  .ob-mode-switch button.is-active, .ob-os-pills button.is-active { border-color: var(--ob-accent); color: var(--ob-accent); font-weight: 600; }
 
-  .pw-section { padding: clamp(4.5rem, 7.5vw, 6.5rem) 0; }
-  .pw-section-alt { background: var(--pw-surface); border-top: 1px solid var(--pw-border); border-bottom: 1px solid var(--pw-border); }
-  .pw-section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.75rem; margin-bottom: 2rem; }
-  .pw-section-head a { color: var(--pw-accent); text-decoration: none; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+  .ob-section { padding: clamp(4.5rem, 7.5vw, 6.5rem) 0; }
+  .ob-section-alt { background: var(--ob-surface); border-top: 1px solid var(--ob-border); border-bottom: 1px solid var(--ob-border); }
+  .ob-section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.75rem; margin-bottom: 2rem; }
+  .ob-section-head a { color: var(--ob-accent); text-decoration: none; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
 
-  .pw-gs-grid { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
-  .pw-gs-sticky { position: sticky; top: 5.5rem; min-width: 0; }
-  .pw-gs-kicker { margin: 0 0 0.6rem; font-family: var(--pw-font-mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--pw-accent); }
-  .pw-gs-sticky h2 { margin: 0 0 0.85rem; font-size: clamp(1.65rem, 2.8vw, 2.25rem); }
-  .pw-gs-sub { color: var(--pw-ink-secondary); line-height: 1.6; margin: 0 0 1.25rem; max-width: 40ch; }
+  .ob-gs-grid { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
+  .ob-gs-sticky { position: sticky; top: 5.5rem; min-width: 0; }
+  .ob-gs-kicker { margin: 0 0 0.6rem; font-family: var(--ob-font-mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ob-accent); }
+  .ob-gs-sticky h2 { margin: 0 0 0.85rem; font-size: clamp(1.65rem, 2.8vw, 2.25rem); }
+  .ob-gs-sub { color: var(--ob-ink-secondary); line-height: 1.6; margin: 0 0 1.25rem; max-width: 40ch; }
 
-  .pw-gs-rail { display: grid; gap: 2.75rem; border-left: 1px solid var(--pw-border); padding-left: clamp(1.25rem, 3vw, 2.5rem); min-width: 0; }
-  .pw-gs-beat { position: relative; min-width: 0; padding-bottom: 2rem; border-bottom: 1px solid color-mix(in oklab, var(--pw-border) 55%, transparent); opacity: 0.58; transition: opacity 280ms ease; }
-  .pw-gs-beat::before { content: ""; position: absolute; left: calc(-1 * clamp(1.5rem, 3vw, 2.5rem) - 1.5px); top: 0.3rem; width: 3px; height: 1.4rem; background: var(--pw-accent); transform: scaleY(0); transform-origin: top; transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1); }
-  .pw-gs-beat.is-active { opacity: 1; }
-  .pw-gs-beat.is-active::before { transform: scaleY(1); }
-  .pw-gs-beat:last-child { border-bottom: 0; padding-bottom: 0; }
-  .pw-beat-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.55rem; }
-  .pw-beat-num { font-family: var(--pw-font-mono); font-size: 0.76rem; color: var(--pw-accent); font-weight: 600; }
-  .pw-beat-tag { font-family: var(--pw-font-mono); font-size: 0.74rem; color: var(--pw-ink-muted); }
-  .pw-gs-beat h3 { margin: 0 0 0.75rem; font-size: 1.2rem; }
-  .pw-gs-beat p { margin: 0.75rem 0 0; color: var(--pw-ink-secondary); }
+  .ob-gs-rail { display: grid; gap: 2.75rem; border-left: 1px solid var(--ob-border); padding-left: clamp(1.25rem, 3vw, 2.5rem); min-width: 0; }
+  .ob-gs-beat { position: relative; min-width: 0; padding-bottom: 2rem; border-bottom: 1px solid color-mix(in oklab, var(--ob-border) 55%, transparent); opacity: 0.58; transition: opacity 280ms ease; }
+  .ob-gs-beat::before { content: ""; position: absolute; left: calc(-1 * clamp(1.5rem, 3vw, 2.5rem) - 1.5px); top: 0.3rem; width: 3px; height: 1.4rem; background: var(--ob-accent); transform: scaleY(0); transform-origin: top; transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .ob-gs-beat.is-active { opacity: 1; }
+  .ob-gs-beat.is-active::before { transform: scaleY(1); }
+  .ob-gs-beat:last-child { border-bottom: 0; padding-bottom: 0; }
+  .ob-beat-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.55rem; }
+  .ob-beat-num { font-family: var(--ob-font-mono); font-size: 0.76rem; color: var(--ob-accent); font-weight: 600; }
+  .ob-beat-tag { font-family: var(--ob-font-mono); font-size: 0.74rem; color: var(--ob-ink-muted); }
+  .ob-gs-beat h3 { margin: 0 0 0.75rem; font-size: 1.2rem; }
+  .ob-gs-beat p { margin: 0.75rem 0 0; color: var(--ob-ink-secondary); }
 
-  .pw-copy-btn { background: transparent; color: var(--pw-ink-muted); border: 0; border-radius: 6px; padding: 0; width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; }
-  .pw-copy-btn:hover { background: var(--pw-surface-muted); color: var(--pw-ink); }
-  .pw-copy-btn .pw-check-icon { display: none; color: #16a34a; }
-  .pw-copy-btn.is-copied .pw-copy-icon { display: none; }
-  .pw-copy-btn.is-copied .pw-check-icon { display: block; }
-  .pw-terminal { background: var(--pw-rail-bg); color: var(--pw-rail-ink); border-radius: var(--pw-radius-md); border: 1px solid #28313e; padding: 0.9rem 1rem; overflow-x: auto; }
-  .pw-terminal pre { margin: 0; font-family: var(--pw-font-mono); font-size: 0.82rem; line-height: 1.6; }
-  .pw-tok-cmd { color: #ff8a61; font-weight: 500; }
-  .pw-term-cursor { display: inline-block; width: 7px; height: 1em; margin-left: 5px; vertical-align: -2px; background: var(--pw-accent); animation: pw-cursor-blink 1.05s steps(2, start) infinite; }
-  @keyframes pw-cursor-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  .ob-copy-btn { background: transparent; color: var(--ob-ink-muted); border: 0; border-radius: 6px; padding: 0; width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; }
+  .ob-copy-btn:hover { background: var(--ob-surface-muted); color: var(--ob-ink); }
+  .ob-copy-btn .ob-check-icon { display: none; color: #16a34a; }
+  .ob-copy-btn.is-copied .ob-copy-icon { display: none; }
+  .ob-copy-btn.is-copied .ob-check-icon { display: block; }
+  .ob-terminal { background: var(--ob-rail-bg); color: var(--ob-rail-ink); border-radius: var(--ob-radius-md); border: 1px solid #28313e; padding: 0.9rem 1rem; overflow-x: auto; }
+  .ob-terminal pre { margin: 0; font-family: var(--ob-font-mono); font-size: 0.82rem; line-height: 1.6; }
+  .ob-tok-cmd { color: #ff8a61; font-weight: 500; }
+  .ob-term-cursor { display: inline-block; width: 7px; height: 1em; margin-left: 5px; vertical-align: -2px; background: var(--ob-accent); animation: ob-cursor-blink 1.05s steps(2, start) infinite; }
+  @keyframes ob-cursor-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 
-  .pw-ops-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--pw-border); }
-  .pw-op-cell { padding: 1.5rem 1.25rem; border-bottom: 1px solid var(--pw-border); border-right: 1px solid var(--pw-border); }
-  .pw-op-cell:last-child { border-right: 0; }
-  .pw-op-cell code { font-family: var(--pw-font-mono); font-size: 0.84rem; color: var(--pw-accent); font-weight: 600; }
-  .pw-op-cell p { margin: 0.5rem 0 0; font-size: 0.9rem; color: var(--pw-ink-secondary); }
+  .ob-ops-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ob-border); }
+  .ob-op-cell { padding: 1.5rem 1.25rem; border-bottom: 1px solid var(--ob-border); border-right: 1px solid var(--ob-border); }
+  .ob-op-cell:last-child { border-right: 0; }
+  .ob-op-cell code { font-family: var(--ob-font-mono); font-size: 0.84rem; color: var(--ob-accent); font-weight: 600; }
+  .ob-op-cell p { margin: 0.5rem 0 0; font-size: 0.9rem; color: var(--ob-ink-secondary); }
 
   @media (max-width: 900px) {
-    .pw-gs-grid { grid-template-columns: minmax(0, 1fr); }
-    .pw-gs-sticky { position: static; }
-    .pw-gs-beat { opacity: 1; }
-    .pw-ops-grid { grid-template-columns: 1fr 1fr; }
-    .pw-op-cell:nth-child(2n) { border-right: 0; }
+    .ob-gs-grid { grid-template-columns: minmax(0, 1fr); }
+    .ob-gs-sticky { position: static; }
+    .ob-gs-beat { opacity: 1; }
+    .ob-ops-grid { grid-template-columns: 1fr 1fr; }
+    .ob-op-cell:nth-child(2n) { border-right: 0; }
   }
   @media (max-width: 720px) {
-    .pw-subhero { padding: 2.25rem 0 1.75rem; }
-    .pw-section { padding: 2.5rem 0; }
-    .pw-gs-rail { border-left: 0; padding-left: 0; gap: 2rem; }
-    .pw-gs-beat { padding-bottom: 1.5rem; }
-    .pw-gs-beat::before { display: none; }
-    .pw-mode-switch, .pw-os-pills { flex-wrap: wrap; width: 100%; overflow-x: visible; }
-    .pw-mode-switch button, .pw-os-pills button { flex: 1 1 auto; white-space: normal; text-align: center; font-size: 0.74rem; padding: 0.45rem 0.75rem; }
+    .ob-subhero { padding: 2.25rem 0 1.75rem; }
+    .ob-section { padding: 2.5rem 0; }
+    .ob-gs-rail { border-left: 0; padding-left: 0; gap: 2rem; }
+    .ob-gs-beat { padding-bottom: 1.5rem; }
+    .ob-gs-beat::before { display: none; }
+    .ob-mode-switch, .ob-os-pills { flex-wrap: wrap; width: 100%; overflow-x: visible; }
+    .ob-mode-switch button, .ob-os-pills button { flex: 1 1 auto; white-space: normal; text-align: center; font-size: 0.74rem; padding: 0.45rem 0.75rem; }
   }
   @media (max-width: 540px) {
-    .pw-ops-grid { grid-template-columns: 1fr; }
-    .pw-op-cell { border-right: 0; }
-    .pw-terminal { padding: 0.8rem; }
-    .pw-terminal pre { font-size: 0.74rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ob-ops-grid { grid-template-columns: 1fr; }
+    .ob-op-cell { border-right: 0; }
+    .ob-terminal { padding: 0.8rem; }
+    .ob-terminal pre { font-size: 0.74rem; white-space: pre-wrap; overflow-wrap: anywhere; }
   }
 
-  [data-pw-reveal] { opacity: 0; transform: translate3d(0, 18px, 0); transition: opacity 540ms cubic-bezier(0.16, 1, 0.3, 1), transform 540ms cubic-bezier(0.16, 1, 0.3, 1); }
-  [data-pw-reveal].is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
+  [data-ob-reveal] { opacity: 0; transform: translate3d(0, 18px, 0); transition: opacity 540ms cubic-bezier(0.16, 1, 0.3, 1), transform 540ms cubic-bezier(0.16, 1, 0.3, 1); }
+  [data-ob-reveal].is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
 
   @media (prefers-reduced-motion: reduce) {
-    .pw-subhero-grid-bg, .pw-h1-word, .pw-term-cursor, [data-pw-stagger], [data-pw-reveal] { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
+    .ob-subhero-grid-bg, .ob-h1-word, .ob-term-cursor, [data-ob-stagger], [data-ob-reveal] { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
   }
 </style>
 
 <script>
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const bar = document.querySelector("[data-pw-scroll-progress]") as HTMLElement | null;
+  const bar = document.querySelector("[data-ob-scroll-progress]") as HTMLElement | null;
   if (bar && !reduced) {
     let cur = 0; let raf = 0;
     const step = () => {
@@ -288,7 +288,7 @@ const cloneSnippet = `git clone ${appMeta.cloneUrl}\ncd patchwork\nnpm ci`;
       modeBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
       const isAdv = mode === "advanced";
       const cmd = isAdv ? "npm run setup -- --advanced" : "npm run setup";
-      if (setupCmdEl) setupCmdEl.innerHTML = `<span class="pw-tok-cmd">npm</span> ${isAdv ? "run setup -- --advanced" : "run setup"}<span class="pw-term-cursor" aria-hidden="true"></span>`;
+      if (setupCmdEl) setupCmdEl.innerHTML = `<span class="ob-tok-cmd">npm</span> ${isAdv ? "run setup -- --advanced" : "run setup"}<span class="ob-term-cursor" aria-hidden="true"></span>`;
       if (copySetupBtn) copySetupBtn.setAttribute("data-copy-text", cmd);
       if (setupDescEl) setupDescEl.innerHTML = isAdv
         ? "Connect your existing PostgreSQL 16+ database and MinIO S3 endpoint, run migrations, and generate your encrypted Admin Setup Token."
@@ -308,7 +308,7 @@ const cloneSnippet = `git clone ${appMeta.cloneUrl}\ncd patchwork\nnpm ci`;
     });
   });
 
-  const beats = [...document.querySelectorAll("[data-pw-beat]")];
+  const beats = [...document.querySelectorAll("[data-ob-beat]")];
   if (beats.length > 0 && "IntersectionObserver" in window) {
     const bObs = new IntersectionObserver((entries) => {
       for (const e of entries) {
@@ -321,7 +321,7 @@ const cloneSnippet = `git clone ${appMeta.cloneUrl}\ncd patchwork\nnpm ci`;
     beats.forEach((b) => bObs.observe(b));
   }
 
-  const revealEls = [...document.querySelectorAll("[data-pw-reveal]")];
+  const revealEls = [...document.querySelectorAll("[data-ob-reveal]")];
   if (reduced || !("IntersectionObserver" in window)) {
     revealEls.forEach((el) => el.classList.add("is-visible"));
   } else {

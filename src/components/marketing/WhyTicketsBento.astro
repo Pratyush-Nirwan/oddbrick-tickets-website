@@ -1,0 +1,327 @@
+---
+interface Props {
+  href: (p: string) => string;
+}
+
+const { href } = Astro.props;
+const manifestoWords =
+  "Your issues. Your servers. No seat limits.".split(" ");
+---
+
+<section class="ob-section ob-story-section" aria-labelledby="why-oddbrick-tickets-heading">
+  <div class="ob-container">
+    <p class="ob-manifesto" data-ob-manifesto aria-label="Tickets by Oddbrick manifesto">
+      {manifestoWords.map((word) => (
+        <span class="ob-m-word" data-m-word>{word} </span>
+      ))}
+    </p>
+
+    <div class="ob-story-grid">
+      <div class="ob-story-sticky">
+        <p class="ob-story-kicker ob-tabular">Why Tickets by Oddbrick</p>
+        <h2 id="why-oddbrick-tickets-heading" class="ob-story-h2">
+          Built without the bloat.
+        </h2>
+        <p class="ob-story-sub">
+          No per-seat pricing. No Docker.
+        </p>
+        <a class="ob-story-link" href={href("/features/")}>See all features &rarr;</a>
+      </div>
+
+      <div class="ob-story-rail-wrap">
+        <div class="ob-story-cards">
+          <article class="ob-story-beat" data-ob-story-card>
+            <div class="ob-story-card-head">
+              <span class="ob-story-tag">01 &middot; No seat limits</span>
+              <span class="ob-story-badge">AGPL-3.0</span>
+            </div>
+            <h3>Every feature unlocked</h3>
+            <p>
+              All roles, boards, webhooks, and email digests included.
+            </p>
+          </article>
+
+          <article class="ob-story-beat" data-ob-story-card>
+            <div class="ob-story-card-head">
+              <span class="ob-story-tag">02 &middot; Native install</span>
+              <span class="ob-story-badge">No Docker</span>
+            </div>
+            <h3>No containers needed</h3>
+            <p>
+              Runs natively with <strong>Node.js, PostgreSQL, and MinIO</strong>.
+            </p>
+          </article>
+
+          <article class="ob-story-beat" data-ob-story-card>
+            <div class="ob-story-card-head">
+              <span class="ob-story-tag">03 &middot; Keyboard-first</span>
+              <span class="ob-story-badge">Ctrl+K</span>
+            </div>
+            <h3>Slash commands &amp; search</h3>
+            <p>
+              Move tickets with <code>Ctrl+K</code> and search comments or PDFs.
+            </p>
+          </article>
+
+          <article class="ob-story-beat" data-ob-story-card>
+            <div class="ob-story-card-head">
+              <span class="ob-story-tag">04 &middot; Private</span>
+              <span class="ob-story-badge">RBAC</span>
+            </div>
+            <h3>Team-only access</h3>
+            <p>
+              No public signup. Role-based access on every route.
+            </p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ob-section ob-section-alt" aria-labelledby="bento-heading">
+  <div class="ob-container">
+    <div class="ob-section-head">
+      <h2 id="bento-heading">Fast daily workflow</h2>
+      <a href={href("/features/")}>All features &rarr;</a>
+    </div>
+
+    <div class="ob-bento-grid" data-ob-bento>
+      <article class="ob-bento-zone ob-bento-a" data-ob-reveal>
+        <div class="ob-bento-meta">Command Bar</div>
+        <h3>Inline command pills</h3>
+        <p>
+          Type <code>/new</code>, <code>/move</code>, <code>/watch</code>, or <code>/mute</code> with live autocomplete.
+        </p>
+        <div class="ob-pill-sim" aria-hidden="true">
+          <div class="ob-pill-sim-row">
+            <span class="ob-pill-sim-cmd">/move</span>
+            <span class="ob-pill-chip"><span class="ob-pill-k">ticket:</span> <span>INFRA-3</span></span>
+            <span class="ob-pill-chip"><span class="ob-pill-k">column:</span> <span>In Review</span></span>
+          </div>
+          <div class="ob-pill-sim-btns">
+            <span class="is-active">/move</span>
+            <span>/new</span>
+            <span>/watch</span>
+            <span>/mute</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="ob-bento-zone ob-bento-b" data-ob-reveal>
+        <div class="ob-bento-meta">Presence</div>
+        <h3>Live viewers</h3>
+        <p>See who is viewing or typing on a ticket.</p>
+        <div class="ob-presence-demo">
+          <div class="ob-presence-stack">
+            <span class="ob-p-av ob-p-av1">AC</span>
+            <span class="ob-p-av ob-p-av2">MH</span>
+            <span class="ob-p-av ob-p-av3">DK</span>
+          </div>
+          <span class="ob-typing-pill">
+            Maya is typing<span class="ob-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>
+          </span>
+        </div>
+      </article>
+
+      <article class="ob-bento-zone ob-bento-c" data-ob-reveal>
+        <div class="ob-bento-meta">Notifications</div>
+        <h3>Watchers &amp; @mentions</h3>
+        <p>Follow tickets, mute noise, and check your inbox.</p>
+        <div class="ob-watch-demo" aria-hidden="true">
+          <div class="ob-watch-toggle is-active">
+            <span>Watching</span>
+            <span class="ob-watch-count ob-tabular">4</span>
+          </div>
+          <span class="ob-mention-chip">@maya.haddad</span>
+        </div>
+      </article>
+
+      <article class="ob-bento-zone ob-bento-d" data-ob-reveal>
+        <div class="ob-bento-meta">PostgreSQL</div>
+        <h3>Live sync &amp; search</h3>
+        <p>Real-time board updates and full-text search.</p>
+        <div class="ob-sse-stream" aria-hidden="true">
+          <span class="ob-sse-pulse"></span>
+          <code data-ob-sse-log>ticket.moved &rarr; 12ms</code>
+        </div>
+      </article>
+
+      <article class="ob-bento-zone ob-bento-e" data-ob-reveal>
+        <div class="ob-bento-meta">Integrations</div>
+        <h3>Email &amp; webhooks</h3>
+        <p>
+          Email digests plus Slack, Discord, and Mattermost webhooks.
+        </p>
+        <div class="ob-hook-live" aria-hidden="true">
+          <span class="ob-hook-dot"></span>
+          <code data-ob-hook-log>POST /hooks/slack &rarr; 200 OK (14ms) &middot; HMAC-SHA256</code>
+        </div>
+        <div class="ob-hook-strip" aria-hidden="true">
+          <span>Generic HMAC-SHA256</span><span>Slack</span><span>Discord</span><span>Mattermost</span><span>AES-256-GCM SMTP</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ob-manifesto { font-family: var(--ob-font-display); font-size: clamp(1.7rem, 3.4vw, 2.75rem); line-height: 1.25; letter-spacing: -0.02em; max-width: 36ch; margin: 0 0 clamp(4rem, 7vw, 6rem); }
+  .ob-m-word { opacity: 0.2; transition: opacity 260ms ease; }
+  .ob-m-word.is-lit { opacity: 1; }
+  .ob-story-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(2.5rem, 6vw, 5.5rem); align-items: start; }
+  .ob-story-sticky { position: sticky; top: 6rem; }
+  .ob-story-kicker { margin: 0 0 0.75rem; font-family: var(--ob-font-mono); font-size: 0.78rem; color: var(--ob-accent); text-transform: uppercase; letter-spacing: 0.06em; }
+  .ob-story-h2 { font-size: clamp(1.75rem, 3vw, 2.45rem); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 1rem; }
+  .ob-story-sub { color: var(--ob-ink-secondary); line-height: 1.65; margin: 0 0 1.5rem; max-width: 40ch; }
+  .ob-story-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--ob-accent); text-decoration: none; }
+  .ob-story-link:hover { text-decoration: underline; }
+  .ob-story-cards { display: grid; gap: 3rem; border-left: 1px solid var(--ob-border); padding-left: clamp(1.5rem, 3vw, 2.5rem); }
+  .ob-story-beat { position: relative; padding: 0.25rem 0 2.25rem; border-bottom: 1px solid color-mix(in oklab, var(--ob-border) 55%, transparent); opacity: 0.52; transform: translate3d(0, 6px, 0); transition: opacity 320ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .ob-story-beat::before { content: ""; position: absolute; left: calc(-1 * clamp(1.25rem, 2.5vw, 2rem) - 1.5px); top: 0.35rem; width: 3px; height: 1.4rem; background: var(--ob-accent); transform: scaleY(0); transform-origin: top; transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .ob-story-beat.is-active { opacity: 1; transform: translate3d(0, 0, 0); }
+  .ob-story-beat.is-active::before { transform: scaleY(1); }
+  .ob-story-beat:last-child { border-bottom: 0; padding-bottom: 0; }
+  .ob-story-card-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.6rem; }
+  .ob-story-tag { font-family: var(--ob-font-mono); font-size: 0.75rem; color: var(--ob-ink-muted); }
+  .ob-story-badge { font-family: var(--ob-font-mono); font-size: 0.7rem; color: var(--ob-accent); font-weight: 600; }
+  .ob-story-beat h3 { margin: 0 0 0.45rem; font-size: 1.2rem; }
+  .ob-story-beat p { margin: 0; color: var(--ob-ink-secondary); font-size: 0.96rem; line-height: 1.65; }
+  @media (max-width: 900px) { .ob-story-grid { grid-template-columns: minmax(0, 1fr); } .ob-story-sticky { position: static; } .ob-story-beat { opacity: 1; transform: none; } }
+  .ob-bento-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: dense; border-top: 1px solid var(--ob-border); }
+  .ob-bento-zone { padding: 2.5rem 2rem; display: flex; flex-direction: column; gap: 0.85rem; border-bottom: 1px solid var(--ob-border); transition: background-color 220ms ease; }
+  .ob-bento-zone:hover { background: color-mix(in oklab, var(--ob-surface-muted) 50%, transparent); }
+  .ob-bento-a { grid-column: span 7; grid-row: span 2; border-right: 1px solid var(--ob-border); }
+  .ob-bento-b { grid-column: span 5; }
+  .ob-bento-c { grid-column: span 5; }
+  .ob-bento-d { grid-column: span 5; border-right: 1px solid var(--ob-border); }
+  .ob-bento-e { grid-column: span 7; }
+  @media (max-width: 900px) { .ob-bento-a, .ob-bento-b, .ob-bento-c, .ob-bento-d, .ob-bento-e { grid-column: span 12; grid-row: span 1; border-right: 0; padding: 1.35rem 0; } }
+  .ob-bento-meta { font-family: var(--ob-font-mono); font-size: 0.72rem; color: var(--ob-accent); text-transform: uppercase; letter-spacing: 0.05em; }
+  .ob-bento-zone h3 { margin: 0; font-size: 1.18rem; }
+  .ob-bento-zone p { margin: 0; color: var(--ob-ink-secondary); font-size: 0.94rem; line-height: 1.55; }
+  .ob-pill-sim { margin-top: auto; padding: 0.95rem 0 0; display: grid; gap: 0.8rem; }
+  .ob-pill-sim-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; font-family: var(--ob-font-mono); font-size: 0.84rem; }
+  .ob-pill-sim-cmd { color: var(--ob-accent); font-weight: 700; }
+  .ob-pill-chip { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.5rem; border-radius: 4px; border: 1px solid var(--ob-border); background: var(--ob-bg); }
+  .ob-pill-k { color: var(--ob-ink-muted); }
+  .ob-pill-sim-btns { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .ob-pill-sim-btns button { font-family: var(--ob-font-mono); font-size: 0.74rem; padding: 0.25rem 0.65rem; border-radius: 4px; border: 1px solid var(--ob-border); background: var(--ob-bg); color: var(--ob-ink-secondary); cursor: pointer; min-height: 30px; }
+  .ob-pill-sim-btns button.is-active { border-color: var(--ob-accent); color: var(--ob-accent); font-weight: 600; }
+  .ob-pill-sim-btns span { display: inline-flex; align-items: center; font-family: var(--ob-font-mono); font-size: 0.74rem; padding: 0.25rem 0.65rem; border-radius: 4px; border: 1px solid var(--ob-border); background: var(--ob-bg); color: var(--ob-ink-secondary); min-height: 30px; }
+  .ob-pill-sim-btns span.is-active { border-color: var(--ob-accent); color: var(--ob-accent); font-weight: 600; }
+  .ob-presence-demo { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 0.4rem; }
+  .ob-presence-stack { display: flex; align-items: center; }
+  .ob-p-av { width: 28px; height: 28px; border-radius: 999px; border: 2px solid var(--ob-surface); display: inline-flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; margin-left: -7px; transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .ob-p-av:hover { transform: translateY(-4px) scale(1.1); z-index: 2; }
+  .ob-p-av { width: 28px; height: 28px; border-radius: 999px; border: 2px solid var(--ob-surface); display: inline-flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; margin-left: -7px; }
+  .ob-p-av1 { background: #1d4ed8; color: #fff; animation: ob-av-bob 3.6s ease-in-out infinite; }
+  .ob-p-av2 { background: #c84317; color: #fff; animation: ob-av-bob 3.6s ease-in-out 0.45s infinite; }
+  .ob-p-av3 { background: #0f766e; color: #fff; animation: ob-av-bob 3.6s ease-in-out 0.9s infinite; }
+  @keyframes ob-av-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+  .ob-typing-pill { font-family: var(--ob-font-mono); font-size: 0.74rem; color: var(--ob-ink-secondary); }
+  .ob-dots span { animation: ob-blink 1.4s infinite both; }
+  .ob-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .ob-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes ob-blink { 0%, 80%, 100% { opacity: 0.2; } 40% { opacity: 1; } }
+  .ob-watch-demo { margin-top: auto; display: flex; align-items: center; gap: 0.6rem; padding-top: 0.4rem; }
+  .ob-watch-toggle { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.8rem; border-radius: 6px; border: 1px solid var(--ob-border); background: var(--ob-bg); color: var(--ob-ink); font-family: var(--ob-font-mono); font-size: 0.76rem; cursor: pointer; min-height: 44px; }
+  .ob-watch-toggle[aria-pressed="true"] { border-color: var(--ob-accent); color: var(--ob-accent); }
+  .ob-watch-toggle { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.8rem; border-radius: 6px; border: 1px solid var(--ob-border); background: var(--ob-bg); color: var(--ob-ink); font-family: var(--ob-font-mono); font-size: 0.76rem; min-height: 44px; }
+  .ob-watch-toggle.is-active { border-color: var(--ob-accent); color: var(--ob-accent); }
+  .ob-watch-count { padding-left: 0.45rem; border-left: 1px solid var(--ob-border); }
+  .ob-mention-chip { font-family: var(--ob-font-mono); font-size: 0.75rem; color: var(--ob-accent); font-weight: 500; }
+  .ob-sse-stream { margin-top: auto; display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--ob-font-mono); font-size: 0.74rem; color: var(--ob-ink-secondary); padding-top: 0.4rem; }
+  .ob-sse-pulse { width: 8px; height: 8px; border-radius: 999px; background: #16a34a; animation: ob-sse-ping 2s ease-in-out infinite; }
+  @keyframes ob-sse-ping { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.75); } }
+  .ob-hook-live { margin-top: auto; display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--ob-font-mono); font-size: 0.74rem; color: var(--ob-ink-secondary); padding-top: 0.35rem; }
+  .ob-hook-dot { width: 7px; height: 7px; border-radius: 999px; background: #16a34a; animation: ob-sse-ping 2.2s ease-in-out infinite; }
+  .ob-hook-strip { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; padding-top: 0.25rem; font-family: var(--ob-font-mono); font-size: 0.72rem; color: var(--ob-ink-muted); }
+  .ob-pill-sim-row.is-swapping { animation: ob-bento-swap 300ms cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes ob-bento-swap { 0% { opacity: 0.3; transform: translate3d(0, 5px, 0); } 100% { opacity: 1; transform: translate3d(0, 0, 0); } }
+  .ob-watch-toggle.is-popping .ob-watch-count { animation: ob-count-pop 320ms cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes ob-count-pop { 0% { transform: scale(1.28); } 100% { transform: scale(1); } }
+  @media (max-width: 720px) {
+    .ob-story, .ob-bento-band { padding: 2rem 0; }
+    .ob-manifesto { display: none; }
+    .ob-story-grid { gap: 1.15rem; }
+    .ob-story-sticky, .ob-story-cards { min-width: 0; max-width: 100%; }
+    .ob-story-sub { margin-bottom: 0.85rem; }
+    .ob-story-cards { display: grid; grid-template-columns: 1fr; gap: 0.9rem; border-left: 0; padding: 0; }
+    .ob-story-beat { background: var(--ob-surface); border: 1px solid var(--ob-border); border-radius: var(--ob-radius-md); padding: 1.05rem; }
+    .ob-story-beat:last-child { border-bottom: 1px solid var(--ob-border); padding-bottom: 1.05rem; }
+    .ob-story-beat::before { display: none; }
+    .ob-bento-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; border-top: 0; padding-bottom: 0; max-width: 100%; }
+    .ob-bento-zone { background: var(--ob-surface); border: 1px solid var(--ob-border); border-radius: var(--ob-radius-md); padding: 1.05rem; }
+    .ob-hook-strip { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ob-m-word { opacity: 1; transition: none; }
+    .ob-story-beat, .ob-story-beat::before, .ob-bento-zone, .ob-dots span, .ob-sse-pulse { animation: none !important; transition: none !important; transform: none !important; opacity: 1 !important; }
+  }
+</style>
+
+<script>
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const manifesto = document.querySelector("[data-ob-manifesto]");
+  const words = manifesto ? [...manifesto.querySelectorAll("[data-m-word]")] : [];
+  if (manifesto && words.length > 0 && !reducedMotion) {
+    let ticking = false;
+    const scrubWords = () => {
+      const rect = manifesto.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const raw = (vh * 0.85 - rect.top) / (vh * 0.55);
+      const progress = Math.max(0, Math.min(1, raw));
+      const litCount = Math.round(progress * words.length);
+      words.forEach((w, i) => w.classList.toggle("is-lit", i < litCount));
+      ticking = false;
+    };
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(scrubWords); } }, { passive: true });
+    scrubWords();
+  } else {
+    words.forEach((w) => w.classList.add("is-lit"));
+  }
+  const storyCards = [...document.querySelectorAll("[data-ob-story-card]")];
+  if (storyCards.length > 0 && "IntersectionObserver" in window) {
+    const storyObs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            storyCards.forEach((c) => c.classList.remove("is-active"));
+            entry.target.classList.add("is-active");
+          }
+        }
+      },
+      { rootMargin: "-35% 0px -45% 0px", threshold: 0.1 }
+    );
+    storyCards.forEach((c) => storyObs.observe(c));
+  }
+  const sseLog = document.querySelector("[data-ob-sse-log]");
+  const sseEvents = [
+    "ticket.moved → 12ms",
+    "comment.created → 8ms",
+    "fts.indexed → 4ms",
+    "watcher.notified → 9ms",
+  ];
+  let sIdx = 0;
+  if (sseLog && !reducedMotion) {
+    setInterval(() => {
+      sIdx = (sIdx + 1) % sseEvents.length;
+      sseLog.textContent = sseEvents[sIdx];
+    }, 2200);
+  }
+  const hookLog = document.querySelector("[data-ob-hook-log]");
+  const hookEvents = [
+    "POST /hooks/slack → 200 OK (14ms) · HMAC-SHA256",
+    "SMTP digest queued → 4 recipients · AES-256-GCM",
+    "POST /hooks/discord → 204 No Content (19ms)",
+    "POST /hooks/mattermost → 200 OK (11ms) · IP-pinned",
+  ];
+  let hIdx = 0;
+  if (hookLog && !reducedMotion) {
+    setInterval(() => {
+      hIdx = (hIdx + 1) % hookEvents.length;
+      hookLog.textContent = hookEvents[hIdx];
+    }, 3000);
+  }
+</script>

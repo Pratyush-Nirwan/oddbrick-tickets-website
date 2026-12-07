@@ -1,4 +1,4 @@
-# Patchwork Public Website & Documentation Plan (`website/`)
+# Tickets by Oddbrick Public Website & Documentation Plan (`website/`)
 
 ## 1. Cross-Boundary Dependencies Found & Replacements
 
@@ -16,11 +16,11 @@
 
 - **Purpose**: Persuade an engineering lead evaluating self-hosted ticketing to clone and run `npm run setup` within 60 seconds, and route them directly into `/documentation/` with zero friction.
 - **Tone**: Industrial / Utilitarian + Editorial Restraint (no generic SaaS gradients, no glow blobs, no 3-column icon-card grids, no hype).
-- **Differentiation Anchor**: The **Patchwork quilt/board motif** — crisp `1px`-bordered rectangular surfaces in warm paper (`#F6F5F2`) and slate ink (`#141920`), burnt-terracotta accent (`#C84317` / `#F05A28`), subtle tiled patch background grid, and a real interactive 4-column Kanban + `Ctrl+K` preview island.
+- **Differentiation Anchor**: The **Tickets by Oddbrick quilt/board motif** — crisp `1px`-bordered rectangular surfaces in warm paper (`#F6F5F2`) and slate ink (`#141920`), burnt-terracotta accent (`#C84317` / `#F05A28`), subtle tiled patch background grid, and a real interactive 4-column Kanban + `Ctrl+K` preview island.
 - **DFII**: Impact `5` + Fit `5` + Feasibility `5` + Performance `5` − Consistency Risk `2` = **`18` (capped `13/15`, Excellent)**.
 - **Palette** (`website/src/styles/tokens.css`, synced with `src/app/globals.css`):
-  - Light: `--pw-bg: #F6F5F2`, `--pw-surface: #FFFFFF`, `--pw-surface-muted: #ECEAE4`, `--pw-ink: #141619`, `--pw-ink-secondary: #434B56`, `--pw-border: #D8D6D0`, `--pw-accent: #C84317`, `--pw-accent-hover: #AF3810`, `--pw-accent-soft: #FCECE6`.
-  - Dark: `--pw-bg: #0D1014`, `--pw-surface: #13181E`, `--pw-surface-muted: #1A2129`, `--pw-ink: #EBF0F5`, `--pw-ink-secondary: #A6B2C0`, `--pw-border: #222A35`, `--pw-accent: #F05A28`, `--pw-accent-hover: #FF6E3D`, `--pw-accent-soft: #2D1A14`.
+  - Light: `--ob-bg: #F6F5F2`, `--ob-surface: #FFFFFF`, `--ob-surface-muted: #ECEAE4`, `--ob-ink: #141619`, `--ob-ink-secondary: #434B56`, `--ob-border: #D8D6D0`, `--ob-accent: #C84317`, `--ob-accent-hover: #AF3810`, `--ob-accent-soft: #FCECE6`.
+  - Dark: `--ob-bg: #0D1014`, `--ob-surface: #13181E`, `--ob-surface-muted: #1A2129`, `--ob-ink: #EBF0F5`, `--ob-ink-secondary: #A6B2C0`, `--ob-border: #222A35`, `--ob-accent: #F05A28`, `--ob-accent-hover: #FF6E3D`, `--ob-accent-soft: #2D1A14`.
 - **Typography** (OFL self-hosted via `@fontsource`, WOFF2, `font-display: swap`, tabular numbers):
   - Display: `Space Grotesk` (`@fontsource/space-grotesk`)
   - Body: `IBM Plex Sans` (`@fontsource/ibm-plex-sans`)
@@ -43,11 +43,11 @@
   - `/robots.txt` (`src/pages/robots.txt.ts`): Indexable for `website` target (`Sitemap:` included when `SITE_URL` set).
   - `/changelog.xml` (`public/changelog.xml`): RSS 2.0 feed.
 - **`BUILD_TARGET=embedded`**:
-  - Builds with `base: "/"`, `build.assets: "documentation/_astro"`, `noindex` meta tag, `"Back to Patchwork"` link, and `scripts/docs/copy-dist.mjs` copies `website/dist/documentation/` + `website/dist/pagefind/` + `changelog.xml` + `favicon.svg` + `og-image.svg` into root `documentation-dist/` (no marketing pages).
+  - Builds with `base: "/"`, `build.assets: "documentation/_astro"`, `noindex` meta tag, `"Back to Tickets by Oddbrick"` link, and `scripts/docs/copy-dist.mjs` copies `website/dist/documentation/` + `website/dist/pagefind/` + `changelog.xml` + `favicon.svg` + `og-image.svg` into root `documentation-dist/` (no marketing pages).
 
 ## 4. Assets & Copy Inventory
 
-- `website/src/assets/screenshots/`: `board-{light,dark}.webp`, `ticket-panel-{light,dark}.webp`, `command-palette-{light,dark}.webp`, `system-config-{light,dark}.webp`, `roles-table-{light,dark}.webp`, `login-{light,dark}.webp` (all captured from `patchwork_test` seeded data).
+- `website/src/assets/screenshots/`: `board-{light,dark}.webp`, `ticket-panel-{light,dark}.webp`, `command-palette-{light,dark}.webp`, `system-config-{light,dark}.webp`, `roles-table-{light,dark}.webp`, `login-{light,dark}.webp` (all captured from `oddbrick_test` seeded data).
 - `website/src/assets/videos/`: optional silent WebM loops + WebP posters (`board-drag.webm`, `command-bar.webm`, `search-flow.webm`) under `1.2 MB` each, loaded only on view and disabled (`poster` only) under `prefers-reduced-motion`.
 - `website/public/`: `favicon.svg`, `og-image.svg` (`1200x630`), `site.webmanifest`, `changelog.xml`, `_headers`.
 
@@ -60,13 +60,13 @@
 ## 6. Open Questions for User Confirmation
 
 - Final production `SITE_URL` / custom domain (`CNAME`) and hosting target (GitHub Pages vs Netlify/Cloudflare Pages vs self-hosted Caddy/Nginx).
-- Canonical `REPO_URL` (`https://github.com/Pratyush-Nirwan/patchwork` used as default).
+- Canonical `REPO_URL` (`https://github.com/Pratyush-Nirwan/oddbrick-tickets` used as default).
 - Whether `website/` content/copy uses `AGPL-3.0-only` (matching root) or a separate docs license (`CC-BY-4.0`).
 - Git LFS threshold if video recordings exceed repo size preferences (currently enforcing `< 1.2 MB` per video and `< 300 KB` per image).
 
 
 ## Design Review Loop (3 Rounds)
 
-- **Round 1**: Inspected full-page renders at `390px`, `768px`, `1280px`, and `1920px` (light & dark). Found: (1) `[data-pw-reveal]` with initial `opacity: 0` left below-the-fold home sections hidden when unscrolled; (2) `.pw-hero-grid` and `.pw-os-grid` lacked `min-width: 0`, causing the terminal `<pre>` block to overflow horizontally (`520 > 390`, `998 > 768`, `1356 > 1280`) and cramp the hero headline; (3) `InteractivePreview` lacked `ArrowLeft`/`ArrowRight` keydown handlers on focused `.pw-card` elements.
-- **Round 2**: Fixed all three issues (`opacity: 1` default on `[data-pw-reveal]`, `min-width: 0` + stacked `.pw-os-grid` in `.pw-hero-grid`, arrow-key card movement). Re-tested with Playwright + `@axe-core/playwright`: `0` horizontal overflows across all widths, `0` broken visible images, `0` external requests, `0` console errors, Pagefind search and no-JS fallback passed. `@axe-core/playwright` flagged `label-content-name-mismatch` on `#pw-theme-toggle` and `color-contrast` on `.pw-preview-badge` in light mode.
-- **Round 3**: Updated `#pw-theme-toggle` to set matching `aria-label` (`Dark theme` / `Light theme`) and darkened `.pw-preview-badge` light-mode text to `#9e310d`. Re-verified: `0` axe violations on Home, Features, Get started, and 404; `0` external requests; `0` console errors; `0` overflows; `2242` raw JS bytes on Home (`< 60 KB` gzipped budget). (Starlight's built-in `button[data-open-modal]` search trigger on `/documentation/` retains Starlight's upstream `aria-label`.)
+- **Round 1**: Inspected full-page renders at `390px`, `768px`, `1280px`, and `1920px` (light & dark). Found: (1) `[data-ob-reveal]` with initial `opacity: 0` left below-the-fold home sections hidden when unscrolled; (2) `.ob-hero-grid` and `.ob-os-grid` lacked `min-width: 0`, causing the terminal `<pre>` block to overflow horizontally (`520 > 390`, `998 > 768`, `1356 > 1280`) and cramp the hero headline; (3) `InteractivePreview` lacked `ArrowLeft`/`ArrowRight` keydown handlers on focused `.ob-card` elements.
+- **Round 2**: Fixed all three issues (`opacity: 1` default on `[data-ob-reveal]`, `min-width: 0` + stacked `.ob-os-grid` in `.ob-hero-grid`, arrow-key card movement). Re-tested with Playwright + `@axe-core/playwright`: `0` horizontal overflows across all widths, `0` broken visible images, `0` external requests, `0` console errors, Pagefind search and no-JS fallback passed. `@axe-core/playwright` flagged `label-content-name-mismatch` on `#ob-theme-toggle` and `color-contrast` on `.ob-preview-badge` in light mode.
+- **Round 3**: Updated `#ob-theme-toggle` to set matching `aria-label` (`Dark theme` / `Light theme`) and darkened `.ob-preview-badge` light-mode text to `#9e310d`. Re-verified: `0` axe violations on Home, Features, Get started, and 404; `0` external requests; `0` console errors; `0` overflows; `2242` raw JS bytes on Home (`< 60 KB` gzipped budget). (Starlight's built-in `button[data-open-modal]` search trigger on `/documentation/` retains Starlight's upstream `aria-label`.)

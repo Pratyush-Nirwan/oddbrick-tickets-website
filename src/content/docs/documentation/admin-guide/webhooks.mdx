@@ -30,7 +30,7 @@ Administrators can configure signed outbound webhooks in **System Configuration 
       "key": "PAY-12",
       "title": "Fix webhook retry",
       "priority": "high",
-      "url": "https://patchwork.example.com/?ticket=uuid"
+      "url": "https://oddbrick-tickets.example.com/?ticket=uuid"
     },
     "actor": { "id": "uuid", "name": "Alex" }
   }
@@ -39,12 +39,12 @@ Administrators can configure signed outbound webhooks in **System Configuration 
 
 ## Verifying Signatures
 
-Every request includes `X-Patchwork-Event`, `X-Patchwork-Delivery`, `X-Patchwork-Timestamp` (Unix seconds), and `X-Patchwork-Signature: v1=<hex>`. Compute HMAC-SHA256 over `"<timestamp>.<rawBody>"` and reject timestamps older than **5 minutes** to prevent replay attacks.
+Every request includes `X-Oddbrick-Tickets-Event`, `X-Oddbrick-Tickets-Delivery`, `X-Oddbrick-Tickets-Timestamp` (Unix seconds), and `X-Oddbrick-Tickets-Signature: v1=<hex>`. Compute HMAC-SHA256 over `"<timestamp>.<rawBody>"` and reject timestamps older than **5 minutes** to prevent replay attacks.
 
 ```js
 // Node.js verification
 import crypto from "node:crypto";
-export function verifyPatchworkWebhook(secret, timestamp, rawBody, signatureHeader) {
+export function verifyOddbrickWebhook(secret, timestamp, rawBody, signatureHeader) {
   if (Math.abs(Date.now() / 1000 - Number(timestamp)) > 300) return false;
   const expected = "v1=" + crypto.createHmac("sha256", secret).update(`${timestamp}.${rawBody}`).digest("hex");
   return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(signatureHeader));
@@ -54,7 +54,7 @@ export function verifyPatchworkWebhook(secret, timestamp, rawBody, signatureHead
 ```python
 # Python verification
 import hmac, hashlib, time
-def verify_patchwork_webhook(secret: str, timestamp: str, raw_body: bytes, signature: str) -> bool:
+def verify_oddbrick_webhook(secret: str, timestamp: str, raw_body: bytes, signature: str) -> bool:
     if abs(time.time() - int(timestamp)) > 300:
         return False
     expected = "v1=" + hmac.new(secret.encode(), f"{timestamp}.".encode() + raw_body, hashlib.sha256).hexdigest()

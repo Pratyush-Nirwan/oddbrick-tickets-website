@@ -14,7 +14,7 @@ const rawBase = isEmbedded ? "/" : process.env.SITE_BASE || "/";
 const siteBase =
   rawBase === "" || rawBase === "/" ? "/" : `/${rawBase.replace(/^\/+|\/+$/g, "")}`;
 const basePrefix = siteBase === "/" ? "" : siteBase;
-const defaultSiteOrigin = new URL(meta.docsSiteUrl || "https://getpatchwork.in/").origin;
+const defaultSiteOrigin = new URL(meta.docsSiteUrl || "https://tickets.oddbrick.in/").origin;
 const rawSiteUrl =
   !isEmbedded
     ? process.env.SITE_URL ||
@@ -69,7 +69,7 @@ function rehypePrefixBase() {
 const headTags = [
   {
     tag: "meta",
-    attrs: { name: "patchwork:version", content: meta.version },
+    attrs: { name: "oddbrick-tickets:version", content: meta.version },
   },
 ];
 
@@ -92,11 +92,11 @@ export default defineConfig({
   },
   integrations: [
     starlight({
-      title: "Patchwork",
+      title: "Tickets by Oddbrick",
       disable404Route: true,
       routeMiddleware: "./src/routeData.ts",
       description:
-        "Official documentation for Patchwork, a self-hosted engineering ticketing platform.",
+        "Official documentation for Tickets by Oddbrick, a self-hosted engineering ticketing platform.",
       logo: {
         light: "./src/assets/logo-light.svg",
         dark: "./src/assets/logo-dark.svg",

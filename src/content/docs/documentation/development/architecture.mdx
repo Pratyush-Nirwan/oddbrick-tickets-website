@@ -1,13 +1,13 @@
 ---
 title: "Architecture"
-description: "Deep dive into Patchwork data model, PostgreSQL LISTEN/NOTIFY real-time SSE, full-text search, RBAC model, and installer flow."
+description: "Deep dive into Tickets by Oddbrick data model, PostgreSQL LISTEN/NOTIFY real-time SSE, full-text search, RBAC model, and installer flow."
 ---
 
-This page is for contributors and architects inspecting Patchwork internals.
+This page is for contributors and architects inspecting Tickets by Oddbrick internals.
 
 ## Data Model
 
-Patchwork uses Drizzle ORM (`src/db/schema.ts`) over PostgreSQL 16+ with plain SQL migrations (`drizzle/`). See [Database Schema & API Route Groups](/documentation/reference/database-schema/) for the generated table and column catalog.
+Tickets by Oddbrick uses Drizzle ORM (`src/db/schema.ts`) over PostgreSQL 16+ with plain SQL migrations (`drizzle/`). See [Database Schema & API Route Groups](/documentation/reference/database-schema/) for the generated table and column catalog.
 
 ## Real-Time Updates (`LISTEN/NOTIFY` + SSE)
 
@@ -35,7 +35,7 @@ Patchwork uses Drizzle ORM (`src/db/schema.ts`) over PostgreSQL 16+ with plain S
 
 ## Easy Mode Supervisor & Data Layout
 
-In Easy mode (`PATCHWORK_INSTALL_MODE=easy`), `npm run start` launches `scripts/supervisor.mjs`, which manages the full stack in one process tree:
+In Easy mode (`ODDBRICK_INSTALL_MODE=easy`), `npm run start` launches `scripts/supervisor.mjs`, which manages the full stack in one process tree:
 
 ```text
 scripts/supervisor.mjs (npm run start)
@@ -45,4 +45,4 @@ scripts/supervisor.mjs (npm run start)
   └── 4. Next.js Server (PORT, /api/health, /documentation)
 ```
 
-On `SIGINT`, `SIGTERM`, or Windows `SIGBREAK`, the supervisor shuts down services in reverse order (`Next.js -> MinIO -> PostgreSQL`) and removes `.patchwork*.pid` files. If PostgreSQL or MinIO exits unexpectedly, the supervisor restarts it with exponential backoff.
+On `SIGINT`, `SIGTERM`, or Windows `SIGBREAK`, the supervisor shuts down services in reverse order (`Next.js -> MinIO -> PostgreSQL`) and removes `.oddbrick-tickets*.pid` files. If PostgreSQL or MinIO exits unexpectedly, the supervisor restarts it with exponential backoff.

@@ -12,8 +12,8 @@
 ## 2. Chosen Approach
 
 1. **Configurable Astro Base & Embedded Flags**:
-   - `docs-site/astro.config.mjs` reads `DOCS_BASE` (default `/documentation` for embedded builds, configurable e.g. `/patchwork` for Pages), `DOCS_SITE_URL` (optional), and `DOCS_EMBEDDED` (`"true"` by default when `DOCS_BASE === "/documentation"`).
-   - When embedded: adds `<meta name="robots" content="noindex" />`, a `"Back to Patchwork"` header link to `/`, and a tiny inline `is:inline` theme-sync script reading `localStorage.getItem("patchwork-theme")` inside `try/catch` before paint.
+   - `docs-site/astro.config.mjs` reads `DOCS_BASE` (default `/documentation` for embedded builds, configurable e.g. `/oddbrick-tickets` for Pages), `DOCS_SITE_URL` (optional), and `DOCS_EMBEDDED` (`"true"` by default when `DOCS_BASE === "/documentation"`).
+   - When embedded: adds `<meta name="robots" content="noindex" />`, a `"Back to Tickets by Oddbrick"` header link to `/`, and a tiny inline `is:inline` theme-sync script reading `localStorage.getItem("oddbrick-tickets-theme")` inside `try/catch` before paint.
 2. **Atomic Copy into `documentation-dist/`**:
    - `scripts/docs/copy-dist.mjs` builds `docs-site/dist` (or copies an existing `docs-site/dist`), verifies `index.html` and non-empty output, writes `documentation-dist/.build-info.json` (`{ version, base, builtAt }`), and atomically replaces `documentation-dist/` (staged in sibling temp dir + rename/swap). `documentation-dist/` is added to `.gitignore`.
    - Root `package.json`: `build` runs `npm run docs:build && npm run build:app`; `build:app` runs `next build`; `docs:build` runs `DOCS_BASE=/documentation` Astro build + `copy-dist.mjs`.
@@ -27,7 +27,7 @@
    - Embedded headers on `/documentation/**`: `X-Content-Type-Options: nosniff`, `X-Robots-Tag: noindex`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, and a scoped `Content-Security-Policy` allowing `'self'`, `'wasm-unsafe-eval'` (for Pagefind WASM), inline script SHA-256 hashes (for Starlight + theme-init inline scripts), `'unsafe-inline'` for Starlight inline styles, and `data:` for inline SVG/images.
 4. **Middleware & Navigation**:
    - `src/middleware.ts` allowlists `/documentation` and `/documentation/` before setup and auth checks (no cookies read or set, no redirects to `/setup` or `/`).
-   - Navigation links added in workspace sidebar footer (`PatchworkApp.tsx`), login page footer (`PatchworkApp.tsx`), Setup Wizard every step (`SetupWizard.tsx`), `/docs [topic]` slash command (`registry.ts` + `CommandPalette.tsx`), and a `"Documentation"` search result in `CommandPalette.tsx`.
+   - Navigation links added in workspace sidebar footer (`TicketsApp.tsx`), login page footer (`TicketsApp.tsx`), Setup Wizard every step (`SetupWizard.tsx`), `/docs [topic]` slash command (`registry.ts` + `CommandPalette.tsx`), and a `"Documentation"` search result in `CommandPalette.tsx`.
 5. **Installer, Proxies & Docs Enforcement**:
    - `state-detect.mjs`, `setup.mjs` (`--check` and Step 8 summary), `repair.mjs`, and `token.mjs` surface `documentation-dist/` build status, rebuild it during Repair if missing, and print the public `${APP_URL}/documentation` URL.
    - `deploy/Caddyfile` and `deploy/nginx.conf` document that `/documentation` routes through the app and SSE buffering rules do not restrict docs caching.

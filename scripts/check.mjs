@@ -99,7 +99,7 @@ export function runWebsiteChecks(websiteRoot = WEBSITE_ROOT) {
   }
 
   // 2. Reference freshness
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "pw-web-check-"));
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ob-web-check-"));
   try {
     for (const file of generateReferenceDocs(websiteRoot, tmpDir)) {
       const committedPath = path.join(committedRefDir, file);

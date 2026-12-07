@@ -1,4 +1,4 @@
-# @patchwork/website Agent Rules
+# @oddbrick/tickets-website Agent Rules
 
 1. **Package boundary**: Never import, require, or read files outside `website/`. Read app metadata, commands, settings, env vars, permissions, schema, shortcuts, installer flags, and `CHANGELOG.md` only from `src/data/generated/`.
 2. **Self-hosted assets**: Never load third-party fonts, scripts, images, or trackers at runtime. Use self-hosted WOFF2 fonts (`@fontsource/*`) and committed assets in `src/assets/` and `public/`.

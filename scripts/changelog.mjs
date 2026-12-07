@@ -341,7 +341,7 @@ function renderCategoryPills(rel) {
     const count = rel.categories.get(cat)?.length || 0;
     if (count > 0) {
       pills.push(
-        `<span class="pw-cl-cat-pill" data-cat="${cat.toLowerCase()}">${count} ${cat.toLowerCase()}</span>`
+        `<span class="ob-cl-cat-pill" data-cat="${cat.toLowerCase()}">${count} ${cat.toLowerCase()}</span>`
       );
     }
   }
@@ -356,7 +356,7 @@ export function renderChangelogOverview(parsed, meta) {
   const lines = [
     "---",
     'title: "Changelog"',
-    `description: "What changed in each release of Patchwork (current: ${meta.displayVersion})."`,
+    `description: "What changed in each release of Tickets by Oddbrick (current: ${meta.displayVersion})."`,
     "sidebar:",
     '  label: "Overview"',
     "  order: 0",
@@ -366,9 +366,9 @@ export function renderChangelogOverview(parsed, meta) {
     "",
     `import { Badge } from "@astrojs/starlight/components";`,
     "",
-    `<div class="pw-cl-intro">`,
-    `  <p class="pw-cl-intro-lead">Release history for Patchwork. Current release: <strong>${meta.displayVersion}</strong>.</p>`,
-    `  <div class="pw-cl-intro-links">`,
+    `<div class="ob-cl-intro">`,
+    `  <p class="ob-cl-intro-lead">Release history for Tickets by Oddbrick. Current release: <strong>${meta.displayVersion}</strong>.</p>`,
+    `  <div class="ob-cl-intro-links">`,
     `    <a href="/documentation/project/roadmap/">v1.0.0 Roadmap</a>`,
     `    <span aria-hidden="true">&middot;</span>`,
     `    <a href="/documentation/operations/backups-and-upgrades/">Backups &amp; Upgrades</a>`,
@@ -382,7 +382,7 @@ export function renderChangelogOverview(parsed, meta) {
   const unreleased = releases.find((r) => r.isUnreleased);
   if (unreleased && countTotalEntries(unreleased) === 0 && unreleased.highlights.length === 0) {
     lines.push(
-      `<div class="pw-cl-unreleased-empty" data-cl-release="unreleased">`,
+      `<div class="ob-cl-unreleased-empty" data-cl-release="unreleased">`,
       `  <Badge text="Unreleased" variant="note" />`,
       `  <span>No unreleased changes queued yet.</span>`,
       `  <a href="/documentation/changelog/unreleased/">View Unreleased</a>`,
@@ -391,7 +391,7 @@ export function renderChangelogOverview(parsed, meta) {
     );
   }
 
-  lines.push(`<div class="pw-cl-timeline">`);
+  lines.push(`<div class="ob-cl-timeline">`);
   for (const rel of releases) {
     const totalEntries = countTotalEntries(rel);
     if (rel.isUnreleased && totalEntries === 0 && rel.highlights.length === 0) {
@@ -406,31 +406,31 @@ export function renderChangelogOverview(parsed, meta) {
     const pillsHtml = renderCategoryPills(rel);
 
     lines.push(
-      `<article class="pw-cl-release-row" data-cl-release="${slug}"${isLatest ? ' data-latest="true"' : ""}>`
+      `<article class="ob-cl-release-row" data-cl-release="${slug}"${isLatest ? ' data-latest="true"' : ""}>`
     );
-    lines.push(`  <span class="pw-cl-timeline-dot" aria-hidden="true"></span>`);
-    lines.push(`  <div class="pw-cl-release-header">`);
+    lines.push(`  <span class="ob-cl-timeline-dot" aria-hidden="true"></span>`);
+    lines.push(`  <div class="ob-cl-release-header">`);
     lines.push(
-      `    <div class="pw-cl-release-title"><h2><a href="/documentation/changelog/${slug}/">${rel.version}</a></h2> <Badge text="${badgeText}" variant="${badgeVariant}" />${isLatest ? ' <span class="pw-cl-latest-pill">Latest</span>' : ""}</div>`
+      `    <div class="ob-cl-release-title"><h2><a href="/documentation/changelog/${slug}/">${rel.version}</a></h2> <Badge text="${badgeText}" variant="${badgeVariant}" />${isLatest ? ' <span class="ob-cl-latest-pill">Latest</span>' : ""}</div>`
     );
     if (rel.date) {
-      lines.push(`    <time class="pw-cl-date" datetime="${rel.date}">${rel.date}</time>`);
+      lines.push(`    <time class="ob-cl-date" datetime="${rel.date}">${rel.date}</time>`);
     }
     lines.push(`  </div>`);
 
     if (pillsHtml) {
-      lines.push(`  <div class="pw-cl-cat-pills">${pillsHtml}</div>`);
+      lines.push(`  <div class="ob-cl-cat-pills">${pillsHtml}</div>`);
     }
 
     if (rel.highlights.length > 0) {
-      lines.push(`  <ul class="pw-cl-highlights">`);
+      lines.push(`  <ul class="ob-cl-highlights">`);
       for (const h of rel.highlights) lines.push(`    <li>${mdxEscape(h.text)}</li>`);
       lines.push(`  </ul>`);
     }
 
-    lines.push(`  <div class="pw-cl-release-footer">`);
+    lines.push(`  <div class="ob-cl-release-footer">`);
     lines.push(
-      `    <a class="pw-cl-btn" href="/documentation/changelog/${slug}/">View details <span aria-hidden="true">&rarr;</span></a>`
+      `    <a class="ob-cl-btn" href="/documentation/changelog/${slug}/">View details <span aria-hidden="true">&rarr;</span></a>`
     );
     lines.push(`  </div>`);
     lines.push(`</article>`);
@@ -452,7 +452,7 @@ export function renderReleasePage(rel, idx, allReleases) {
   const lines = [
     "---",
     `title: "${rel.version}"`,
-    `description: "Release notes for Patchwork ${rel.version}${rel.date ? ` (${rel.date})` : ""}."`,
+    `description: "Release notes for Tickets by Oddbrick ${rel.version}${rel.date ? ` (${rel.date})` : ""}."`,
     "sidebar:",
     `  label: "${rel.version}"`,
     `  order: ${sidebarOrder}`,
@@ -462,8 +462,8 @@ export function renderReleasePage(rel, idx, allReleases) {
     "",
     `import { Aside, Badge } from "@astrojs/starlight/components";`,
     "",
-    `<div class="pw-cl-meta">`,
-    `  <Badge text="${badgeText}" variant="${badgeVariant}" />${rel.date ? ` <time class="pw-cl-date" datetime="${rel.date}">Released ${rel.date}</time>` : ""}${totalEntries > 0 ? ` <span class="pw-cl-meta-count">${totalEntries} ${totalEntries === 1 ? "change" : "changes"}</span>` : ""} <a class="pw-cl-back-link" href="/documentation/changelog/">&larr; All releases</a>`,
+    `<div class="ob-cl-meta">`,
+    `  <Badge text="${badgeText}" variant="${badgeVariant}" />${rel.date ? ` <time class="ob-cl-date" datetime="${rel.date}">Released ${rel.date}</time>` : ""}${totalEntries > 0 ? ` <span class="ob-cl-meta-count">${totalEntries} ${totalEntries === 1 ? "change" : "changes"}</span>` : ""} <a class="ob-cl-back-link" href="/documentation/changelog/">&larr; All releases</a>`,
     `</div>`,
     "",
   ];
@@ -491,28 +491,28 @@ export function renderReleasePage(rel, idx, allReleases) {
   }
 
   if (activeCategories.length > 1) {
-    lines.push(`<nav class="pw-cl-jump" aria-label="Change categories">`);
+    lines.push(`<nav class="ob-cl-jump" aria-label="Change categories">`);
     for (const catName of activeCategories) {
       const count = rel.categories.get(catName)?.length || 0;
       lines.push(
-        `  <a class="pw-cl-jump-pill" data-cat="${catName.toLowerCase()}" href="#${catName.toLowerCase()}">${catName} <span>${count}</span></a>`
+        `  <a class="ob-cl-jump-pill" data-cat="${catName.toLowerCase()}" href="#${catName.toLowerCase()}">${catName} <span>${count}</span></a>`
       );
     }
     lines.push(`</nav>`, "");
   }
 
-  lines.push(`<div class="pw-cl-measure">`);
+  lines.push(`<div class="ob-cl-measure">`);
   if (activeCategories.length === 0 && rel.highlights.length === 0 && rel.upgradeNotes.length === 0) {
     lines.push(
-      `<p class="pw-cl-empty-note">No changes are queued for this release yet. New entries added under <code>## [Unreleased]</code> in <code>CHANGELOG.md</code> will appear here.</p>`
+      `<p class="ob-cl-empty-note">No changes are queued for this release yet. New entries added under <code>## [Unreleased]</code> in <code>CHANGELOG.md</code> will appear here.</p>`
     );
   }
   for (const catName of activeCategories) {
     const entries = rel.categories.get(catName);
     const isSecurity = catName === "Security";
-    lines.push(`<section id="${catName.toLowerCase()}" class="pw-cl-section" data-cat="${catName.toLowerCase()}">`, "");
+    lines.push(`<section id="${catName.toLowerCase()}" class="ob-cl-section" data-cat="${catName.toLowerCase()}">`, "");
     lines.push(
-      `## ${catName} <span class="pw-cl-cat-count">${entries.length}</span>${isSecurity ? ' <Badge text="Security" variant="caution" />' : ""}`,
+      `## ${catName} <span class="ob-cl-cat-count">${entries.length}</span>${isSecurity ? ' <Badge text="Security" variant="caution" />' : ""}`,
       ""
     );
 
@@ -523,12 +523,12 @@ export function renderReleasePage(rel, idx, allReleases) {
     }
 
     const collapse = entries.length > 24;
-    if (collapse) lines.push(`<details class="pw-cl-details"><summary>Show all ${entries.length} entries</summary>`, "");
-    lines.push(`<div class="pw-cl-list pw-cl-list--release">`);
+    if (collapse) lines.push(`<details class="ob-cl-details"><summary>Show all ${entries.length} entries</summary>`, "");
+    lines.push(`<div class="ob-cl-list ob-cl-list--release">`);
     for (const [scope, scopeEntries] of byScope.entries()) {
-      lines.push(`  <div class="pw-cl-scope-group">`);
-      lines.push(`    <span class="pw-cl-scope">${mdxEscape(scope)}</span>`);
-      lines.push(`    <ul class="pw-cl-scope-items">`);
+      lines.push(`  <div class="ob-cl-scope-group">`);
+      lines.push(`    <span class="ob-cl-scope">${mdxEscape(scope)}</span>`);
+      lines.push(`    <ul class="ob-cl-scope-items">`);
       for (const e of scopeEntries) {
         const breakingBadge = e.breaking ? '<Badge text="Breaking" variant="danger" /> ' : "";
         lines.push(
@@ -547,15 +547,15 @@ export function renderReleasePage(rel, idx, allReleases) {
   const prevRel = idx + 1 < allReleases.length ? allReleases[idx + 1] : null;
   const nextRel = idx - 1 >= 0 ? allReleases[idx - 1] : null;
   if (prevRel || nextRel) {
-    lines.push(`<nav class="pw-cl-pager" aria-label="Release navigation">`);
+    lines.push(`<nav class="ob-cl-pager" aria-label="Release navigation">`);
     lines.push(
       prevRel
-        ? `  <a class="pw-cl-pager-link" href="/documentation/changelog/${releaseSlug(prevRel.version)}/"><span class="pw-cl-pager-dir">&larr; Previous</span><span class="pw-cl-pager-ver">${prevRel.version}</span></a>`
+        ? `  <a class="ob-cl-pager-link" href="/documentation/changelog/${releaseSlug(prevRel.version)}/"><span class="ob-cl-pager-dir">&larr; Previous</span><span class="ob-cl-pager-ver">${prevRel.version}</span></a>`
         : `  <span></span>`
     );
     lines.push(
       nextRel
-        ? `  <a class="pw-cl-pager-link pw-cl-pager-link--next" href="/documentation/changelog/${releaseSlug(nextRel.version)}/"><span class="pw-cl-pager-dir">Next &rarr;</span><span class="pw-cl-pager-ver">${nextRel.version}</span></a>`
+        ? `  <a class="ob-cl-pager-link ob-cl-pager-link--next" href="/documentation/changelog/${releaseSlug(nextRel.version)}/"><span class="ob-cl-pager-dir">Next &rarr;</span><span class="ob-cl-pager-ver">${nextRel.version}</span></a>`
         : `  <span></span>`
     );
     lines.push(`</nav>`, "");
@@ -573,7 +573,7 @@ function xmlEscape(str) {
     .replace(/'/g, "&apos;");
 }
 
-export function renderChangelogRss(parsed, siteBaseUrl = "https://getpatchwork.in") {
+export function renderChangelogRss(parsed, siteBaseUrl = "https://tickets.oddbrick.in") {
   const cleanBase = siteBaseUrl.replace(/\/+$/, "");
   const published = parsed.releases.filter((r) => !r.isUnreleased);
   const itemsXml = published
@@ -582,11 +582,11 @@ export function renderChangelogRss(parsed, siteBaseUrl = "https://getpatchwork.i
       const link = `${cleanBase}/documentation/changelog/${slug}/`;
       const summary =
         rel.highlights.map((h) => h.text).join(" ") ||
-        `Patchwork ${rel.version} release notes (${formatCategoryCounts(rel)}).`;
+        `Tickets by Oddbrick ${rel.version} release notes (${formatCategoryCounts(rel)}).`;
       const pubDate = new Date(`${rel.date}T00:00:00Z`).toUTCString();
       return [
         "    <item>",
-        `      <title>${xmlEscape(`Patchwork ${rel.version}`)}</title>`,
+        `      <title>${xmlEscape(`Tickets by Oddbrick ${rel.version}`)}</title>`,
         `      <link>${xmlEscape(link)}</link>`,
         `      <guid isPermaLink="true">${xmlEscape(link)}</guid>`,
         `      <pubDate>${xmlEscape(pubDate)}</pubDate>`,
@@ -600,9 +600,9 @@ export function renderChangelogRss(parsed, siteBaseUrl = "https://getpatchwork.i
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0">',
     "  <channel>",
-    "    <title>Patchwork Changelog</title>",
+    "    <title>Tickets by Oddbrick Changelog</title>",
     `    <link>${xmlEscape(`${cleanBase}/documentation/changelog/`)}</link>`,
-    "    <description>Release notes for Patchwork.</description>",
+    "    <description>Release notes for Tickets by Oddbrick.</description>",
     "    <language>en-us</language>",
     itemsXml,
     "  </channel>",
@@ -645,7 +645,7 @@ export function generateChangelogDocs(websiteRoot = WEBSITE_ROOT) {
 
   const publicDir = path.join(websiteRoot, "public");
   fs.mkdirSync(publicDir, { recursive: true });
-  const rssBase = process.env.SITE_URL || meta.docsSiteUrl || "https://getpatchwork.in";
+  const rssBase = process.env.SITE_URL || meta.docsSiteUrl || "https://tickets.oddbrick.in";
   fs.writeFileSync(path.join(publicDir, "changelog.xml"), renderChangelogRss(parsed, rssBase), "utf8");
 
   return Array.from(expectedFiles.keys());
@@ -694,7 +694,7 @@ export function checkChangelog(websiteRoot = WEBSITE_ROOT) {
   }
 
   const rssPath = path.join(websiteRoot, "public/changelog.xml");
-  const rssBase = process.env.SITE_URL || meta.docsSiteUrl || "https://getpatchwork.in";
+  const rssBase = process.env.SITE_URL || meta.docsSiteUrl || "https://tickets.oddbrick.in";
   const expectedRss = renderChangelogRss(parsed, rssBase);
   if (!fs.existsSync(rssPath)) errors.push("Missing public/changelog.xml. Run npm run generate.");
   else if (fs.readFileSync(rssPath, "utf8").replace(/\r\n/g, "\n") !== expectedRss) {
