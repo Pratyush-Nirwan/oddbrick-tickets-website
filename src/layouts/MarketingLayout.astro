@@ -19,6 +19,7 @@ const {
   ogImageAlt = "Tickets by Oddbrick — Ticketing for engineering orgs that run their own stack.",
   noindex = false,
 } = Astro.props;
+const isEmbedded = process.env.BUILD_TARGET === "embedded";
 const rawBase = process.env.SITE_BASE || "/";
 const basePrefix = rawBase === "/" ? "" : `/${rawBase.replace(/^\/+|\/+$/g, "")}`;
 const defaultSiteOrigin = new URL(appMeta.docsSiteUrl || "https://tickets.oddbrick.in/").origin;
@@ -109,6 +110,14 @@ const jsonLd = !noindex
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {!isEmbedded && (
+      <script
+        is:inline
+        type="module"
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "d45b7311416d40d88db526b4994cd6e2"}'
+      ></script>
+    )}
     <script is:inline>
       try {
         var t = localStorage.getItem("oddbrick_theme") || localStorage.getItem("starlight-theme");
